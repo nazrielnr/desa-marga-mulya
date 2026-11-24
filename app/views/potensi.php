@@ -10,10 +10,11 @@ $kategoriUmkm = array_values(array_unique(array_column($umkm, 'kategori')));
         <header class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-line">
             <div class="max-w-2xl flex flex-col gap-3">
                 <h1 class="font-display text-[32px] sm:text-[44px] lg:text-[48px] font-bold tracking-[-0.03em] leading-[1.1] text-ink">
-                    Tanah, bambu, dan hasil olahan warga.
+                    Sawah, jagung, dan air yang mengairi warga.
                 </h1>
                 <p class="text-[16px] sm:text-[17px] leading-relaxed text-secondary">
-                    Pertanian menjadi tulang punggung penghidupan desa, didukung kerajinan anyaman bambu dan aneka olahan pangan UMKM yang menambah pendapatan keluarga warga di luar musim panen.
+                    Pertanian menjadi tulang punggung penghidupan desa. Lahan tidur yang lama terbengkalai dibuka kembali sejak 2024,
+                    dan jagung hibrida BUMDes kini diserap Bulog dengan harga tetap.
                 </p>
             </div>
 
@@ -34,7 +35,7 @@ $kategoriUmkm = array_values(array_unique(array_column($umkm, 'kategori')));
                     Komoditas Utama
                 </h2>
                 <p class="text-[14.5px] text-secondary mt-1">
-                    Komoditas pertanian, perkebunan, dan kerajinan yang menjadi dasar perekonomian Marga Mulya.
+                    Komoditas pertanian dan sumber daya yang menjadi dasar perekonomian Marga Mulya.
                 </p>
             </div>
 
@@ -79,7 +80,7 @@ $kategoriUmkm = array_values(array_unique(array_column($umkm, 'kategori')));
                         Direktori UMKM Desa
                     </h2>
                     <p class="text-[14.5px] text-secondary mt-1">
-                        Produk pangan, kerajinan tangan, dan jasa rumahan yang menerima pemesanan langsung dari warga.
+                        Badan usaha dan kelompok tani desa yang mengelola hasil pertanian warga.
                     </p>
                 </div>
             </div>

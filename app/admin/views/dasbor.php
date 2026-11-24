@@ -376,19 +376,19 @@ $namaDesa = pengaturan('nama_desa', 'Desa Marga Mulya');
                     </div>
                     <div class="flex items-center justify-between py-1 border-b border-line/40">
                         <span class="text-tertiary">Luas Wilayah</span>
-                        <span class="font-medium text-ink"><?= e(pengaturan('luas_wilayah', '812')) ?> ha</span>
+                        <span class="font-medium text-ink"><?= e(pengaturan('luas_km2', '6,14')) ?> km&sup2;</span>
                     </div>
                     <div class="flex items-center justify-between py-1 border-b border-line/40">
                         <span class="text-tertiary">Pembagian Wilayah</span>
-                        <span class="font-medium text-ink">7 Dusun &middot; 24 RT</span>
+                        <span class="font-medium text-ink"><?= e(pengaturan('jumlah_rw', '6')) ?> RW &middot; <?= e(pengaturan('jumlah_rt', '25')) ?> RT</span>
                     </div>
                     <div class="flex items-center justify-between py-1 border-b border-line/40">
                         <span class="text-tertiary">Jam Pelayanan</span>
                         <span class="font-medium text-ink"><?= e(pengaturan('jam_layanan', 'Senin - Jumat 08.00 - 15.00')) ?></span>
                     </div>
                     <div class="flex items-center justify-between py-1">
-                        <span class="text-tertiary">WhatsApp Kantor</span>
-                        <span class="font-medium text-ink"><?= e(pengaturan('whatsapp')) ?></span>
+                        <span class="text-tertiary"><?= pengaturan('whatsapp') !== '' ? 'WhatsApp Kantor' : 'Surel Resmi' ?></span>
+                        <span class="font-medium text-ink break-all text-right max-w-[60%]"><?= e(pengaturan('whatsapp') !== '' ? pengaturan('whatsapp') : pengaturan('email')) ?></span>
                     </div>
                 </div>
 
