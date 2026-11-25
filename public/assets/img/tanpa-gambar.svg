@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Belum ada gambar">
+  <rect width="800" height="600" fill="#F6F6F5"/>
+  <rect x="0.75" y="0.75" width="798.5" height="598.5" fill="none" stroke="#0F0F0F" stroke-opacity=".12" stroke-width="1.5"/>
+  <g stroke="#0F0F0F" stroke-opacity=".1" stroke-width="1">
+    <path d="M0 150H800M0 300H800M0 450H800M200 0V600M400 0V600M600 0V600"/>
+  </g>
+  <g fill="none" stroke="#0F0F0F" stroke-opacity=".22" stroke-width="3">
+    <rect x="322" y="252" width="156" height="112" rx="6"/>
+    <path d="M322 282l78-46 78 46"/>
+  </g>
+  <text x="400" y="418" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="20" font-weight="500" fill="#737373">Gambar belum tersedia</text>
+</svg>
