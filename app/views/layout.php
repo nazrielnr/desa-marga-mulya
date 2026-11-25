@@ -3,14 +3,57 @@ declare(strict_types=1);
 
 /**
  * Kerangka halaman publik Desa Marga Mulya.
- * Modern editorial typography & layout, Inter + Plus Jakarta Sans.
+ * Penggabungan Harmonis: Modern Clean Studio (Lusion/White Desert) & Maskot Interaktif "Desa Hidup" (Kuntul Pematang).
+ * Three.js, GSAP ScrollTrigger, High-Contrast White Theme.
  */
+
+/** Maskot desa: Kuntul, burung bangau putih bertopi caping khas persawahan Marga Mulya. */
+if (!function_exists('hd_kuntul')) {
+    function hd_kuntul(string $kelas = ''): string
+    {
+        return '<svg class="hd-kuntul-svg ' . $kelas . '" viewBox="0 -10 130 164" role="img" aria-label="Kuntul, maskot fauna persawahan Desa Marga Mulya" xmlns="http://www.w3.org/2000/svg">'
+            . '<g class="k-badan">'
+            . '<g class="k-kaki k-kaki-a" fill="none" stroke="#3A4B45" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M55 108 L52 142"/><path d="M52 142 L43 145 M52 142 L51 147 M52 142 L59 145"/></g>'
+            . '<g class="k-kaki k-kaki-b" fill="none" stroke="#3A4B45" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M69 108 L72 142"/><path d="M72 142 L63 145 M72 142 L71 147 M72 142 L79 145"/></g>'
+            . '<path d="M32 84 L6 70 L27 100 Z" fill="#FFFFFF" stroke="#BFD3DA" stroke-width="2" stroke-linejoin="round"/>'
+            . '<ellipse cx="60" cy="88" rx="31" ry="24" fill="#FFFFFF" stroke="#BFD3DA" stroke-width="2"/>'
+            . '<g class="k-sayap"><path d="M38 84 C 42 104, 72 108, 88 90 C 76 95, 54 93, 38 84 Z" fill="#EAF3F6" stroke="#BFD3DA" stroke-width="2" stroke-linejoin="round"/></g>'
+            . '<g class="k-kepala">'
+            . '<path d="M70 76 C 92 68, 74 56, 86 44" fill="none" stroke="#BFD3DA" stroke-width="14" stroke-linecap="round"/>'
+            . '<path d="M70 76 C 92 68, 74 56, 86 44" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>'
+            . '<circle cx="88" cy="36" r="11.5" fill="#FFFFFF" stroke="#BFD3DA" stroke-width="2"/>'
+            . '<path d="M98 34 L123 40 L98 43 Z" fill="#F6A623" stroke="#D98A0F" stroke-width="1.6" stroke-linejoin="round"/>'
+            . '<g class="k-mata"><circle cx="92.5" cy="34.5" r="3.4" fill="#1D2B26"/><circle cx="93.6" cy="33.3" r="1.1" fill="#FFFFFF"/></g>'
+            . '<circle cx="97" cy="41" r="3.2" fill="#FF9AA8" opacity=".75"/>'
+            . '<path d="M67 27 Q88 -5 109 27 Q88 33 67 27 Z" fill="#EBC873" stroke="#C99530" stroke-width="2" stroke-linejoin="round"/>'
+            . '<path d="M75 21 Q88 12 101 21" fill="none" stroke="#C99530" stroke-width="1.6" stroke-linecap="round"/>'
+            . '</g>'
+            . '</g></svg>';
+    }
+}
 
 $namaDesa = pengaturan('nama_desa', 'Desa Marga Mulya');
 $wilayah = pengaturan('kecamatan') . ', ' . pengaturan('kabupaten');
-$deskripsi = $meta['deskripsi'] ?? 'Situs resmi ' . $namaDesa . ', ' . $wilayah . '.';
+$deskripsi = $meta['deskripsi'] ?? 'Situs resmi ' . $namaDesa . ', ' . $wilayah . '. Pengalaman digital modern, keterbukaan data, dan layanan mandiri warga.';
 $gambarMeta = media($meta['gambar'] ?? 'assets/img/og.svg');
 $terkirim = isset($_GET['terkirim']) && $_GET['terkirim'] === '1';
+
+// Cerita edukatif dari maskot Kuntul persawahan Marga Mulya (mempertahankan ide asli)
+$luasKm2Teks = pengaturan('luas_km2', '6,14');
+$luasHa = (float) str_replace(',', '.', $luasKm2Teks) * 100;
+$lapangan = $luasHa > 0 ? (int) round($luasHa / 0.714) : 0;
+$lahanTidur = (int) statistik_satu('pertanian', 'Lahan tidur dibuka');
+$faktaKuntul = array_values(array_filter([
+    'Halo! Aku Buku (Burung Kuntul), maskot desa Marga Mulya! Senang bertemu denganmu. Klik aku kalau mau dengar cerita tentang desa kita!',
+    pengaturan('tahun_berdiri') !== '' ? 'Marga Mulya berdiri sebagai desa mandiri sejak tahun ' . pengaturan('tahun_berdiri') . ', pemekaran dari Desa Ketapang.' : '',
+    pengaturan('jumlah_rw') !== '' ? 'Desa kita punya ' . pengaturan('jumlah_rw') . ' RW dan ' . pengaturan('jumlah_rt') . ' RT yang rukun dan guyub.' : '',
+    pengaturan('ketinggian') !== '' ? 'Ketinggian tanah desa kita hanya sekitar ' . pengaturan('ketinggian') . ' meter di atas permukaan laut. Datar dan subur sekali untuk sawah padi!' : '',
+    $lapangan > 0 ? 'Luas desa kita ' . $luasKm2Teks . ' km², setara dengan kira-kira ' . angka($lapangan) . ' lapangan sepak bola.' : '',
+    pengaturan('jarak_kecamatan') !== '' ? 'Kantor balai desa hanya berjarak sekitar ' . pengaturan('jarak_kecamatan') . ' km dari kantor kecamatan Mauk.' : '',
+    'Mengurus surat dan administrasi di kantor balai desa Marga Mulya tidak dipungut biaya retribusi (100% gratis).',
+    $lahanTidur > 0 ? 'Sejak 2024, ' . $lahanTidur . ' hektare lahan tidur di sini berhasil ditanami kembali untuk ketahanan pangan.' : '',
+    'Kami para burung kuntul senang menemani para petani saat membajak sawah dan panen raya tiba.',
+]));
 
 // Indeks pencarian global instan untuk modal pencarian
 $cariKabar = db()->query("SELECT id, judul, slug, kategori, ringkasan, gambar, penulis, terbit_at FROM berita WHERE status = 'terbit' ORDER BY terbit_at DESC")->fetchAll();
@@ -75,38 +118,64 @@ foreach ($cariAgenda as $a) {
     <meta property="og:description" content="<?= e($deskripsi) ?>">
     <meta property="og:image" content="<?= e($gambarMeta) ?>">
     <meta property="og:type" content="website">
-    <meta name="theme-color" content="#0F0F0F">
+    <meta name="theme-color" content="#0F3822">
     <link rel="icon" href="<?= url('assets/img/tanda.svg') ?>" type="image/svg+xml">
 
-    <!-- Clean Modern Editorial Typography (Inter + Plus Jakarta Sans) -->
+    <!-- Deteksi preferensi animasi -->
+    <script>
+        (function () {
+            var d = document.documentElement;
+            d.classList.add('hd-js');
+            var hemat = false;
+            try {
+                var g = localStorage.getItem('hd_gerak');
+                if (g === 'hemat') hemat = true;
+                else if (g !== 'penuh' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) hemat = true;
+            } catch (e) {
+                hemat = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+            }
+            if (hemat) d.classList.add('hd-hemat');
+        })();
+    </script>
+
+    <!-- Tipografi Modern Studio & Editorial: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Young+Serif&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS CDN -->
+    <!-- Lenis: gulir halus (opsional, situs tetap jalan tanpanya) -->
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+
+    <!-- Chart.js for Interactive Village Statistics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- Tailwind CSS CDN Configured for Clean White & Deep Forest Green Palette -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
                         sans: ['Inter', 'sans-serif'],
                     },
                     colors: {
-                        canvas: '#FFFFFF',
-                        subtle: '#F6F6F5',
-                        ink: '#0F0F0F',
-                        secondary: '#525252',
-                        tertiary: '#737373',
-                        line: '#E7E7E5',
-                        desa: {
-                            50: '#F0FDF4',
-                            100: '#DCFCE7',
-                            600: '#16A34A',
-                            700: '#15803D',
-                            800: '#10564F',
-                            900: '#0A3833',
+                        forest: {
+                            50: '#F0F5F2',
+                            100: '#E1EBE5',
+                            200: '#C3D7CB',
+                            300: '#9ABFB0',
+                            400: '#6DA28F',
+                            500: '#2FA368',
+                            600: '#1F7A4D',
+                            700: '#175435',
+                            800: '#0F3822',
+                            900: '#092617',
+                            950: '#04140C',
+                        },
+                        sand: {
+                            500: '#C9A25D',
+                            600: '#B08845',
                         }
                     }
                 }
@@ -114,210 +183,92 @@ foreach ($cariAgenda as $a) {
         };
     </script>
 
-    <!-- Custom Modern Editorial & Utility CSS -->
+    <!-- Custom Style Sheet (Modern Studio + Desa Hidup Maskot) -->
     <link rel="stylesheet" href="<?= url('assets/css/situs.css') ?>?v=<?= APP_VERSION ?>">
-
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #FFFFFF;
-            color: #0F0F0F;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
-        h1, h2, h3, h4, h5, h6, .font-display {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-
-        /* Subtle Image Motion */
-        .photo-zoom {
-            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .group:hover .photo-zoom {
-            transform: scale(1.04);
-        }
-
-        /* Line Clamping */
-        .clamp-1 {
-            display: -webkit-box;
-            -webkit-line-clamp: 1;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-        .clamp-2 {
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-        .clamp-3 {
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        /* Subtle Entrance Animation */
-        .reveal {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Hide Scrollbars */
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-        /* Clean Checkbox */
-        .clean-check {
-            appearance: none;
-            width: 16px;
-            height: 16px;
-            border: 1.5px solid rgba(255, 255, 255, 0.35);
-            border-radius: 4px;
-            background: transparent;
-            cursor: pointer;
-            position: relative;
-            flex-shrink: 0;
-            margin-top: 2px;
-            transition: all 0.2s ease;
-        }
-        .clean-check:checked {
-            background: #FFFFFF;
-            border-color: #FFFFFF;
-        }
-        .clean-check:checked::after {
-            content: '';
-            position: absolute;
-            left: 4.5px;
-            top: 1.5px;
-            width: 4.5px;
-            height: 8.5px;
-            border: solid #0F0F0F;
-            border-width: 0 2px 2px 0;
-            transform: rotate(45deg);
-        }
-
-        /* Toast */
-        #toast {
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
-        }
-    </style>
+    <link rel="stylesheet" href="<?= url('assets/css/hidup.css') ?>?v=<?= APP_VERSION ?>">
+    <link rel="stylesheet" href="<?= url('assets/css/tampilan.css') ?>?v=<?= APP_VERSION ?>-2">
 </head>
-<body class="bg-canvas text-ink selection:bg-ink selection:text-white overflow-x-hidden min-h-screen flex flex-col hal-<?= e(basename($view ?? 'beranda')) ?>">
+<body class="bg-white text-[#0F1914] selection:bg-forest-800 selection:text-white min-h-screen flex flex-col hal-<?= e(basename($view ?? 'beranda')) ?>">
+
+    <!-- Top Reading Scroll Progress Bar -->
+    <div id="scroll-progress" aria-hidden="true"></div>
 
     <!-- Accessibility Skip Link -->
-    <a class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:text-white focus:px-4 focus:py-2 focus:rounded-full focus:shadow-lg focus:outline-none" href="#utama">
-        Langsung ke isi utama
+    <a class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-forest-800 focus:text-white focus:px-5 focus:py-2.5 focus:rounded-full focus:shadow-xl focus:outline-none font-semibold text-sm" href="#utama">
+        Langsung ke konten utama
     </a>
 
-    <!-- Floating Rounded Announcement Pill (Desktop/Tablet Only) -->
-    <div id="pengumuman-bar" class="hidden sm:block w-full pt-2.5 sm:pt-3.5 px-3 sm:px-6 lg:px-8 transition-all duration-300">
-        <div class="max-w-[1280px] mx-auto flex justify-center">
-            <div class="group relative inline-flex items-center gap-2.5 sm:gap-3.5 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-white/90 backdrop-blur-xl border border-neutral-200/80 shadow-[0_4px_20px_rgba(15,15,15,0.04)] text-[12px] text-secondary hover:border-neutral-300 transition-all duration-300">
-                <!-- Jam Pelayanan -->
-                <span class="text-secondary font-medium">
-                    <span class="text-tertiary">Pelayanan:</span> <?= e(pengaturan('jam_layanan')) ?>
-                </span>
-
-                <?php if (pengaturan('telepon') !== ''): ?>
-                    <span class="text-neutral-300 hidden md:inline">·</span>
-                    <a href="tel:<?= e(preg_replace('/[^0-9+]/', '', pengaturan('telepon'))) ?>" class="hidden md:inline-flex items-center gap-1.5 text-ink hover:text-ink/70 font-medium transition-colors">
-                        <svg class="w-3.5 h-3.5 text-tertiary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                        <span><?= e(pengaturan('telepon')) ?></span>
-                    </a>
-                <?php endif; ?>
-
-                <?php if (pengaturan('whatsapp') !== ''): ?>
-                    <span class="text-neutral-300 hidden sm:inline">·</span>
-                    <a href="https://wa.me/<?= e(pengaturan('whatsapp')) ?>" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-ink hover:text-ink/70 transition-colors">
-                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12.031 2C6.495 2 2 6.495 2 12.031c0 1.769.46 3.497 1.332 5.02L2 22l5.093-1.334a10.02 10.02 0 004.938 1.365h.004c5.536 0 10.031-4.495 10.031-10.031C22.066 6.495 17.57 2 12.031 2z"/></svg>
-                        <span>WhatsApp Desa</span>
-                    </a>
-                <?php elseif (pengaturan('email') !== ''): ?>
-                    <span class="text-neutral-300 hidden sm:inline">·</span>
-                    <a href="mailto:<?= e(pengaturan('email')) ?>" class="inline-flex items-center gap-1.5 font-medium text-ink hover:text-ink/70 transition-colors">
-                        <svg class="w-3.5 h-3.5 text-tertiary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                        <span><?= e(pengaturan('email')) ?></span>
-                    </a>
-                <?php endif; ?>
-
-                <!-- Dismiss Button -->
-                <button type="button" onclick="tutupPengumuman()" class="w-5 h-5 rounded-full hover:bg-neutral-100 text-tertiary hover:text-ink flex items-center justify-center transition-colors cursor-pointer ml-0.5" aria-label="Sembunyikan pengumuman">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Floating Rounded Header & Navigation -->
+    <!-- Seamless Pure Header & Sandwich Navigation -->
     <?php require APP_ROOT . '/app/views/partials/nav.php'; ?>
 
     <!-- Main Content Container -->
-    <main id="utama" class="flex-1 w-full">
+    <main id="utama" class="flex-1 w-full relative z-10">
         <?php require APP_ROOT . '/app/views/' . $view . '.php'; ?>
     </main>
 
-    <!-- Modern Editorial Footer -->
+    <!-- Modern Minimalist Footer -->
     <?php require APP_ROOT . '/app/views/partials/footer.php'; ?>
 
+    <!-- ==================== MASKOT KUNTUL + PEMATANG PENUNJUK GULIR ==================== -->
+    <div class="hd-pematang" data-pematang>
+        <div class="hd-pematang__garis" aria-hidden="true"><i data-pematang-isi></i></div>
+        <div class="hd-kuntul" data-kuntul data-arah="kanan">
+            <div class="hd-kuntul__gelembung" data-kuntul-gelembung hidden>
+                <p data-kuntul-teks></p>
+                <button type="button" class="hd-kuntul__tutup" data-kuntul-tutup aria-label="Tutup celotehan">&times;</button>
+            </div>
+            <button type="button" class="hd-kuntul__tombol" data-kuntul-klik aria-label="Maskot Buku (Burung Kuntul). Klik untuk membaca cerita desa">
+                <?= hd_kuntul() ?>
+            </button>
+        </div>
+    </div>
+
     <!-- ==================== SEARCH MODAL ==================== -->
-    <div id="search-modal" class="fixed inset-0 z-50 hidden items-start justify-center bg-black/50 backdrop-blur-sm pt-16 sm:pt-24 px-4" role="dialog" aria-modal="true">
-        <div class="bg-white rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden border border-line">
-            <div class="flex items-center gap-3 px-5 py-4 border-b border-line">
-                <svg class="w-5 h-5 text-tertiary shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+    <div id="search-modal" class="fixed inset-0 z-[80] hidden items-start justify-center bg-black/50 backdrop-blur-md pt-20 px-4" role="dialog" aria-modal="true">
+        <div class="bg-white border border-gray-200 rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden animate-scale-up">
+            <div class="flex items-center gap-3 px-6 py-4 border-b border-gray-100 bg-forest-50/50">
+                <svg class="w-5 h-5 text-forest-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
                 </svg>
                 <input
                     type="text"
                     id="search-input"
                     oninput="handleLiveSearch(this.value)"
-                    placeholder="Cari kabar desa, jenis layanan surat, UMKM, atau data..."
-                    class="w-full bg-transparent text-[15px] text-ink placeholder:text-tertiary focus:outline-none"
+                    placeholder="Ketik topik: surat, statistik, UMKM, kabar desa..."
+                    class="w-full bg-transparent text-sm sm:text-base text-gray-900 placeholder-gray-400 focus:outline-none"
+                    autocomplete="off"
                 >
-                <button type="button" onclick="closeSearchModal()" aria-label="Tutup pencarian" class="w-8 h-8 rounded-full hover:bg-subtle flex items-center justify-center text-secondary hover:text-ink cursor-pointer">
+                <button type="button" onclick="closeSearchModal()" aria-label="Tutup pencarian" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-400 hover:text-gray-700 cursor-pointer transition-colors">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
                     </svg>
                 </button>
             </div>
-            <div id="search-results" class="max-h-[60vh] overflow-y-auto divide-y divide-line p-2">
+            <div id="search-results" class="max-h-[60vh] overflow-y-auto divide-y divide-gray-100 p-3 text-sm text-gray-700">
                 <!-- Hasil pencarian dinamis -->
             </div>
         </div>
     </div>
 
     <!-- ==================== QUICK ARTICLE READER MODAL ==================== -->
-    <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-3 sm:p-6" role="dialog" aria-modal="true">
-        <div id="article-modal-scroll" class="bg-white rounded-2xl w-full max-w-3xl max-h-[92vh] overflow-y-auto shadow-2xl relative">
-            <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-line px-5 sm:px-8 py-3.5 flex items-center justify-between">
-                <span id="modal-article-cat" class="text-[13px] font-medium text-secondary"></span>
+    <div id="article-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/50 backdrop-blur-md p-4 sm:p-6" role="dialog" aria-modal="true">
+        <div id="article-modal-scroll" class="bg-white border border-gray-200 rounded-3xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl relative text-gray-800">
+            <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-xl border-b border-gray-100 px-6 sm:px-8 py-4 flex items-center justify-between">
+                <span id="modal-article-cat" class="text-xs font-semibold uppercase tracking-wider text-forest-700"></span>
                 <div class="flex items-center gap-2">
-                    <button
-                        type="button"
-                        id="modal-bookmark-btn"
-                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-line text-[13px] font-medium text-ink hover:bg-subtle transition-colors cursor-pointer"
-                    >
-                        Simpan
-                    </button>
                     <button
                         type="button"
                         id="modal-share-btn"
                         onclick="copyArticleLink()"
-                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-line text-[13px] font-medium text-ink hover:bg-subtle transition-colors cursor-pointer"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-200 text-xs font-medium text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer"
                     >
                         Bagikan
                     </button>
                     <button
                         type="button"
                         onclick="closeArticleModal()"
-                        aria-label="Tutup pembaca artikel"
-                        class="w-9 h-9 rounded-full bg-subtle hover:bg-ink hover:text-white text-ink flex items-center justify-center transition-colors cursor-pointer"
+                        aria-label="Tutup artikel"
+                        class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center transition-colors cursor-pointer ml-2"
                     >
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
@@ -325,102 +276,104 @@ foreach ($cariAgenda as $a) {
                     </button>
                 </div>
             </div>
-
-            <div id="article-modal-content">
+            <div id="article-modal-content" class="p-6 sm:p-8">
                 <!-- Diisi dinamis -->
             </div>
         </div>
     </div>
 
-    <!-- ==================== CONTACT / LET'S TALK MODAL ==================== -->
-    <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
-        <div class="bg-white rounded-2xl w-full max-w-lg p-6 sm:p-8 shadow-2xl relative">
+    <!-- ==================== CONTACT MODAL ==================== -->
+    <div id="contact-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/50 backdrop-blur-md p-4" role="dialog" aria-modal="true">
+        <div class="bg-white border border-gray-200 rounded-3xl w-full max-w-lg p-6 sm:p-8 shadow-2xl relative">
             <button
                 type="button"
                 onclick="closeContactModal()"
                 aria-label="Tutup modal"
-                class="absolute top-5 right-5 w-9 h-9 rounded-full bg-subtle hover:bg-ink hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                class="absolute top-5 right-5 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center transition-colors cursor-pointer"
             >
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
             </button>
 
-            <h3 class="font-display text-[26px] font-bold tracking-tight text-ink mb-1.5">Bicara dengan Kantor Desa</h3>
-            <p class="text-[14px] text-secondary mb-6">Punya pertanyaan, usulan pembangunan, atau laporan masyarakat? Kirimkan pesan resmi ke kantor desa.</p>
+            <span class="badge-clean mb-3">Layanan Siaga</span>
+            <h3 class="font-display text-2xl font-bold tracking-tight text-forest-900 mb-2">Hubungi Kantor Desa</h3>
+            <p class="text-xs sm:text-sm text-gray-600 mb-6">Sampaikan pesan, aspirasi, atau pengaduan secara langsung ke petugas Desa Marga Mulya.</p>
 
             <form action="<?= url('/kontak/kirim') ?>" method="post" class="flex flex-col gap-4">
                 <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
                 <div style="position:absolute;left:-9999px;opacity:0"><input type="text" name="jebakan" tabindex="-1" autocomplete="off"></div>
 
                 <div>
-                    <label class="block text-[13px] font-medium text-ink mb-1.5">Nama Lengkap</label>
-                    <input type="text" name="nama" required placeholder="Nama Anda" class="w-full bg-subtle rounded-xl px-4 py-3 text-[14px] text-ink placeholder:text-tertiary focus:outline-none focus:ring-1 focus:ring-ink">
+                    <label class="block text-xs font-semibold text-gray-700 mb-1">Nama Lengkap</label>
+                    <input type="text" name="nama" required placeholder="Contoh: Budi Santoso" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-900 focus:outline-none focus:border-forest-600 focus:bg-white transition-all">
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-[13px] font-medium text-ink mb-1.5">Surel (Email)</label>
-                        <input type="email" name="email" placeholder="nama@email.com" class="w-full bg-subtle rounded-xl px-4 py-3 text-[14px] text-ink placeholder:text-tertiary focus:outline-none focus:ring-1 focus:ring-ink">
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Nomor Telepon/WA</label>
+                        <input type="tel" name="telepon" required placeholder="0812xxxx" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-900 focus:outline-none focus:border-forest-600 focus:bg-white transition-all">
                     </div>
                     <div>
-                        <label class="block text-[13px] font-medium text-ink mb-1.5">No. Telepon / WA</label>
-                        <input type="tel" name="telepon" placeholder="08xxxxxxxxxx" class="w-full bg-subtle rounded-xl px-4 py-3 text-[14px] text-ink placeholder:text-tertiary focus:outline-none focus:ring-1 focus:ring-ink">
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Alamat Surel (Opsional)</label>
+                        <input type="email" name="email" placeholder="nama@email.com" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-900 focus:outline-none focus:border-forest-600 focus:bg-white transition-all">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-[13px] font-medium text-ink mb-1.5">Perihal / Subjek</label>
-                    <input type="text" name="subjek" required placeholder="Contoh: Pertanyaan Layanan Surat KK" class="w-full bg-subtle rounded-xl px-4 py-3 text-[14px] text-ink placeholder:text-tertiary focus:outline-none focus:ring-1 focus:ring-ink">
+                    <label class="block text-xs font-semibold text-gray-700 mb-1">Perihal / Kategori</label>
+                    <input type="text" name="subjek" required placeholder="Contoh: Permohonan Surat, Usulan Saluran Air" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-900 focus:outline-none focus:border-forest-600 focus:bg-white transition-all">
                 </div>
                 <div>
-                    <label class="block text-[13px] font-medium text-ink mb-1.5">Pesan</label>
-                    <textarea name="isi" rows="4" required placeholder="Tuliskan pesan atau pertanyaan Anda selengkapnya..." class="w-full bg-subtle rounded-xl px-4 py-3 text-[14px] text-ink placeholder:text-tertiary focus:outline-none focus:ring-1 focus:ring-ink resize-none"></textarea>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1">Isi Pesan</label>
+                    <textarea name="isi" rows="4" required placeholder="Tuliskan pesan Anda secara lengkap..." class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-900 focus:outline-none focus:border-forest-600 focus:bg-white transition-all resize-none"></textarea>
                 </div>
-                <button type="submit" class="bg-ink hover:bg-neutral-800 text-white rounded-full py-3 text-[14px] font-medium transition-colors cursor-pointer mt-1">
-                    Kirim Pesan
+                <button type="submit" class="bg-forest-800 hover:bg-forest-900 text-white rounded-full py-3 text-sm font-semibold transition-all shadow-md hover:shadow-lg active:scale-98 cursor-pointer mt-2">
+                    Kirim Pesan Resmi
                 </button>
             </form>
         </div>
     </div>
 
     <!-- ==================== INFO / POLICY MODAL ==================== -->
-    <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
-        <div class="bg-white rounded-2xl w-full max-w-lg p-6 sm:p-8 shadow-2xl relative">
+    <div id="info-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/50 backdrop-blur-md p-4" role="dialog" aria-modal="true">
+        <div class="bg-white border border-gray-200 rounded-3xl w-full max-w-lg p-6 sm:p-8 shadow-2xl relative text-gray-800">
             <button
                 type="button"
                 onclick="closeInfoModal()"
                 aria-label="Tutup modal"
-                class="absolute top-5 right-5 w-9 h-9 rounded-full bg-subtle hover:bg-ink hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                class="absolute top-5 right-5 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center transition-colors cursor-pointer"
             >
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
             </button>
-            <h3 id="info-modal-title" class="font-display text-[26px] font-bold tracking-tight text-ink mb-4"></h3>
-            <div id="info-modal-body" class="text-[15px] leading-relaxed text-secondary space-y-3"></div>
+            <h3 id="info-modal-title" class="font-display text-2xl font-bold tracking-tight text-forest-900 mb-4"></h3>
+            <div id="info-modal-body" class="text-sm leading-relaxed text-gray-600 space-y-3"></div>
         </div>
     </div>
 
-    <!-- ==================== GALERI LIGHTBOX (BINGKAI) ==================== -->
-    <div class="bingkai fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4" data-bingkai hidden>
-        <button class="bingkai__tutup absolute top-6 right-6 w-11 h-11 rounded-full bg-white/20 hover:bg-white text-white hover:text-ink flex items-center justify-center transition-colors cursor-pointer z-20" type="button" data-bingkai-tutup aria-label="Tutup gambar">
+    <!-- ==================== GALERI LIGHTBOX ==================== -->
+    <div class="bingkai fixed inset-0 z-[80] hidden items-center justify-center bg-black/90 backdrop-blur-lg p-4" data-bingkai hidden>
+        <button class="bingkai__tutup absolute top-6 right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white text-white hover:text-black flex items-center justify-center transition-all cursor-pointer z-20" type="button" data-bingkai-tutup aria-label="Tutup gambar">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
         <figure class="bingkai__gambar max-w-4xl w-full flex flex-col items-center gap-4">
-            <img class="max-h-[80vh] w-auto max-w-full rounded-xl object-contain shadow-2xl" src="" alt="" data-bingkai-gambar>
-            <figcaption class="text-white/90 text-[14px] text-center font-medium max-w-xl" data-bingkai-ket></figcaption>
+            <img class="max-h-[82vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl border border-white/20" src="" alt="" data-bingkai-gambar>
+            <figcaption class="text-white text-sm text-center font-medium max-w-xl" data-bingkai-ket></figcaption>
         </figure>
     </div>
 
     <!-- ==================== TOAST FEEDBACK ==================== -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-12 opacity-0 pointer-events-none z-[80] bg-ink text-white px-5 py-2.5 rounded-full shadow-lg text-[13px] font-medium flex items-center gap-2">
+    <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 translate-y-12 opacity-0 pointer-events-none z-[90] bg-forest-900 text-white px-6 py-2.5 rounded-full shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 border border-forest-700/50">
         <span id="toast-message"></span>
     </div>
 
-    <!-- Inject Global Search Index & Base URL -->
+    <!-- Data global untuk pencarian dan celotehan Kuntul -->
     <script>
         window.DESA_BASE_URL = <?= json_encode(url('/')) ?>;
         window.DESA_SEARCH_INDEX = <?= json_encode($indeksCari, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;
+        window.HD_FAKTA = <?= json_encode($faktaKuntul, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;
     </script>
-    <script src="<?= url('assets/js/situs.js') ?>?v=<?= APP_VERSION ?>" defer></script>
+    <script src="<?= url('assets/js/situs.js') ?>?v=<?= APP_VERSION ?>-3" defer></script>
+    <script src="<?= url('assets/js/hidup.js') ?>?v=<?= APP_VERSION ?>" defer></script>
 </body>
 </html>
