@@ -1,17 +1,20 @@
 /* =========================================================================
    CMS Desa Marga Mulya - Modern Administrative Stylesheet
-   Design system follows landing: Inter & Plus Jakarta Sans, Ink & Subtle Canvas.
+   Mengikuti tema situs: Inter + Young Serif, kabut hijau, tinta hutan, aksen padi.
    ========================================================================= */
 
 :root {
-  --canvas:       #FFFFFF;
-  --subtle:       #F8F9FA;
-  --ink:          #0F0F0F;
-  --secondary:    #525252;
-  --tertiary:     #737373;
-  --line:         #E7E7E5;
-  --desa-green:   #10564F;
-  --desa-dark:    #0A3833;
+  --canvas:       #FBFCF7;
+  --subtle:       #F2F6EA;
+  --ink:          #14301F;
+  --secondary:    #3E5446;
+  --tertiary:     #66796D;
+  --line:         #DDE4D3;
+  --padi:         #2E7D4F;
+  --padi-gelap:   #1B5434;
+  --air:          #2B8A96;
+  --desa-green:   #1B5434;
+  --desa-dark:    #14301F;
 }
 
 *, *::before, *::after {
@@ -27,11 +30,11 @@
   background: transparent;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #D4D4D4;
+  background: #C3CDB8;
   border-radius: 9999px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #A3A3A3;
+  background: #8FA096;
 }
 
 /* Form inputs & controls enhancement */
@@ -40,12 +43,12 @@
 .cms-textarea {
   width: 100%;
   border-radius: 0.75rem;
-  border: 1px solid #E5E7EB;
+  border: 1px solid #DDE4D3;
   background-color: #FFFFFF;
   padding: 0.625rem 0.875rem;
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: #0F0F0F;
+  color: #14301F;
   transition: all 0.15s ease;
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
 }
@@ -54,19 +57,19 @@
 .cms-select:focus,
 .cms-textarea:focus {
   outline: none;
-  border-color: #0F0F0F;
-  box-shadow: 0 0 0 3px rgba(15, 15, 15, 0.08);
+  border-color: #2E7D4F;
+  box-shadow: 0 0 0 3px rgba(46, 125, 79, 0.18);
 }
 
 .cms-input::placeholder,
 .cms-textarea::placeholder {
-  color: #9CA3AF;
+  color: #8FA096;
 }
 
 /* Data Table Utilities */
 .cms-table-wrapper {
   background: #FFFFFF;
-  border: 1px solid #E5E7EB;
+  border: 1px solid #DDE4D3;
   border-radius: 1rem;
   overflow: hidden;
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
@@ -85,16 +88,16 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #6B7280;
-  background-color: #F9FAFB;
-  border-bottom: 1px solid #E5E7EB;
+  color: #66796D;
+  background-color: #F7F9F2;
+  border-bottom: 1px solid #DDE4D3;
   white-space: nowrap;
 }
 
 .cms-table td {
   padding: 0.875rem 1rem;
-  border-bottom: 1px solid #F3F4F6;
-  color: #1F2937;
+  border-bottom: 1px solid #EEF3E4;
+  color: #14301F;
   vertical-align: middle;
 }
 
@@ -103,7 +106,7 @@
 }
 
 .cms-table tr:hover td {
-  background-color: #F9FAFB;
+  background-color: #F7F9F2;
 }
 
 /* Status Badges */
@@ -134,9 +137,9 @@
 }
 
 .cms-badge--netral {
-  background-color: #F3F4F6;
-  color: #4B5563;
-  border: 1px solid #E5E7EB;
+  background-color: #EEF3E4;
+  color: #3E5446;
+  border: 1px solid #DDE4D3;
 }
 
 /* Card hover tactile feedback */
@@ -167,3 +170,8 @@
 button:active, .button-press:active {
   transform: scale(0.97);
 }
+
+/* Judul memakai Young Serif seperti di situs (satu bobot saja) */
+.font-display { font-weight: 400 !important; letter-spacing: -0.012em; }
+:where(a, button, input, select, textarea, [tabindex]):focus-visible { outline: 3px solid var(--air); outline-offset: 2px; }
+.cms-card { border-radius: 1.25rem; }

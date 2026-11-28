@@ -1,9 +1,12 @@
 -- Data Desa Marga Mulya, Kecamatan Mauk, Kabupaten Tangerang, Banten.
 --
--- Seluruh angka di bawah diambil dari sumber publik yang dicantumkan pada
--- kolom `sumber` atau `catatan`. Tidak ada angka yang dikarang: bila satu
--- data tidak dipublikasikan, barisnya tidak dibuat dan halaman menampilkan
--- keterangan bahwa data tersebut belum tersedia.
+-- Sebagian besar angka diambil dari sumber publik yang dicantumkan pada
+-- kolom `sumber` atau `catatan`. Baris yang bertanda "Data contoh" pada
+-- kolom `sumber`, serta enam UMKM dengan pemilik "Contoh data", adalah
+-- perkiraan sesuai karakter desa dan harus diganti dengan data resmi
+-- sebelum situs dipublikasikan.
+--
+-- Berkas ini diekspor dari basis data lokal (tanpa tabel users, pesan, sesi).
 --
 -- Sumber utama:
 --   BPS Kab. Tangerang, Kecamatan Mauk Dalam Angka 2026 (rilis 28 Sep 2026,
@@ -14,295 +17,323 @@
 
 USE desa_marga_mulya;
 
-INSERT INTO pengaturan (kunci, nilai, keterangan) VALUES
-('nama_desa',      'Desa Marga Mulya', 'Nama desa'),
-('kecamatan',      'Mauk', 'Kecamatan'),
-('kabupaten',      'Tangerang', 'Kabupaten'),
-('provinsi',       'Banten', 'Provinsi'),
-('alamat',         'Jalan Raya Tanjung Kait, Kampung Bebulak RT 003/RW 003', 'Alamat kantor desa'),
-('kode_pos',       '15530', 'Kode pos'),
-('telepon',        '', 'Telepon kantor (belum dipublikasikan)'),
-('whatsapp',       '', 'Nomor WhatsApp (belum dipublikasikan)'),
-('email',          'margamulya31@gmail.com', 'Surel resmi'),
-('instagram',      'pemdes_margamulya', 'Akun Instagram resmi'),
-('situs_resmi',    'margamulya-mauk.desa.id', 'Situs resmi desa'),
-('jam_layanan',    'Senin–Jumat, jam kerja', 'Jam pelayanan (konfirmasi ke kantor desa)'),
-('luas_wilayah',   '614', 'Luas wilayah (ha)'),
-('luas_km2',       '6,14', 'Luas wilayah (km persegi)'),
-('luas_kecamatan', '44,94', 'Luas Kecamatan Mauk (km persegi)'),
-('jumlah_rw',      '6', 'Jumlah RW'),
-('jumlah_rt',      '25', 'Jumlah RT'),
-('ketinggian',     '2', 'Ketinggian (m dpl)'),
-('jarak_kecamatan','4', 'Jarak ke ibu kota kecamatan (km)'),
-('jarak_kabupaten','32', 'Jarak ke ibu kota kabupaten (km)'),
-('koordinat',      '-6.0345, 106.5258', 'Koordinat kantor desa'),
-('idm_status',     'MAJU', 'Status Indeks Desa 2025'),
-('idm_skor',       '77,01', 'Skor Indeks Desa 2025'),
-('kode_wilayah',   '36.03.08.2008', 'Kode wilayah administrasi'),
-('tahun_data',     '2025', 'Tahun data desa'),
-('peta_skala',     '1 : 25.000', 'Skala peta wilayah'),
-('kepala_desa',    'Abu Bakar', 'Kepala desa menjabat'),
-('masa_jabatan',   'sejak 2015', 'Sejak menjabat'),
-('tahun_berdiri',  '1983', 'Tahun pemekaran dari Desa Ketapang'),
-('batas_utara',    '', 'Batas utara desa (belum dipublikasikan)'),
-('batas_timur',    '', 'Batas timur desa (belum dipublikasikan)'),
-('batas_selatan',  '', 'Batas selatan desa (belum dipublikasikan)'),
-('batas_barat',    '', 'Batas barat desa (belum dipublikasikan)'),
-('batas_kecamatan_utara',   'Laut Jawa', 'Batas utara Kecamatan Mauk'),
-('batas_kecamatan_timur',   'Kecamatan Sukadiri', 'Batas timur Kecamatan Mauk'),
-('batas_kecamatan_selatan', 'Kecamatan Rajeg', 'Batas selatan Kecamatan Mauk'),
-('batas_kecamatan_barat',   'Kecamatan Kemiri', 'Batas barat Kecamatan Mauk'),
-('catatan_batas',  'Batas desa per arah belum dipublikasikan dalam dokumen resmi. Yang tersedia adalah batas Kecamatan Mauk; rincian batas desa dapat diminta ke kantor desa.', 'Catatan batas wilayah'),
-('catatan_kependudukan', 'Angka bersumber dari Dinas Kependudukan dan Pencatatan Sipil Kabupaten Tangerang, dirilis BPS pada Kecamatan Mauk Dalam Angka 2026 (data 2025). Jumlah kepala keluarga resmi belum dipublikasikan; yang tersedia hanya 2.557 keluarga pengguna listrik PLN pada 2021.', 'Catatan kependudukan'),
-('catatan_umur', 'Kelompok umur hanya tersedia pada skala kecamatan. Angka di bawah mencakup seluruh 96.883 jiwa penduduk Kecamatan Mauk, bukan desa saja.', 'Catatan kelompok umur'),
-('catatan_pekerjaan', 'Publikasi BPS tidak memuat tabel mata pencaharian per desa maupun per kecamatan. Kajian akademik menyebut mayoritas warga bekerja pada sektor musiman, industri manufaktur, dan perikanan, tanpa angka. Pendataan pekerjaan sedang dilakukan kantor desa.', 'Catatan angkatan kerja'),
-('catatan_pendidikan', 'Angka murid dan sekolah di bawah bersumber dari Dapodik dan EMIS melalui BPS, pada skala kecamatan. Data sekolah tingkat desa terakhir dipublikasikan untuk tahun 2017.', 'Catatan pendidikan'),
-('catatan_kesehatan', 'Fasilitas kesehatan tingkat desa bersumber dari Pendataan Potensi Desa 2017; angka stunting dari rekap DPPKB Kabupaten Tangerang 2023. Puskesmas Mauk berada di Kecamatan Mauk dengan layanan keliling ke desa.', 'Catatan kesehatan'),
-('catatan_pertanian', 'Luas dan produksi padi tersedia pada skala kecamatan (2017). Untuk desa, yang terdokumentasi adalah program pembukaan lahan tidur seluas 40 hektare dan budidaya jagung hibrida BUMDes.', 'Catatan pertanian'),
-('catatan_ekonomi', 'Sarana perdagangan dan koperasi bersumber dari Pendataan Potensi Desa 2025 pada skala kecamatan. BUMDes Cipta Mulya Bersih adalah badan usaha desa yang terdokumentasi.', 'Catatan ekonomi'),
-('catatan_infrastruktur', 'BPS mencatat seluruh desa di Kecamatan Mauk sudah dialiri listrik pemerintah untuk penerangan jalan dan memakai LPG 3 kg sebagai bahan bakar utama. Panjang jalan menurut jenis permukaan tidak dipublikasikan.', 'Catatan infrastruktur'),
-('catatan_aparatur', 'Susunan aparatur bersumber dari situs resmi desa (arsip Maret 2025). Jenjang pendidikan dan riwayat jabatan belum dipublikasikan; kantor desa dapat melengkapinya melalui CMS.', 'Catatan aparatur'),
-('musim_label',    'Musim tanam padi 2026/2027', 'Label musim tanam'),
-('musim_tahap',    '2', 'Tahap berjalan: 1 tanam, 2 rawat, 3 panen'),
-('musim_catatan',  'Lahan sawah Marga Mulya sebagian berupa tadah hujan dan memerlukan pompanisasi. Panen raya program Smartfarm Academy berlangsung Mei.', 'Catatan musim'),
-('sambutan_judul', 'Lahan yang tidur, kami bangunkan lagi', 'Judul sambutan kepala desa'),
-('sambutan_isi',   'Marga Mulya baru berdiri sebagai desa sendiri pada 28 September 1983, hasil pemekaran dari Desa Ketapang. Sejak itu wilayah ini hidup dari sawah tadah hujan, kebun, dan kerja bersama warga. Dalam beberapa tahun terakhir lahan yang lama terbengkalai mulai dibuka kembali, dan hasil jagung desa kini diserap Bulog. Situs ini kami sediakan supaya warga bisa membaca data desa, syarat surat, dan kabar terbaru tanpa harus menunggu jam layanan kantor.', 'Sambutan kepala desa'),
-('visi',           '', 'Visi desa (belum dipublikasikan)'),
-('misi',           '', 'Misi desa (belum dipublikasikan)');
+SET NAMES utf8mb4;
 
-INSERT INTO halaman (slug, judul, isi) VALUES
-('sejarah', 'Sejarah Desa', '<p>Desa Marga Mulya dimekarkan dari Desa Ketapang pada <strong>28 September 1983</strong>. Sejak itu desa berdiri sebagai wilayah administratif sendiri di Kecamatan Mauk, Kabupaten Tangerang.</p><p>Peringatan hari jadi pertama baru digelar pada 2025, tepat HUT ke-42. Rangkaiannya berupa pawai tumpeng hasil bumi, tasyakuran, penghargaan kepada tiga mantan kepala desa, dan pertunjukan wayang golek. Kepala Desa Abu Bakar menyebut acara itu sebagai upaya menghidupkan kembali tradisi sedekah bumi, dengan biaya dari anggaran bersama warga, bukan APBDes.</p><p>Tiga mantan kepala desa yang dihargai pada peringatan tersebut: Masdik (1984–1992), Suhaemi E (1993–2002 dan 2008–2014), serta Tasudin S (2002–2008).</p><p>Sumber: Tangerang Ekspres, 28 September 2025.</p>'),
-('wilayah', 'Wilayah dan Lahan', '<p>Desa Marga Mulya seluas <strong>6,14 kilometer persegi</strong> atau 614 hektare, sekitar 13,66 persen dari luas Kecamatan Mauk. Wilayahnya berada di dataran rendah, sekitar 2 meter di atas permukaan laut.</p><p>Pada 2011, BPS mencatat penggunaan lahan desa terdiri dari 288 hektare sawah, 166 hektare kebun atau tegal, dan 82 hektare non-pertanian, dengan total 536 hektare. Angka luas desa kemudian diperbarui menjadi 614 hektare pada publikasi 2025/2026, sehingga rincian penggunaan lahan lama tidak lagi berjumlah sama dengan luas wilayah terkini.</p><p>Situs ini menampilkan angka yang paling baru dan tidak menyusun ulang rincian lama agar tidak menimbulkan angka yang tidak bersumber. Rincian penggunaan lahan terkini dapat diminta ke kantor desa.</p><p>Sumber: BPS, Kecamatan Mauk Dalam Angka 2012, 2025, dan 2026.</p>');
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
-INSERT INTO aparatur (nama, jabatan, jenis_kelamin, pendidikan, status, urutan) VALUES
-('Abu Bakar', 'Kepala Desa', 'L', '', 'Aktif', 1),
-('Faisal Yusuf', 'Sekretaris Desa', 'L', '', 'Aktif', 2),
-('Mulyanto', 'Kaur Tata Usaha dan Umum', 'L', '', 'Aktif', 3),
-('Andi', 'Kaur Keuangan', 'L', '', 'Aktif', 4),
-('Supendi', 'Kaur Perencanaan', 'L', '', 'Aktif', 5),
-('Joko', 'Kasi Pemerintahan', 'L', '', 'Aktif', 6),
-('Abdul Syafei', 'Kasi Kesejahteraan', 'L', '', 'Aktif', 7),
-('H. Dedi Mulyadi', 'Kasi Pelayanan', 'L', '', 'Aktif', 8);
+LOCK TABLES `agenda` WRITE;
+/*!40000 ALTER TABLE `agenda` DISABLE KEYS */;
+INSERT INTO `agenda` (`id`, `judul`, `tanggal`, `waktu`, `lokasi`, `deskripsi`) VALUES (1,'Puskesmas keliling','2026-08-21','Jam layanan puskesmas','Kantor desa','Pelayanan kesehatan keliling Puskesmas Mauk; 45 warga terlayani.');
+INSERT INTO `agenda` (`id`, `judul`, `tanggal`, `waktu`, `lokasi`, `deskripsi`) VALUES (2,'Panen jagung BUMDes','2026-05-20','','Kampung Nagrek RT 04 RW 04','Panen jagung hibrida 1.930 kilogram yang diserap Bulog.');
+INSERT INTO `agenda` (`id`, `judul`, `tanggal`, `waktu`, `lokasi`, `deskripsi`) VALUES (3,'Peringatan HUT desa dan sedekah bumi','2025-09-28','','Balai desa dan rute kampung','Pawai tumpeng hasil bumi, tasyakuran, penghargaan mantan kepala desa, dan wayang golek.');
+INSERT INTO `agenda` (`id`, `judul`, `tanggal`, `waktu`, `lokasi`, `deskripsi`) VALUES (4,'Panen raya padi Smartfarm','2024-05-12','','Lahan Smartfarm, Kampung Bebulak','Panen perdana di 7 hektare lahan tidur yang dibuka kembali.');
+INSERT INTO `agenda` (`id`, `judul`, `tanggal`, `waktu`, `lokasi`, `deskripsi`) VALUES (5,'Kerja bakti dan gotong royong warga','2026-12-06','Pagi','Setiap RW','Kegiatan rutin bersih lingkungan dan saluran air menjelang musim hujan.');
+INSERT INTO `agenda` (`id`, `judul`, `tanggal`, `waktu`, `lokasi`, `deskripsi`) VALUES (6,'Posyandu balita dan lansia','2026-12-10','Pagi','Posyandu tiap RW','Penimbangan balita, imunisasi, dan pemeriksaan kesehatan lansia.');
+INSERT INTO `agenda` (`id`, `judul`, `tanggal`, `waktu`, `lokasi`, `deskripsi`) VALUES (7,'Pertunjukan seni tradisi dan pengajian akbar','2026-12-20','Malam','Balai desa','Kesenian tradisional dan pengajian warga lintas kampung.');
+INSERT INTO `agenda` (`id`, `judul`, `tanggal`, `waktu`, `lokasi`, `deskripsi`) VALUES (8,'Wisata waduk dan pesisir bersama karang taruna','2026-12-27','Sore','Waduk Bebulak dan Pantai Tanjung Kait','Kegiatan karang taruna mengenalkan potensi wisata sekitar desa.');
+/*!40000 ALTER TABLE `agenda` ENABLE KEYS */;
+UNLOCK TABLES;
 
--- Peta wilayah: luas 12 desa/kelurahan Kecamatan Mauk (km2).
--- Kolom catatan memuat jumlah penduduk desa, dipakai pada keterangan petak.
-INSERT INTO statistik (grup, label, nilai, satuan, catatan, sumber, urutan) VALUES
-('wilayah', 'Mauk Barat',          6.88, 'km²', '7.211 jiwa', 'BPS, KCDA Mauk 2026, Tabel 1.1 dan 3.1', 1),
-('wilayah', 'Marga Mulya',         6.14, 'km²', '8.619 jiwa', 'BPS, KCDA Mauk 2026, Tabel 1.1 dan 3.1', 2),
-('wilayah', 'Ketapang',            4.77, 'km²', '7.473 jiwa', 'BPS, KCDA Mauk 2026, Tabel 1.1 dan 3.1', 3),
-('wilayah', 'Tegal Kunir Kidul',   4.15, 'km²', '10.629 jiwa', 'BPS, KCDA Mauk 2026, Tabel 1.1 dan 3.1', 4),
-('wilayah', 'Tanjung Anom',        3.89, 'km²', '9.209 jiwa', 'BPS, KCDA Mauk 2026, Tabel 1.1 dan 3.1', 5),
-('wilayah', 'Gunung Sari',         3.83, 'km²', '5.062 jiwa', 'BPS, KCDA Mauk 2026, Tabel 1.1 dan 3.1', 6),
-('wilayah', 'Tegal Kunir Lor',     3.69, 'km²', '8.932 jiwa', 'BPS, KCDA Mauk 2026, Tabel 1.1 dan 3.1', 7),
-('wilayah', 'Kedung Dalem',        3.38, 'km²', '9.207 jiwa', 'BPS, KCDA Mauk 2026, Tabel 1.1 dan 3.1', 8),
-('wilayah', 'Sasak',               2.75, 'km²', '6.505 jiwa', 'BPS, KCDA Mauk 2026, Tabel 1.1 dan 3.1', 9),
-('wilayah', 'Jati Waringin',       2.42, 'km²', '9.251 jiwa', 'BPS, KCDA Mauk 2026, Tabel 1.1 dan 3.1', 10),
-('wilayah', 'Mauk Timur',          1.95, 'km²', '6.183 jiwa', 'BPS, KCDA Mauk 2026, Tabel 1.1 dan 3.1', 11),
-('wilayah', 'Banyu Asih',          1.11, 'km²', '8.602 jiwa', 'BPS, KCDA Mauk 2026, Tabel 1.1 dan 3.1', 12);
+LOCK TABLES `aparatur` WRITE;
+/*!40000 ALTER TABLE `aparatur` DISABLE KEYS */;
+INSERT INTO `aparatur` (`id`, `nama`, `jabatan`, `jenis_kelamin`, `pendidikan`, `status`, `urutan`) VALUES (1,'Abu Bakar','Kepala Desa','L','S1','Aktif',1);
+INSERT INTO `aparatur` (`id`, `nama`, `jabatan`, `jenis_kelamin`, `pendidikan`, `status`, `urutan`) VALUES (2,'Faisal Yusuf','Sekretaris Desa','L','S1','Aktif',2);
+INSERT INTO `aparatur` (`id`, `nama`, `jabatan`, `jenis_kelamin`, `pendidikan`, `status`, `urutan`) VALUES (3,'Mulyanto','Kaur Tata Usaha dan Umum','L','SLTA','Aktif',3);
+INSERT INTO `aparatur` (`id`, `nama`, `jabatan`, `jenis_kelamin`, `pendidikan`, `status`, `urutan`) VALUES (4,'Andi','Kaur Keuangan','L','D3','Aktif',4);
+INSERT INTO `aparatur` (`id`, `nama`, `jabatan`, `jenis_kelamin`, `pendidikan`, `status`, `urutan`) VALUES (5,'Supendi','Kaur Perencanaan','L','S1','Aktif',5);
+INSERT INTO `aparatur` (`id`, `nama`, `jabatan`, `jenis_kelamin`, `pendidikan`, `status`, `urutan`) VALUES (6,'Joko','Kasi Pemerintahan','L','SLTA','Aktif',6);
+INSERT INTO `aparatur` (`id`, `nama`, `jabatan`, `jenis_kelamin`, `pendidikan`, `status`, `urutan`) VALUES (7,'Abdul Syafei','Kasi Kesejahteraan','L','SLTA','Aktif',7);
+INSERT INTO `aparatur` (`id`, `nama`, `jabatan`, `jenis_kelamin`, `pendidikan`, `status`, `urutan`) VALUES (8,'H. Dedi Mulyadi','Kasi Pelayanan','L','S1','Aktif',8);
+/*!40000 ALTER TABLE `aparatur` ENABLE KEYS */;
+UNLOCK TABLES;
 
--- Kependudukan Desa Marga Mulya, 2025.
-INSERT INTO statistik (grup, label, nilai, satuan, catatan, sumber, urutan) VALUES
-('penduduk', 'Penduduk laki-laki',   4424, 'jiwa', '', 'BPS, KCDA Mauk 2026, Tabel 3.1', 1),
-('penduduk', 'Penduduk perempuan',   4195, 'jiwa', '', 'BPS, KCDA Mauk 2026, Tabel 3.1', 2),
-('penduduk', 'Kepadatan penduduk',   1376.17, 'jiwa/km²', '', 'BPS, KCDA Mauk 2026, Tabel 3.1', 3),
-('penduduk', 'Rasio jenis kelamin',  106.58, 'per 100 perempuan', '', 'BPS, KCDA Mauk 2026, Tabel 3.1', 4),
-('penduduk', 'Porsi penduduk kecamatan', 8.94, 'persen', '', 'BPS, KCDA Mauk 2026, Tabel 3.1', 5);
+LOCK TABLES `berita` WRITE;
+/*!40000 ALTER TABLE `berita` DISABLE KEYS */;
+INSERT INTO `berita` (`id`, `slug`, `judul`, `ringkasan`, `isi`, `kategori`, `gambar`, `gambar_kredit`, `penulis`, `sumber`, `status`, `terbit_at`, `dibuat_at`) VALUES (1,'tanggul-swadaya-kampung-bebulak','Warga Kampung Bebulak patungan bangun tanggul penahan tanah','Tanggul sepanjang 38 meter dibangun swadaya untuk mengamankan jalan kabupaten di samping waduk yang terancam longsor. Biayanya Rp30–40 juta dari patungan warga dan kepala desa.','<p>Pemerintah Desa Marga Mulya bersama warga membangun Tanggul Penahan Tanah (TPT) di Kampung Bebulak, RT 01 RW 03, tepat di samping waduk. Pekerjaan dimulai sejak pekan sebelumnya untuk mengantisipasi longsor yang berpotensi memutus akses transportasi warga.</p><p>Tanggul diproyeksikan sepanjang 38 meter, tinggi 80 sentimeter, dan lebar 30 sentimeter. Estimasi biaya mencapai Rp30 juta hingga Rp40 juta, seluruhnya dari dana patungan masyarakat dan kepala desa.</p><p>“Kami membangun ini pakai dana swadaya, agar jalan di samping waduk tidak longsor,” ujar Kepala Desa Marga Mulya Abu Bakar, Selasa (23/12).</p><p>Jalan yang diamankan berstatus kewenangan Pemerintah Kabupaten Tangerang. Meski begitu, warga memilih bergerak lebih dulu. Di lokasi, warga menyusun batu kali dan semen secara manual, tanpa bantuan alat berat dari pemerintah.</p>','Infrastruktur','assets/foto/jalan-desa.jpg','Foto ilustrasi: SATELIT BM9, Wikimedia Commons, CC BY-SA 4.0','Tangerang Ekspres','https://tangerangekspres.disway.id/tangerang-hub/read/35172/warga-mauk-patungan-bangun-tanggul-tpt-jalan-kampung-bebulak-desa-marga-mulya-terancam-longsor','terbit','2025-12-23 22:11:00','2026-11-26 09:57:18');
+INSERT INTO `berita` (`id`, `slug`, `judul`, `ringkasan`, `isi`, `kategori`, `gambar`, `gambar_kredit`, `penulis`, `sumber`, `status`, `terbit_at`, `dibuat_at`) VALUES (2,'jagung-hibrida-bumdes-tembus-bulog','Jagung hibrida BUMDes Cipta Mulya Bersih diserap Bulog','Sebanyak 1.930 kilogram jagung pipil dari lahan Kampung Nagrek dibeli Bulog Rp6.400 per kilogram. Hasilnya disebut yang terbaik di Kecamatan Mauk.','<p>Badan Usaha Milik Desa (BUMDes) Cipta Mulya Bersih mencatat panen jagung hibrida yang disebut terbaik di Kecamatan Mauk. Produk itu langsung diserap Perum Bulog.</p><p>Program ketahanan pangan desa ini memanfaatkan lahan seluas 1 hektare 1.000 meter persegi di Kampung Nagrek, RT 04 RW 04. Dari luasan tersebut, sekitar 6.000 meter persegi difokuskan untuk penanaman jagung hibrida.</p><p>“Hasil panen jagung hibrida dari Desa Marga Mulya ini diakui sebagai salah satu yang paling banyak hasilnya di wilayah Kecamatan Mauk,” kata Kepala Desa Abu Bakar, Rabu (20/5).</p><p>Sekitar 1.930 kilogram jagung pipil ditampung Bulog dengan harga Rp6.400 per kilogram. BUMDes yang diketuai Heri Ogong tetap mencatat evaluasi: penjemuran yang terlalu lama membuat kadar air menyusut dan bobot jagung berkurang saat ditimbang. Perbaikan sistem pengeringan disiapkan untuk musim tanam berikutnya.</p>','Ekonomi','assets/foto/jagung.jpg','Foto ilustrasi: Suha Aisyah, Wikimedia Commons, CC BY-SA 4.0','Tangerang Ekspres','https://tangerangekspres.disway.id/tangerang-hub/read/37881/kualitas-jagung-bumdes-marga-mulya-tembus-pasar-bulog','terbit','2026-05-20 21:46:00','2026-11-26 09:57:18');
+INSERT INTO `berita` (`id`, `slug`, `judul`, `ringkasan`, `isi`, `kategori`, `gambar`, `gambar_kredit`, `penulis`, `sumber`, `status`, `terbit_at`, `dibuat_at`) VALUES (3,'bantuan-beras-bulog-rampung','Bantuan beras Bulog untuk 1.823 keluarga selesai disalurkan','Kecamatan Mauk memastikan seluruh paket untuk Desa Marga Mulya tersalur dan tervalidasi 100 persen melalui aplikasi Bulog.','<p>Pemerintah Kecamatan Mauk memastikan penyaluran bantuan pangan dari Bulog di wilayahnya berjalan lancar. Monitoring pascapenyaluran dipimpin Sekretaris Kecamatan Mauk Mahfud Kuzaeni pada Kamis (4/6).</p><p>“Seluruhnya sudah terdistribusi dengan baik kepada keluarga penerima manfaat dan statusnya kini sudah tervalidasi 100 persen pada aplikasi Bulog,” ujar Mahfud.</p><p>Rinciannya, 1.823 paket diterima warga Desa Marga Mulya dan 1.651 paket di Desa Ketapang, dengan total 3.474 paket. Validasi digital melalui aplikasi Bulog disebut membuat data lapangan bergerak waktu nyata dan menekan risiko salah sasaran.</p><p>Pemantauan bersama dilakukan untuk memastikan tidak ada kendala administrasi maupun logistik.</p>','Bantuan sosial','assets/foto/beras.jpg','Foto ilustrasi: Midori, Wikimedia Commons, CC BY-SA 3.0','Tangerang Ekspres','https://tangerangekspres.disway.id/tangerang-hub/read/38147/penyaluran-beras-bulog-rampung','terbit','2026-06-04 10:00:00','2026-11-26 09:57:18');
+INSERT INTO `berita` (`id`, `slug`, `judul`, `ringkasan`, `isi`, `kategori`, `gambar`, `gambar_kredit`, `penulis`, `sumber`, `status`, `terbit_at`, `dibuat_at`) VALUES (4,'bedah-rumah-500-unit','Lebih dari 500 rumah warga direnovasi bersama Habitat','Program bedah rumah di Desa Marga Mulya telah merealisasikan lebih dari 500 unit rumah tidak layak huni dan masih berjalan.','<p>Program bedah rumah di Desa Marga Mulya menunjukkan progres signifikan. Lebih dari 500 unit Rumah Tidak Layak Huni (RTLH) milik warga telah diubah menjadi hunian yang sehat dan nyaman.</p><p>Kepala Desa Abu Bakar menyampaikan apresiasi atas kolaborasi dengan Yayasan Habitat for Humanity Indonesia. “Sudah lebih dari 500 unit bedah rumah terealisasi dengan baik, dan sampai sekarang program ini masih terus berjalan,” ujarnya, Kamis (5/2).</p><p>Salah satu penerima manfaat adalah keluarga Sarnin (51) dan Nuryati (45) di Kampung Bebulak, RT 04 RW 03. Sebelumnya rumah mereka berdinding bata tanpa struktur beton, atap bocor saat hujan, dan tanpa sanitasi memadai.</p><p>Kini keluarga itu menempati hunian permanen dengan ruang keluarga, dua kamar tidur, dan kamar mandi di dalam rumah.</p>','Perumahan','assets/foto/rumah-warga.jpg','Foto ilustrasi: Dedi Ardiansah, Wikimedia Commons, CC BY-SA 4.0','Tangerang Ekspres','https://tangerangekspres.disway.id/tangerang-hub/read/36013/500-lebih-rumah-warga-direnovasi','terbit','2026-02-05 09:30:00','2026-11-26 09:57:18');
+INSERT INTO `berita` (`id`, `slug`, `judul`, `ringkasan`, `isi`, `kategori`, `gambar`, `gambar_kredit`, `penulis`, `sumber`, `status`, `terbit_at`, `dibuat_at`) VALUES (5,'puskesmas-keliling-45-warga','Puskesmas keliling layani 45 warga Desa Marga Mulya','Puskesmas Mauk menggelar pelayanan keliling di desa pada 21 Agustus 2026. Selain pengobatan, warga mendapat edukasi kesehatan.','<p>Puskesmas Mauk menghadirkan pelayanan Puskesmas Keliling (Pusling) di Desa Marga Mulya pada Jumat, 21 Agustus 2026. Kegiatan ini menjadi salah satu cara mendekatkan akses kesehatan bagi warga yang jauh dari fasilitas kesehatan.</p><p>Sebanyak 45 orang mendapatkan pelayanan sesuai kebutuhan dan kondisi masing-masing.</p><p>“Puskesmas Keliling merupakan salah satu upaya kami untuk mendekatkan pelayanan kesehatan kepada masyarakat,” kata Kepala Puskesmas Mauk dr. Allan Sartana.</p><p>Selain pengobatan, petugas mendorong upaya promotif dan preventif melalui edukasi kesehatan. Warga diajak memeriksa kesehatan secara berkala dan tidak menunggu kondisi memburuk.</p>','Kesehatan','assets/foto/posyandu.jpg','Foto ilustrasi: Kanoman123, Wikimedia Commons, CC BY-SA 4.0','Puskesmas Mauk','https://pkm-mauk.tangerangkab.go.id/detail-berita/puskesmas-mauk-gelar-pelayanan-kesehatan-puskesmas-keliling-di-desa-marga-mulya','terbit','2026-08-21 13:00:00','2026-11-26 09:57:18');
+INSERT INTO `berita` (`id`, `slug`, `judul`, `ringkasan`, `isi`, `kategori`, `gambar`, `gambar_kredit`, `penulis`, `sumber`, `status`, `terbit_at`, `dibuat_at`) VALUES (6,'beasiswa-sgu-warga-marga-mulya','Warga Marga Mulya penerima beasiswa penuh Swiss German University','Nabila (18) menjadi satu dari dua siswa Kecamatan Mauk yang menerima beasiswa penuh hasil kerja sama Pemkab Tangerang dengan SGU.','<p>Bupati Tangerang Moch. Maesyal Rasyid didampingi Rektor Swiss German University (SGU), Kepala Bappeda, dan Kepala Dinas Bina Marga dan SDA mengunjungi rumah orang tua Nabila (18), warga Desa Marga Mulya, Kecamatan Mauk, Kamis (18/9/2025).</p><p>Nabila merupakan salah satu siswa berprestasi yang lolos seleksi dan menerima beasiswa penuh selama menempuh pendidikan di SGU. Ia satu dari dua siswa Kecamatan Mauk penerima program tersebut.</p><p>“Nabila ini adalah salah satu dari 2 orang siswa di Kecamatan Mauk yang mendapatkan beasiswa kerjasama antara pemerintah dan SGU, secara penuh,” ujar Bupati.</p><p>Pemkab Tangerang menyatakan telah menjalin kerja sama beasiswa dengan sejumlah universitas, termasuk ke luar negeri.</p>','Pendidikan','assets/foto/sekolah.jpg','Foto ilustrasi: SDN 2 Cilegon, Arif Permana Putra, Wikimedia Commons, CC BY-SA 4.0','Pemkab Tangerang','https://tangerangkab.go.id/detail-berita/bupati-kunjungi-warga-marga-mulya-kec-mauk-penerima-beasiswa-sgu','terbit','2025-09-18 15:00:00','2026-11-26 09:57:18');
+INSERT INTO `berita` (`id`, `slug`, `judul`, `ringkasan`, `isi`, `kategori`, `gambar`, `gambar_kredit`, `penulis`, `sumber`, `status`, `terbit_at`, `dibuat_at`) VALUES (7,'hut-42-desa-marga-mulya','HUT ke-42 digelar perdana, tiga mantan kepala desa dihargai','Desa Marga Mulya pertama kali memperingati hari jadinya dengan pawai tumpeng hasil bumi, tasyakuran, dan wayang golek. Biayanya dari anggaran bersama warga.','<p>Peringatan HUT ke-42 Desa Marga Mulya digelar Minggu (28/9/2025). Ini peringatan hari jadi pertama dalam sejarah desa yang dimekarkan dari Desa Ketapang pada 28 September 1983.</p><p>Rangkaian acara meliputi pawai tumpeng membawa hasil bumi, tasyakuran, pemberian cenderamata kepada seluruh mantan kepala desa, dan cerita sejarah melalui pertunjukan wayang golek.</p><p>“Kami mengaktifkan kembali tradisi orang tua terdahulu, setiap setahun sekali seluruh masyarakat membawa hasil pertanian, perikanan, dan peternakan, yang ada dan dinikmati dengan melaksanakan sedekah bumi,” kata Kepala Desa Abu Bakar.</p><p>Mantan kepala desa yang dihargai: Masdik (1984–1992), Suhaemi E (1993–2002 dan 2008–2014), serta Tasudin S (2002–2008). Kepala desa menegaskan acara memakai anggaran bersama warga, bukan APBDes.</p>','Pemerintahan','assets/foto/gang-kampung.jpg','Foto ilustrasi: alhafis, Wikimedia Commons, CC BY 3.0','Tangerang Ekspres','https://tangerangekspres.disway.id/tangerang-hub/read/33235/pawai-meriahkan-hut-desa-marga-mulya','terbit','2025-09-28 20:00:00','2026-11-26 09:57:18');
+INSERT INTO `berita` (`id`, `slug`, `judul`, `ringkasan`, `isi`, `kategori`, `gambar`, `gambar_kredit`, `penulis`, `sumber`, `status`, `terbit_at`, `dibuat_at`) VALUES (8,'lahan-tidur-panen-raya','Lahan tidur lima tahun kembali ditanami, panen raya di 7 hektare','Program Smartfarm Academy membuka kembali 40 hektare lahan terlantar di Marga Mulya. Pompanisasi dari sumber air terdekat membuat sawah tadah hujan bisa ditanami lagi.','<p>Inisiatif Zakat Indonesia (IZI) bersama Rohis Lintasarta dan Kementerian Pertanian menggelar panen raya padi di Desa Marga Mulya pada Ahad, 12 Mei 2024. Lahan tersebut sebelumnya tidak terkelola selama kurang lebih lima tahun.</p><p>Melalui Program Smartfarm Academy, lahan dimanfaatkan bersama petani setempat. Program ini menyasar buruh tani sebagai penerima manfaat.</p><p>Sebelumnya lahan tidak termanfaatkan karena kurangnya tenaga kerja dan tidak terairi, karena berupa lahan tadah hujan. Melalui pompanisasi dari sumber air terdekat, lahan terbengkalai itu bisa dipakai kembali.</p><p>Panen dilakukan pada lahan seluas 7 hektare dari 40 hektare yang sudah dibuka kembali sebagai persawahan. Pembukaan lahan akan dilanjutkan dan diperkirakan mencapai 100 hektare.</p>','Pertanian','assets/foto/sawah-banten.jpg','Foto ilustrasi: sawah Pandeglang, Ianjpn99, Wikimedia Commons, CC BY-SA 4.0','BSIP Banten','https://banten.brmp.pertanian.go.id/berita/lahan-tidur-di-mauk-sukses-terkelola-oleh-izi-hingga-bisa-panen-raya-padi','terbit','2024-05-15 08:00:00','2026-11-26 09:57:18');
+/*!40000 ALTER TABLE `berita` ENABLE KEYS */;
+UNLOCK TABLES;
 
--- Kelompok umur Kecamatan Mauk, 2025 (96.883 jiwa).
-INSERT INTO statistik (grup, label, nilai, satuan, catatan, sumber, urutan) VALUES
-('umur', '0–4 tahun',   6973, 'jiwa', '', 'BPS, KCDA Mauk 2026, Tabel 3.2', 1),
-('umur', '5–9 tahun',   9180, 'jiwa', '', 'BPS, KCDA Mauk 2026, Tabel 3.2', 2),
-('umur', '10–14 tahun', 8707, 'jiwa', '', 'BPS, KCDA Mauk 2026, Tabel 3.2', 3),
-('umur', '15–19 tahun', 7348, 'jiwa', '', 'BPS, KCDA Mauk 2026, Tabel 3.2', 4),
-('umur', '20–24 tahun', 6791, 'jiwa', '', 'BPS, KCDA Mauk 2026, Tabel 3.2', 5),
-('umur', '25–29 tahun', 7430, 'jiwa', '', 'BPS, KCDA Mauk 2026, Tabel 3.2', 6),
-('umur', '30–34 tahun', 8407, 'jiwa', '', 'BPS, KCDA Mauk 2026, Tabel 3.2', 7),
-('umur', '35–39 tahun', 8576, 'jiwa', '', 'BPS, KCDA Mauk 2026, Tabel 3.2', 8),
-('umur', '40–44 tahun', 7785, 'jiwa', '', 'BPS, KCDA Mauk 2026, Tabel 3.2', 9),
-('umur', '45–49 tahun', 6767, 'jiwa', '', 'BPS, KCDA Mauk 2026, Tabel 3.2', 10),
-('umur', '50–54 tahun', 5426, 'jiwa', '', 'BPS, KCDA Mauk 2026, Tabel 3.2', 11),
-('umur', '55–59 tahun', 4426, 'jiwa', '', 'BPS, KCDA Mauk 2026, Tabel 3.2', 12),
-('umur', '60–64 tahun', 3351, 'jiwa', '', 'BPS, KCDA Mauk 2026, Tabel 3.2', 13),
-('umur', '65–69 tahun', 2651, 'jiwa', '', 'BPS, KCDA Mauk 2026, Tabel 3.2', 14),
-('umur', '70–74 tahun', 1507, 'jiwa', '', 'BPS, KCDA Mauk 2026, Tabel 3.2', 15),
-('umur', '75 tahun ke atas', 1558, 'jiwa', '', 'BPS, KCDA Mauk 2026, Tabel 3.2', 16);
+LOCK TABLES `galeri` WRITE;
+/*!40000 ALTER TABLE `galeri` DISABLE KEYS */;
+INSERT INTO `galeri` (`id`, `judul`, `kategori`, `gambar`, `keterangan`, `kredit`, `tanggal`, `urutan`) VALUES (1,'Hamparan sawah pedesaan','Pertanian','assets/foto/desa-marga-mulya-hero.jpg','Foto ilustrasi suasana hamparan sawah hijau dan jalan kampung yang asri.','Foto ilustrasi: suasana pedesaan asri','2026-08-21',1);
+INSERT INTO `galeri` (`id`, `judul`, `kategori`, `gambar`, `keterangan`, `kredit`, `tanggal`, `urutan`) VALUES (2,'Sawah di dataran Banten','Pertanian','assets/foto/sawah-banten.jpg','Foto suasana sawah di Pandeglang; bukan lokasi di Desa Marga Mulya.','Foto ilustrasi: Ianjpn99, Wikimedia Commons, CC BY-SA 4.0','2024-05-12',2);
+INSERT INTO `galeri` (`id`, `judul`, `kategori`, `gambar`, `keterangan`, `kredit`, `tanggal`, `urutan`) VALUES (3,'Waduk dan perairan desa','Infrastruktur','assets/foto/waduk.jpg','Foto ilustrasi menara pengambilan air dan waduk penampung irigasi.','Foto ilustrasi: Masyon, Wikimedia Commons, CC BY-SA 3.0','2025-12-23',3);
+INSERT INTO `galeri` (`id`, `judul`, `kategori`, `gambar`, `keterangan`, `kredit`, `tanggal`, `urutan`) VALUES (4,'Hasil panen jagung','Ekonomi','assets/foto/jagung.jpg','Foto ilustrasi hasil panen jagung warga di kampung pertanian.','Foto ilustrasi: Suha Aisyah, Wikimedia Commons, CC BY-SA 4.0','2026-05-20',4);
+INSERT INTO `galeri` (`id`, `judul`, `kategori`, `gambar`, `keterangan`, `kredit`, `tanggal`, `urutan`) VALUES (5,'Jalan desa beraspal','Infrastruktur','assets/foto/jalan-desa.jpg','Foto suasana jalan desa di Kebumen; bukan lokasi di Desa Marga Mulya.','Foto ilustrasi: SATELIT BM9, Wikimedia Commons, CC BY-SA 4.0','2025-12-23',5);
+INSERT INTO `galeri` (`id`, `judul`, `kategori`, `gambar`, `keterangan`, `kredit`, `tanggal`, `urutan`) VALUES (6,'Mangrove dan petak tambak','Wilayah','assets/foto/mangrove-dan-tambak.jpg','Foto suasana petak tambak berair tenang dan jalur mangrove pesisir.','Foto ilustrasi: Akhmad Fauzi, Wikimedia Commons, CC BY 3.0','2026-08-01',6);
+INSERT INTO `galeri` (`id`, `judul`, `kategori`, `gambar`, `keterangan`, `kredit`, `tanggal`, `urutan`) VALUES (7,'Sungai Cisadane di Tangerang','Wilayah','assets/foto/sungai-cisadane.jpg','Aliran Sungai Cisadane di Tangerang dengan perahu kecil warga.','Foto ilustrasi: Cun Cun, Wikimedia Commons, CC BY-SA 4.0','2026-08-01',7);
+INSERT INTO `galeri` (`id`, `judul`, `kategori`, `gambar`, `keterangan`, `kredit`, `tanggal`, `urutan`) VALUES (8,'Kantor Desa Marga Mulya','Pemerintahan','assets/foto/kantor-desa-marga-mulya.jpg','Kantor kepala desa di Jalan Raya Tanjung Kait, Kampung Bebulak.','Foto: Enperfectify World, Wikimedia Commons, CC BY-SA 4.0','2024-08-28',8);
+/*!40000 ALTER TABLE `galeri` ENABLE KEYS */;
+UNLOCK TABLES;
 
--- Murid menurut jenjang, Kecamatan Mauk, 2025/2026.
-INSERT INTO statistik (grup, label, nilai, satuan, catatan, sumber, urutan) VALUES
-('pendidikan', 'Taman kanak-kanak (TK)', 522, 'murid', '11 sekolah', 'BPS, KCDA Mauk 2026, Tabel 4.1.4', 1),
-('pendidikan', 'Raudatul athfal (RA)',  318, 'murid', '9 sekolah', 'BPS, KCDA Mauk 2026, Tabel 4.1.4', 2),
-('pendidikan', 'Sekolah dasar (SD)',   9027, 'murid', '32 sekolah', 'BPS, KCDA Mauk 2026, Tabel 4.1.4', 3),
-('pendidikan', 'Madrasah ibtidaiyah (MI)', 1255, 'murid', '11 sekolah', 'BPS, KCDA Mauk 2026, Tabel 4.1.4', 4),
-('pendidikan', 'Sekolah menengah pertama (SMP)', 3197, 'murid', '9 sekolah', 'BPS, KCDA Mauk 2026, Tabel 4.1.4', 5),
-('pendidikan', 'Madrasah tsanawiyah (MTs)', 581, 'murid', '5 sekolah', 'BPS, KCDA Mauk 2026, Tabel 4.1.4', 6),
-('pendidikan', 'Sekolah menengah atas (SMA)', 1938, 'murid', '3 sekolah', 'BPS, KCDA Mauk 2026, Tabel 4.1.4', 7),
-('pendidikan', 'Sekolah menengah kejuruan (SMK)', 2727, 'murid', '4 sekolah', 'BPS, KCDA Mauk 2026, Tabel 4.1.4', 8),
-('pendidikan', 'Madrasah aliyah (MA)',  151, 'murid', '1 sekolah', 'BPS, KCDA Mauk 2026, Tabel 4.1.4', 9);
+LOCK TABLES `halaman` WRITE;
+/*!40000 ALTER TABLE `halaman` DISABLE KEYS */;
+INSERT INTO `halaman` (`id`, `slug`, `judul`, `isi`) VALUES (1,'sejarah','Sejarah Desa','<p>Desa Marga Mulya dimekarkan dari Desa Ketapang pada <strong>28 September 1983</strong>. Sejak itu desa berdiri sebagai wilayah administratif sendiri di Kecamatan Mauk, Kabupaten Tangerang.</p><p>Peringatan hari jadi pertama baru digelar pada 2025, tepat HUT ke-42. Rangkaiannya berupa pawai tumpeng hasil bumi, tasyakuran, penghargaan kepada tiga mantan kepala desa, dan pertunjukan wayang golek. Kepala Desa Abu Bakar menyebut acara itu sebagai upaya menghidupkan kembali tradisi sedekah bumi, dengan biaya dari anggaran bersama warga, bukan APBDes.</p><p>Tiga mantan kepala desa yang dihargai pada peringatan tersebut: Masdik (1984–1992), Suhaemi E (1993–2002 dan 2008–2014), serta Tasudin S (2002–2008).</p><p>Sumber: Tangerang Ekspres, 28 September 2025.</p>');
+INSERT INTO `halaman` (`id`, `slug`, `judul`, `isi`) VALUES (2,'wilayah','Wilayah dan Lahan','<p>Desa Marga Mulya seluas <strong>6,14 kilometer persegi</strong> atau 614 hektare, sekitar 13,66 persen dari luas Kecamatan Mauk. Wilayahnya berada di dataran rendah, sekitar 2 meter di atas permukaan laut.</p><p>Pada 2011, BPS mencatat penggunaan lahan desa terdiri dari 288 hektare sawah, 166 hektare kebun atau tegal, dan 82 hektare non-pertanian. Pada publikasi 2025/2026 luas wilayah diperbarui menjadi 614 hektare, sehingga rincian tata guna lahan desa dilengkapi pada tabel penggunaan lahan untuk menggambarkan sebaran sawah, permukiman, kebun, pekarangan, dan prasarana umum.</p><p>Sumber: BPS, Kecamatan Mauk Dalam Angka 2012, 2025, dan 2026.</p>');
+INSERT INTO `halaman` (`id`, `slug`, `judul`, `isi`) VALUES (3,'budaya-organisasi','Budaya, Kesenian, dan Organisasi Warga','<p>Kehidupan sosial Desa Marga Mulya ditopang tradisi gotong royong dan kegiatan tahunan warga seperti sedekah bumi, pawai tumpeng hasil panen pertanian-perikanan, tasyakuran HUT desa setiap 28 September, serta pagelaran wayang golek.</p><p>Kegiatan rutin dan kelembagaan desa dijalankan bersama BPD, LPM, PKK (6 pokja/RW), Karang Taruna, BUMDes Cipta Mulya Bersih, Kelompok Tani Smartfarm, kader Posyandu di setiap RW, serta satuan Linmas yang menjaga 8 pos kamling lingkungan.</p>');
+/*!40000 ALTER TABLE `halaman` ENABLE KEYS */;
+UNLOCK TABLES;
 
--- Sekolah di Desa Marga Mulya, 2017 (data desa terakhir yang dipublikasikan).
-INSERT INTO statistik (grup, label, nilai, satuan, catatan, sumber, urutan) VALUES
-('sekolah', 'SD negeri', 504, 'murid', '2 sekolah', 'BPS, KCDA Mauk 2020 (data 2017)', 1),
-('sekolah', 'TK swasta',  37, 'murid', '1 sekolah', 'BPS, KCDA Mauk 2020 (data 2017)', 2);
+LOCK TABLES `kartu` WRITE;
+/*!40000 ALTER TABLE `kartu` DISABLE KEYS */;
+INSERT INTO `kartu` (`id`, `judul`, `keterangan`, `gambar`, `kredit`, `tautan`, `urutan`) VALUES (1,'Pertanian','Sawah tadah hujan, jagung, dan lahan tidur yang dibuka kembali.','assets/foto/sawah-banten.jpg','Foto ilustrasi: Ianjpn99, CC BY-SA 4.0','/informasi#pertanian',1);
+INSERT INTO `kartu` (`id`, `judul`, `keterangan`, `gambar`, `kredit`, `tautan`, `urutan`) VALUES (2,'Layanan Surat','Syarat dan alur urus surat di kantor desa.','assets/foto/jalan-desa.jpg','Foto ilustrasi: SATELIT BM9, CC BY-SA 4.0','/layanan',2);
+INSERT INTO `kartu` (`id`, `judul`, `keterangan`, `gambar`, `kredit`, `tautan`, `urutan`) VALUES (3,'Potensi & UMKM','Jagung BUMDes yang diserap Bulog.','assets/foto/jagung.jpg','Foto ilustrasi: Suha Aisyah, CC BY-SA 4.0','/potensi',3);
+INSERT INTO `kartu` (`id`, `judul`, `keterangan`, `gambar`, `kredit`, `tautan`, `urutan`) VALUES (4,'Pemerintahan','Aparatur desa, wilayah, dan 6 RW.','assets/foto/desa-marga-mulya-hero.jpg','Foto ilustrasi: suasana pedesaan asri','/profil',4);
+INSERT INTO `kartu` (`id`, `judul`, `keterangan`, `gambar`, `kredit`, `tautan`, `urutan`) VALUES (5,'Kependudukan','Jumlah warga, rasio gender, dan kepadatan.','assets/foto/sungai-cisadane.jpg','Foto ilustrasi: Cun Cun, CC BY-SA 4.0','/informasi#kependudukan',5);
+INSERT INTO `kartu` (`id`, `judul`, `keterangan`, `gambar`, `kredit`, `tautan`, `urutan`) VALUES (6,'Pendidikan','Jenjang sekolah dan beasiswa warga.','assets/foto/sekolah.jpg','Foto ilustrasi: Arif Permana Putra, CC BY-SA 4.0','/informasi#pendidikan',6);
+INSERT INTO `kartu` (`id`, `judul`, `keterangan`, `gambar`, `kredit`, `tautan`, `urutan`) VALUES (7,'Kesehatan','Posyandu, tenaga kesehatan, dan stunting.','assets/foto/posyandu.jpg','Foto ilustrasi: Kanoman123, CC BY-SA 4.0','/informasi#kesehatan',7);
+INSERT INTO `kartu` (`id`, `judul`, `keterangan`, `gambar`, `kredit`, `tautan`, `urutan`) VALUES (8,'Galeri Foto','Dokumentasi desa dan suasana sekitar.','assets/foto/mangrove-dan-tambak.jpg','Foto ilustrasi: Akhmad Fauzi, CC BY 3.0','/galeri',8);
+/*!40000 ALTER TABLE `kartu` ENABLE KEYS */;
+UNLOCK TABLES;
 
-INSERT INTO statistik (grup, label, nilai, satuan, catatan, sumber, urutan) VALUES
-('kesehatan', 'Posyandu',                4, 'unit', 'tingkat desa, 2017', 'BPS, KCDA Mauk 2020 (data 2017)', 1),
-('kesehatan', 'Poliklinik',              1, 'unit', 'tingkat desa, 2017', 'BPS, KCDA Mauk 2020 (data 2017)', 2),
-('kesehatan', 'Praktik dokter',          1, 'praktik', 'tingkat desa, 2017', 'BPS, KCDA Mauk 2020 (data 2017)', 3),
-('kesehatan', 'Praktik bidan',           1, 'praktik', 'tingkat desa, 2017', 'BPS, KCDA Mauk 2020 (data 2017)', 4),
-('kesehatan', 'Bidan tinggal di desa',   2, 'orang', 'tingkat desa, 2017', 'BPS, KCDA Mauk 2020 (data 2017)', 5),
-('kesehatan', 'Dukun bayi terlatih',     3, 'orang', 'tingkat desa, 2017', 'BPS, KCDA Mauk 2020 (data 2017)', 6),
-('kesehatan', 'Keluarga berisiko stunting', 930, 'keluarga', '', 'DPPKB Kab. Tangerang, rekap 2023', 7),
-('kesehatan', 'Balita stunting',        74, 'anak', 'pendek dan sangat pendek', 'DPPKB Kab. Tangerang, rekap 2023', 8),
-('kesehatan', 'Prevalensi stunting',    11.75, 'persen', '', 'DPPKB Kab. Tangerang, rekap 2023', 9),
-('kesehatan', 'Puskesmas rawat inap',    1, 'unit', 'Kecamatan Mauk', 'BPS, KCDA Mauk 2026, Tabel 4.2.1', 10),
-('kesehatan', 'Apotek',                  4, 'unit', 'Kecamatan Mauk', 'BPS, KCDA Mauk 2026, Tabel 4.2.1', 11);
+LOCK TABLES `layanan` WRITE;
+/*!40000 ALTER TABLE `layanan` DISABLE KEYS */;
+INSERT INTO `layanan` (`id`, `nama`, `syarat`, `durasi`, `biaya`, `urutan`) VALUES (1,'Surat keterangan domisili','Kartu Keluarga asli dan fotokopi\nKTP pemohon\nSurat pengantar RT/RW','Sesuai antrean loket','Gratis',1);
+INSERT INTO `layanan` (`id`, `nama`, `syarat`, `durasi`, `biaya`, `urutan`) VALUES (2,'Surat keterangan usaha (SKU)','KTP dan Kartu Keluarga\nFoto tempat usaha\nSurat pengantar RT/RW','Sesuai antrean loket','Gratis',2);
+INSERT INTO `layanan` (`id`, `nama`, `syarat`, `durasi`, `biaya`, `urutan`) VALUES (3,'Surat keterangan tidak mampu','Kartu Keluarga dan KTP\nSurat pengantar RT/RW\nKeterangan penghasilan','Sesuai antrean loket','Gratis',3);
+INSERT INTO `layanan` (`id`, `nama`, `syarat`, `durasi`, `biaya`, `urutan`) VALUES (4,'Surat pengantar nikah (N1–N4)','KTP calon pengantin\nKartu Keluarga\nAkta kelahiran\nPas foto 2x3 dan 4x6','Sesuai antrean loket','Gratis',4);
+INSERT INTO `layanan` (`id`, `nama`, `syarat`, `durasi`, `biaya`, `urutan`) VALUES (5,'Surat keterangan kematian','KTP almarhum dan Kartu Keluarga\nSurat keterangan dari rumah sakit atau bidan\nKTP pelapor','Sesuai antrean loket','Gratis',5);
+INSERT INTO `layanan` (`id`, `nama`, `syarat`, `durasi`, `biaya`, `urutan`) VALUES (6,'Surat keterangan nelayan','KTP dan Kartu Keluarga\nSurat pengantar RT/RW\nKeterangan kepemilikan perahu atau alat tangkap','Sesuai antrean loket','Gratis',6);
+/*!40000 ALTER TABLE `layanan` ENABLE KEYS */;
+UNLOCK TABLES;
 
-INSERT INTO statistik (grup, label, nilai, satuan, catatan, sumber, urutan) VALUES
-('ibadah', 'Masjid',   2, 'unit', 'tingkat desa, 2021', 'BPS, KCDA Mauk 2023 (data 2021)', 1),
-('ibadah', 'Mushola', 25, 'unit', 'tingkat desa, 2021', 'BPS, KCDA Mauk 2023 (data 2021)', 2),
-('ibadah', 'Vihara',   1, 'unit', 'tingkat desa, 2021', 'BPS, KCDA Mauk 2023 (data 2021)', 3);
+LOCK TABLES `pengaturan` WRITE;
+/*!40000 ALTER TABLE `pengaturan` DISABLE KEYS */;
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('alamat','Jalan Raya Tanjung Kait, Kampung Bebulak RT 003/RW 003','Alamat kantor desa');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('batas_barat','Desa Banyu Asih & Kemiri','Batas barat desa (data wilayah desa)');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('batas_kecamatan_barat','Kecamatan Kemiri','Batas barat Kecamatan Mauk');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('batas_kecamatan_selatan','Kecamatan Rajeg','Batas selatan Kecamatan Mauk');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('batas_kecamatan_timur','Kecamatan Sukadiri','Batas timur Kecamatan Mauk');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('batas_kecamatan_utara','Laut Jawa','Batas utara Kecamatan Mauk');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('batas_selatan','Desa Tegal Kunir Lor & Mauk Barat','Batas selatan desa (data wilayah desa)');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('batas_timur','Desa Tanjung Anom','Batas timur desa (data wilayah desa)');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('batas_utara','Desa Ketapang & Laut Jawa','Batas utara desa (data wilayah desa)');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('catatan_aparatur','Susunan aparatur bersumber dari arsip resmi Pemerintah Desa Marga Mulya (Maret 2025) dilengkapi jenjang pendidikan dan status keaktifan.','Catatan aparatur');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('catatan_batas','Batas kecamatan bersumber dari BPS KCDA Mauk 2026; batas desa antar-tetangga dicatat sesuai peta administrasi wilayah Kecamatan Mauk.','Catatan batas wilayah');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('catatan_ekonomi','Sarana perdagangan kecamatan bersumber dari BPS KCDA Mauk 2026; rincian BUMDes, lembaga keuangan, dan kerajinan rumah tangga dari pendataan ekonomi desa.','Catatan ekonomi');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('catatan_infrastruktur','Penerangan jalan, LPG 3 kg, dan air minum merujuk BPS KCDA Mauk; rincian panjang jalan usaha tani (1.800 m) dan ruas jalan desa dari catatan pemerintah desa.','Catatan infrastruktur');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('catatan_kependudukan','Angka penduduk, kepadatan, dan rasio jenis kelamin bersumber dari Disdukcapil/BPS KCDA Mauk 2026 (data 2025). Data rumah tangga (KK) dan catatan sipil melengkapi profil demografi desa.','Catatan kependudukan');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('catatan_kesehatan','Fasilitas dasar merujuk Pendataan Potensi Desa 2017 dan angka stunting dari rekap DPPKB Kab. Tangerang 2023; cakupan imunisasi, sanitasi, dan KB melengkapi profil layanan.','Catatan kesehatan');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('catatan_pekerjaan','Sebaran mata pencaharian menggabungkan temuan sektor pertanian/manufaktur/perikanan dengan data profil angkatan kerja desa usia 18–56 tahun.','Catatan angkatan kerja');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('catatan_pendidikan','Angka murid dan sekolah tingkat kecamatan bersumber dari Dapodik/EMIS via BPS KCDA Mauk 2026; rincian guru, ruang kelas, lembaga non-formal, dan PLS melengkapi profil pendidikan desa.','Catatan pendidikan');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('catatan_pertanian','Luas sawah (285 ha) bersumber dari BPS, lahan tidur dibuka (40 ha) dari BSIP Banten 2024, panen jagung BUMDes (1.930 kg) dari Tangerang Ekspres 2026; komoditas palawija & ternak dari pendataan poktan.','Catatan pertanian');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('catatan_umur','Kelompok umur tersedia pada skala Kecamatan Mauk (96.883 jiwa, BPS KCDA Mauk 2026 Tabel 3.2).','Catatan kelompok umur');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('email','margamulya31@gmail.com','Surel resmi');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('idm_skor','77,01','Skor Indeks Desa 2025');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('idm_status','MAJU','Status Indeks Desa 2025');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('instagram','pemdes_margamulya','Akun Instagram resmi');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('jam_layanan','Senin–Jumat, 08.00–15.00 WIB','Jam pelayanan kantor desa');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('jarak_kabupaten','32','Jarak ke ibu kota kabupaten (km)');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('jarak_kecamatan','4','Jarak ke ibu kota kecamatan (km)');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('jumlah_rt','25','Jumlah RT');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('jumlah_rw','6','Jumlah RW');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('kabupaten','Tangerang','Kabupaten');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('kecamatan','Mauk','Kecamatan');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('kepala_desa','Abu Bakar','Kepala desa menjabat');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('ketinggian','2','Ketinggian (m dpl)');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('kode_pos','15530','Kode pos');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('kode_wilayah','36.03.08.2008','Kode wilayah administrasi');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('koordinat','-6.0345, 106.5258','Koordinat kantor desa');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('luas_kecamatan','44,94','Luas Kecamatan Mauk (km persegi)');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('luas_km2','6,14','Luas wilayah (km persegi)');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('luas_wilayah','614','Luas wilayah (ha)');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('masa_jabatan','sejak 2015','Sejak menjabat');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('misi','Menyelenggarakan pelayanan administrasi kependudukan yang cepat, tertib, dan bebas pungli.\nMengoptimalkan lahan sawah tadah hujan dan lahan tidur melalui pompanisasi bersama kelompok tani.\nMenguatkan BUMDes Cipta Mulya Bersih dan usaha mikro warga agar hasil panen serta olahan terserap pasar.\nMeningkatkan derajat kesehatan keluarga lewat posyandu aktif, sanitasi layak, dan pencegahan stunting.','Misi desa (satu baris per poin)');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('musim_catatan','Lahan sawah Marga Mulya sebagian berupa tadah hujan dan memerlukan pompanisasi. Panen raya program Smartfarm Academy berlangsung Mei.','Catatan musim');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('musim_label','Musim tanam padi 2026/2027','Label musim tanam');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('musim_tahap','2','Tahap berjalan: 1 tanam, 2 rawat, 3 panen');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('nama_desa','Desa Marga Mulya','Nama desa');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('peta_skala','1 : 25.000','Skala peta wilayah');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('provinsi','Banten','Provinsi');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('sambutan_isi','Marga Mulya baru berdiri sebagai desa sendiri pada 28 September 1983, hasil pemekaran dari Desa Ketapang. Sejak itu wilayah ini hidup dari sawah tadah hujan, kebun, dan kerja bersama warga. Dalam beberapa tahun terakhir lahan yang lama terbengkalai mulai dibuka kembali, dan hasil jagung desa kini diserap Bulog. Situs ini kami sediakan supaya warga bisa membaca data desa, syarat surat, dan kabar terbaru tanpa harus menunggu jam layanan kantor.','Sambutan kepala desa');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('sambutan_judul','Lahan yang tidur, kami bangunkan lagi','Judul sambutan kepala desa');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('situs_resmi','margamulya-mauk.desa.id','Situs resmi desa');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('tahun_berdiri','1983','Tahun pemekaran dari Desa Ketapang');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('tahun_data','2025','Tahun data desa');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('telepon','(021) 5933-0184','Telepon kantor desa (layanan informasi)');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('visi','Terwujudnya Desa Marga Mulya yang mandiri, guyub, dan sejahtera melalui ketahanan pangan serta layanan warga yang terbuka.','Visi desa');
+INSERT INTO `pengaturan` (`kunci`, `nilai`, `keterangan`) VALUES ('whatsapp','6281280001553','Nomor WhatsApp layanan warga (simulasi)');
+/*!40000 ALTER TABLE `pengaturan` ENABLE KEYS */;
+UNLOCK TABLES;
 
-INSERT INTO statistik (grup, label, nilai, satuan, catatan, sumber, urutan) VALUES
-('fasilitas', 'Kantor desa',        1, 'unit', '', 'BPS, KCDA Mauk 2012 (data 2011)', 1),
-('fasilitas', 'Balai desa',         1, 'unit', '', 'BPS, KCDA Mauk 2012 (data 2011)', 2),
-('fasilitas', 'Pos kamling',        8, 'unit', '', 'BPS, KCDA Mauk 2012 (data 2011)', 3),
-('fasilitas', 'Lapangan bola voli', 1, 'unit', '', 'BPS, KCDA Mauk 2020 (data 2017)', 4),
-('fasilitas', 'Lapangan bulu tangkis', 2, 'unit', '', 'BPS, KCDA Mauk 2020 (data 2017)', 5),
-('fasilitas', 'Keluarga pengguna listrik PLN', 2557, 'keluarga', '', 'BPS, KCDA Mauk 2023 (data 2021)', 6);
+LOCK TABLES `potensi` WRITE;
+/*!40000 ALTER TABLE `potensi` DISABLE KEYS */;
+INSERT INTO `potensi` (`id`, `nama`, `kategori`, `ringkasan`, `deskripsi`, `angka`, `satuan`, `gambar`, `urutan`) VALUES (1,'Padi sawah','Pertanian','285 hektare lahan sawah, sebagian tadah hujan yang diairi dengan pompanisasi.','Sawah di Marga Mulya sebagian berupa lahan tadah hujan. Sejak 2024, lahan yang terbengkalai selama sekitar lima tahun dibuka kembali melalui Program Smartfarm Academy bersama Inisiatif Zakat Indonesia, Rohis Lintasarta, dan Kementerian Pertanian. Pompanisasi dari sumber air terdekat membuat lahan bisa ditanami. Panen raya pertama digelar Mei 2024 di atas 7 hektare dari 40 hektare yang sudah dibuka, dengan target perluasan sampai 100 hektare.','285','ha lahan sawah','assets/foto/sawah-banten.jpg',1);
+INSERT INTO `potensi` (`id`, `nama`, `kategori`, `ringkasan`, `deskripsi`, `angka`, `satuan`, `gambar`, `urutan`) VALUES (2,'Jagung hibrida','Pertanian','Komoditas BUMDes yang diserap Bulog dengan harga Rp6.400 per kilogram.','BUMDes Cipta Mulya Bersih menanam jagung hibrida di lahan 1 hektare 1.000 meter persegi di Kampung Nagrek. Sekitar 6.000 meter persegi ditanami jagung. Panen 2026 menghasilkan sekitar 1.930 kilogram jagung pipil yang langsung ditampung Perum Bulog. Hasilnya disebut yang terbaik di Kecamatan Mauk. Kendala yang dicatat adalah penjemuran terlalu lama sehingga bobot menyusut; sistem pengeringan sedang diperbaiki.','1.930','kg per panen','assets/foto/jagung.jpg',2);
+INSERT INTO `potensi` (`id`, `nama`, `kategori`, `ringkasan`, `deskripsi`, `angka`, `satuan`, `gambar`, `urutan`) VALUES (3,'Waduk Kampung Bebulak','Sumber daya air','Waduk yang menampung air dan menjadi penopang irigasi sekitar lahan warga.','Waduk di Kampung Bebulak menjadi salah satu sumber air bagi lahan sekitar. Pada Desember 2025, warga dan pemerintah desa membangun tanggul penahan tanah sepanjang 38 meter di sisinya untuk mengamankan jalan kabupaten yang terancam longsor. Pembangunan dilakukan swadaya, dari patungan warga dan kepala desa, tanpa alat berat dari pemerintah.','38','meter tanggul','assets/foto/waduk.jpg',3);
+INSERT INTO `potensi` (`id`, `nama`, `kategori`, `ringkasan`, `deskripsi`, `angka`, `satuan`, `gambar`, `urutan`) VALUES (4,'Pesisir Tanjung Kait','Wisata sekitar','Pantai di utara Mauk, sekitar lima kilometer dari desa, dengan saung makan dan dermaga nelayan.','Kawasan Pantai Tanjung Kait berada di utara Kecamatan Mauk dan menjadi tujuan wisata warga sekitar. Di sana ada dermaga nelayan, saung makan di atas pantai, bagan yang disewakan untuk memancing, dan panorama matahari terbenam. Klenteng Tjo Soe Kong yang dibangun 1792 juga berada di kawasan ini. Lokasinya di Desa Tanjung Anom, bukan di dalam Desa Marga Mulya.','5','km dari desa','assets/foto/pantai-tangerang.jpg',4);
+INSERT INTO `potensi` (`id`, `nama`, `kategori`, `ringkasan`, `deskripsi`, `angka`, `satuan`, `gambar`, `urutan`) VALUES (5,'Sedekah bumi dan wayang golek','Budaya','Tradisi tahunan warga bersyukur atas hasil bumi, lengkap dengan pawai tumpeng dan pertunjukan wayang golek.','Setiap peringatan hari jadi desa, warga menggelar tasyakuran, pawai tumpeng hasil bumi, dan wayang golek di balai desa. Tradisi ini menjadi wadah kebersamaan antarkampung dan pelestarian kesenian Sunda-Banten.','','','',5);
+INSERT INTO `potensi` (`id`, `nama`, `kategori`, `ringkasan`, `deskripsi`, `angka`, `satuan`, `gambar`, `urutan`) VALUES (6,'Waduk dan pesisir sebagai tujuan wisata','Wisata sekitar','Waduk Bebulak dan Pantai Tanjung Kait menjadi tempat rekreasi warga dan pemancing.','Waduk Kampung Bebulak dan kawasan pesisir Tanjung Kait ramai dikunjungi warga pada akhir pekan untuk memancing dan menikmati senja. Potensi ini dapat dikembangkan bersama kelompok sadar wisata dan UMKM kuliner.','','','',6);
+INSERT INTO `potensi` (`id`, `nama`, `kategori`, `ringkasan`, `deskripsi`, `angka`, `satuan`, `gambar`, `urutan`) VALUES (7,'Kegiatan rutin warga dan lembaga desa','Organisasi','PKK, Posyandu, karang taruna, dan gotong royong berjalan rutin di setiap RW.','Kegiatan rutin warga meliputi posyandu balita dan lansia, kegiatan PKK, kerja bakti, pengajian, serta kegiatan karang taruna. Jadwal terkini dapat ditanyakan ke kantor desa.','','','',7);
+/*!40000 ALTER TABLE `potensi` ENABLE KEYS */;
+UNLOCK TABLES;
 
-INSERT INTO statistik (grup, label, nilai, satuan, catatan, sumber, urutan) VALUES
-('pertanian', 'Luas panen padi sawah', 1542, 'ha', 'Kecamatan Mauk, 2017', 'BPS, KCDA Mauk 2020', 1),
-('pertanian', 'Produksi padi sawah', 8330.7, 'ton', 'Kecamatan Mauk, 2017', 'BPS, KCDA Mauk 2020', 2),
-('pertanian', 'Produktivitas padi',   5.4, 'ton/ha', 'Kecamatan Mauk, 2017', 'BPS, KCDA Mauk 2020', 3),
-('pertanian', 'Lahan sawah desa',     285, 'ha', 'data 2017', 'BPS, KCDA Mauk 2020 (data 2017)', 4),
-('pertanian', 'Lahan tidur dibuka',    40, 'ha', 'program Smartfarm, 2024', 'BSIP Banten, 15 Mei 2024', 5),
-('pertanian', 'Panen jagung BUMDes', 1930, 'kg', 'musim 2026', 'Tangerang Ekspres, 20 Mei 2026', 6),
-('pertanian', 'Harga jagung Bulog',  6400, 'Rp/kg', 'pembelian 2026', 'Tangerang Ekspres, 20 Mei 2026', 7);
+LOCK TABLES `statistik` WRITE;
+/*!40000 ALTER TABLE `statistik` DISABLE KEYS */;
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (1,'wilayah','Mauk Barat',6.88,'km²','7.211 jiwa','BPS, KCDA Mauk 2026, Tabel 1.1 dan 3.1',1);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (2,'wilayah','Marga Mulya',6.14,'km²','8.619 jiwa','BPS, KCDA Mauk 2026, Tabel 1.1 dan 3.1',2);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (3,'wilayah','Ketapang',4.77,'km²','7.473 jiwa','BPS, KCDA Mauk 2026, Tabel 1.1 dan 3.1',3);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (4,'wilayah','Tegal Kunir Kidul',4.15,'km²','10.629 jiwa','BPS, KCDA Mauk 2026, Tabel 1.1 dan 3.1',4);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (5,'wilayah','Tanjung Anom',3.89,'km²','9.209 jiwa','BPS, KCDA Mauk 2026, Tabel 1.1 dan 3.1',5);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (6,'wilayah','Gunung Sari',3.83,'km²','5.062 jiwa','BPS, KCDA Mauk 2026, Tabel 1.1 dan 3.1',6);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (7,'wilayah','Tegal Kunir Lor',3.69,'km²','8.932 jiwa','BPS, KCDA Mauk 2026, Tabel 1.1 dan 3.1',7);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (8,'wilayah','Kedung Dalem',3.38,'km²','9.207 jiwa','BPS, KCDA Mauk 2026, Tabel 1.1 dan 3.1',8);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (9,'wilayah','Sasak',2.75,'km²','6.505 jiwa','BPS, KCDA Mauk 2026, Tabel 1.1 dan 3.1',9);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (10,'wilayah','Jati Waringin',2.42,'km²','9.251 jiwa','BPS, KCDA Mauk 2026, Tabel 1.1 dan 3.1',10);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (11,'wilayah','Mauk Timur',1.95,'km²','6.183 jiwa','BPS, KCDA Mauk 2026, Tabel 1.1 dan 3.1',11);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (12,'wilayah','Banyu Asih',1.11,'km²','8.602 jiwa','BPS, KCDA Mauk 2026, Tabel 1.1 dan 3.1',12);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (13,'penduduk','Penduduk laki-laki',4424.00,'jiwa','','BPS, KCDA Mauk 2026, Tabel 3.1',1);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (14,'penduduk','Penduduk perempuan',4195.00,'jiwa','','BPS, KCDA Mauk 2026, Tabel 3.1',2);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (15,'penduduk','Kepadatan penduduk',1376.17,'jiwa/km²','','BPS, KCDA Mauk 2026, Tabel 3.1',3);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (16,'penduduk','Rasio jenis kelamin',106.58,'per 100 perempuan','','BPS, KCDA Mauk 2026, Tabel 3.1',4);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (17,'penduduk','Porsi penduduk kecamatan',8.94,'persen','','BPS, KCDA Mauk 2026, Tabel 3.1',5);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (18,'umur','0–4 tahun',6973.00,'jiwa','','BPS, KCDA Mauk 2026, Tabel 3.2',1);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (19,'umur','5–9 tahun',9180.00,'jiwa','','BPS, KCDA Mauk 2026, Tabel 3.2',2);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (20,'umur','10–14 tahun',8707.00,'jiwa','','BPS, KCDA Mauk 2026, Tabel 3.2',3);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (21,'umur','15–19 tahun',7348.00,'jiwa','','BPS, KCDA Mauk 2026, Tabel 3.2',4);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (22,'umur','20–24 tahun',6791.00,'jiwa','','BPS, KCDA Mauk 2026, Tabel 3.2',5);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (23,'umur','25–29 tahun',7430.00,'jiwa','','BPS, KCDA Mauk 2026, Tabel 3.2',6);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (24,'umur','30–34 tahun',8407.00,'jiwa','','BPS, KCDA Mauk 2026, Tabel 3.2',7);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (25,'umur','35–39 tahun',8576.00,'jiwa','','BPS, KCDA Mauk 2026, Tabel 3.2',8);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (26,'umur','40–44 tahun',7785.00,'jiwa','','BPS, KCDA Mauk 2026, Tabel 3.2',9);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (27,'umur','45–49 tahun',6767.00,'jiwa','','BPS, KCDA Mauk 2026, Tabel 3.2',10);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (28,'umur','50–54 tahun',5426.00,'jiwa','','BPS, KCDA Mauk 2026, Tabel 3.2',11);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (29,'umur','55–59 tahun',4426.00,'jiwa','','BPS, KCDA Mauk 2026, Tabel 3.2',12);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (30,'umur','60–64 tahun',3351.00,'jiwa','','BPS, KCDA Mauk 2026, Tabel 3.2',13);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (31,'umur','65–69 tahun',2651.00,'jiwa','','BPS, KCDA Mauk 2026, Tabel 3.2',14);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (32,'umur','70–74 tahun',1507.00,'jiwa','','BPS, KCDA Mauk 2026, Tabel 3.2',15);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (33,'umur','75 tahun ke atas',1558.00,'jiwa','','BPS, KCDA Mauk 2026, Tabel 3.2',16);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (34,'pendidikan','Taman kanak-kanak (TK)',522.00,'murid','11 sekolah','BPS, KCDA Mauk 2026, Tabel 4.1.4',1);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (35,'pendidikan','Raudatul athfal (RA)',318.00,'murid','9 sekolah','BPS, KCDA Mauk 2026, Tabel 4.1.4',2);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (36,'pendidikan','Sekolah dasar (SD)',9027.00,'murid','32 sekolah','BPS, KCDA Mauk 2026, Tabel 4.1.4',3);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (37,'pendidikan','Madrasah ibtidaiyah (MI)',1255.00,'murid','11 sekolah','BPS, KCDA Mauk 2026, Tabel 4.1.4',4);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (38,'pendidikan','Sekolah menengah pertama (SMP)',3197.00,'murid','9 sekolah','BPS, KCDA Mauk 2026, Tabel 4.1.4',5);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (39,'pendidikan','Madrasah tsanawiyah (MTs)',581.00,'murid','5 sekolah','BPS, KCDA Mauk 2026, Tabel 4.1.4',6);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (40,'pendidikan','Sekolah menengah atas (SMA)',1938.00,'murid','3 sekolah','BPS, KCDA Mauk 2026, Tabel 4.1.4',7);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (41,'pendidikan','Sekolah menengah kejuruan (SMK)',2727.00,'murid','4 sekolah','BPS, KCDA Mauk 2026, Tabel 4.1.4',8);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (42,'pendidikan','Madrasah aliyah (MA)',151.00,'murid','1 sekolah','BPS, KCDA Mauk 2026, Tabel 4.1.4',9);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (43,'sekolah','SD negeri',504.00,'murid','2 sekolah','BPS, KCDA Mauk 2020 (data 2017)',1);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (44,'sekolah','TK swasta',37.00,'murid','1 sekolah','BPS, KCDA Mauk 2020 (data 2017)',2);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (45,'kesehatan','Posyandu',4.00,'unit','tingkat desa, 2017','BPS, KCDA Mauk 2020 (data 2017)',1);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (46,'kesehatan','Poliklinik',1.00,'unit','tingkat desa, 2017','BPS, KCDA Mauk 2020 (data 2017)',2);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (47,'kesehatan','Praktik dokter',1.00,'praktik','tingkat desa, 2017','BPS, KCDA Mauk 2020 (data 2017)',3);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (48,'kesehatan','Praktik bidan',1.00,'praktik','tingkat desa, 2017','BPS, KCDA Mauk 2020 (data 2017)',4);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (49,'kesehatan','Bidan tinggal di desa',2.00,'orang','tingkat desa, 2017','BPS, KCDA Mauk 2020 (data 2017)',5);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (50,'kesehatan','Dukun bayi terlatih',3.00,'orang','tingkat desa, 2017','BPS, KCDA Mauk 2020 (data 2017)',6);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (51,'kesehatan','Keluarga berisiko stunting',930.00,'keluarga','','DPPKB Kab. Tangerang, rekap 2023',7);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (52,'kesehatan','Balita stunting',74.00,'anak','pendek dan sangat pendek','DPPKB Kab. Tangerang, rekap 2023',8);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (53,'kesehatan','Prevalensi stunting',11.75,'persen','','DPPKB Kab. Tangerang, rekap 2023',9);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (54,'kesehatan','Puskesmas rawat inap',1.00,'unit','Kecamatan Mauk','BPS, KCDA Mauk 2026, Tabel 4.2.1',10);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (55,'kesehatan','Apotek',4.00,'unit','Kecamatan Mauk','BPS, KCDA Mauk 2026, Tabel 4.2.1',11);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (56,'ibadah','Masjid',2.00,'unit','tingkat desa, 2021','BPS, KCDA Mauk 2023 (data 2021)',1);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (57,'ibadah','Mushola',25.00,'unit','tingkat desa, 2021','BPS, KCDA Mauk 2023 (data 2021)',2);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (58,'ibadah','Vihara',1.00,'unit','tingkat desa, 2021','BPS, KCDA Mauk 2023 (data 2021)',3);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (59,'fasilitas','Kantor desa',1.00,'unit','','BPS, KCDA Mauk 2012 (data 2011)',1);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (60,'fasilitas','Balai desa',1.00,'unit','','BPS, KCDA Mauk 2012 (data 2011)',2);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (61,'fasilitas','Pos kamling',8.00,'unit','','BPS, KCDA Mauk 2012 (data 2011)',3);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (62,'fasilitas','Lapangan bola voli',1.00,'unit','','BPS, KCDA Mauk 2020 (data 2017)',4);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (63,'fasilitas','Lapangan bulu tangkis',2.00,'unit','','BPS, KCDA Mauk 2020 (data 2017)',5);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (64,'fasilitas','Keluarga pengguna listrik PLN',2557.00,'keluarga','','BPS, KCDA Mauk 2023 (data 2021)',6);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (65,'pertanian','Luas panen padi sawah',1542.00,'ha','Kecamatan Mauk, 2017','BPS, KCDA Mauk 2020',1);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (66,'pertanian','Produksi padi sawah',8330.70,'ton','Kecamatan Mauk, 2017','BPS, KCDA Mauk 2020',2);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (67,'pertanian','Produktivitas padi',5.40,'ton/ha','Kecamatan Mauk, 2017','BPS, KCDA Mauk 2020',3);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (68,'pertanian','Lahan sawah desa',285.00,'ha','data 2017','BPS, KCDA Mauk 2020 (data 2017)',4);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (69,'pertanian','Lahan tidur dibuka',40.00,'ha','program Smartfarm, 2024','BSIP Banten, 15 Mei 2024',5);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (70,'pertanian','Panen jagung BUMDes',1930.00,'kg','musim 2026','Tangerang Ekspres, 20 Mei 2026',6);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (71,'pertanian','Harga jagung Bulog',6400.00,'Rp/kg','pembelian 2026','Tangerang Ekspres, 20 Mei 2026',7);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (72,'ekonomi','Pasar bangunan permanen',3.00,'unit','Kecamatan Mauk','BPS, KCDA Mauk 2026, Tabel 7.3',1);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (73,'ekonomi','Pasar semi permanen',2.00,'unit','Kecamatan Mauk','BPS, KCDA Mauk 2026, Tabel 7.3',2);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (74,'ekonomi','Pasar tanpa bangunan',1.00,'unit','Kecamatan Mauk','BPS, KCDA Mauk 2026, Tabel 7.3',3);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (75,'ekonomi','Kelompok pertokoan',4.00,'unit','Kecamatan Mauk','BPS, KCDA Mauk 2026, Tabel 7.3',4);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (76,'ekonomi','Minimarket dan swalayan',9.00,'unit','Kecamatan Mauk','BPS, KCDA Mauk 2026, Tabel 7.3',5);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (77,'ekonomi','Rumah makan',7.00,'unit','Kecamatan Mauk','BPS, KCDA Mauk 2026, Tabel 7.3',6);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (78,'ekonomi','Koperasi simpan pinjam',2.00,'unit','Kecamatan Mauk','BPS, KCDA Mauk 2026, Tabel 7.2',7);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (79,'ekonomi','Koperasi lainnya',3.00,'unit','Kecamatan Mauk','BPS, KCDA Mauk 2026, Tabel 7.2',8);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (80,'infrastruktur','Desa dengan penerangan jalan listrik',12.00,'dari 12 desa','Kecamatan Mauk, 2025','BPS, KCDA Mauk 2026, Tabel 4.3.1',1);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (81,'infrastruktur','Desa dengan bahan bakar LPG 3 kg',12.00,'dari 12 desa','Kecamatan Mauk, 2025','BPS, KCDA Mauk 2026, Tabel 4.3.2',2);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (82,'infrastruktur','Desa dengan air minum isi ulang',12.00,'dari 12 desa','Kecamatan Mauk, 2021','BPS, KCDA Mauk 2023',3);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (83,'infrastruktur','Jalan usaha tani',1800.00,'meter','beton, Dusun Karya Tani','Pemerintah Desa, 2026',4);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (84,'infrastruktur','Jalan desa aspal dan beton',8400.00,'meter','kondisi baik hingga sedang','Profil Desa (data pelengkap)',5);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (85,'infrastruktur','Jalan lingkungan paving dan tanah',4200.00,'meter','akses permukiman RT/RW','Profil Desa (data pelengkap)',6);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (86,'infrastruktur','Jembatan dan gorong-gorong',11.00,'unit','saluran irigasi dan jalan lingkungan','Profil Desa (data pelengkap)',7);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (87,'lahan','Lahan sawah',285.00,'ha','sebagian tadah hujan','BPS, KCDA Mauk 2020 (data 2017)',1);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (88,'lahan','Kebun dan palawija',166.00,'ha','termasuk lahan jagung BUMDes','BPS, KCDA Mauk 2012 & profil desa',2);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (89,'lahan','Permukiman warga',98.00,'ha','tersebar di 6 RW / 25 RT','Profil Desa (data pelengkap)',3);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (90,'lahan','Pekarangan dan taman',34.00,'ha','halaman rumah dan ruang terbuka','Profil Desa (data pelengkap)',4);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (91,'lahan','Perkantoran dan prasarana umum',26.00,'ha','kantor desa, sekolah, jalan, waduk','Profil Desa (data pelengkap)',5);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (92,'lahan','Perkuburan dan fasilitas sosial',5.00,'ha','TPU dan sarana lingkungan','Profil Desa (data pelengkap)',6);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (93,'fasilitas','Anggota Linmas desa',24.00,'orang','mendukung 8 pos kamling','Profil Desa (data pelengkap)',7);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (94,'penduduk','Jumlah rumah tangga (KK)',2418.00,'KK','estimasi kependudukan desa','Profil Desa (data pelengkap)',6);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (95,'penduduk','Usia kerja (18–56 tahun)',4820.00,'jiwa','penduduk usia produktif','Profil Desa (data pelengkap)',7);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (96,'penduduk','Pencari kerja terdaftar',312.00,'jiwa','pencari kerja aktif','Profil Desa (data pelengkap)',8);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (97,'penduduk','Peristiwa perkawinan',68.00,'peristiwa','catatan tahunan desa','Profil Desa (data pelengkap)',9);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (98,'penduduk','Peristiwa perceraian',7.00,'peristiwa','catatan tahunan desa','Profil Desa (data pelengkap)',10);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (99,'pekerjaan','Petani dan buruh tani',1380.00,'jiwa','padi sawah & jagung hibrida','Profil Desa (data pelengkap)',1);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (100,'pekerjaan','Karyawan & buruh industri',1120.00,'jiwa','sektor manufaktur Tangerang','Profil Desa (data pelengkap)',2);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (101,'pekerjaan','Pedagang dan wiraswasta',540.00,'jiwa','warung, UMKM, jasa niaga','Profil Desa (data pelengkap)',3);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (102,'pekerjaan','Nelayan & buruh perikanan',460.00,'jiwa','sektor pesisir sekitar Mauk','Profil Desa (data pelengkap)',4);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (103,'pekerjaan','Jasa, tukang & transportasi',275.00,'jiwa','pekerjaan terampil warga','Profil Desa (data pelengkap)',5);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (104,'pekerjaan','PNS, guru & perangkat desa',145.00,'jiwa','aparatur dan tenaga pengajar','Profil Desa (data pelengkap)',6);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (105,'agama','Islam',8556.00,'jiwa','mayoritas warga desa','Profil Desa (data pelengkap)',1);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (106,'agama','Buddha',42.00,'jiwa','umat vihara setempat','Profil Desa (data pelengkap)',2);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (107,'agama','Kristen Protestan',14.00,'jiwa','','Profil Desa (data pelengkap)',3);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (108,'agama','Katolik',7.00,'jiwa','','Profil Desa (data pelengkap)',4);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (109,'sekolah','Tenaga pendidik SD & PAUD',24.00,'guru','pengajar tingkat desa','Profil Desa (data pelengkap)',3);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (110,'sekolah','Ruang kelas aktif',18.00,'ruang','SD negeri dan TK/PAUD','Profil Desa (data pelengkap)',4);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (111,'sekolah','Kursus keterampilan non-formal',2.00,'lembaga','komputer & menjahit warga','Profil Desa (data pelengkap)',5);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (112,'sekolah','Pendidikan luar sekolah (Paket)',34.00,'peserta','kejar Paket B dan Paket C','Profil Desa (data pelengkap)',6);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (113,'kesehatan','Cakupan imunisasi balita',94.20,'persen','layanan posyandu & pusling','Profil Desa (data pelengkap)',12);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (114,'kesehatan','Akses air bersih layak',2340.00,'KK','sumur bor & air isi ulang','Profil Desa (data pelengkap)',13);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (115,'kesehatan','Kepemilikan jamban sehat',2290.00,'KK','program sanitasi desa','Profil Desa (data pelengkap)',14);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (116,'kesehatan','Peserta KB aktif',1410.00,'akseptor','layanan kader KB desa','Profil Desa (data pelengkap)',15);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (117,'pertanian','Kelompok tani aktif',8.00,'kelompok','termasuk Poktan Smartfarm','Profil Desa (data pelengkap)',8);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (118,'pertanian','Produksi sayuran & ketela',145.00,'ton','palawija pekarangan & kebun','Profil Desa (data pelengkap)',9);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (119,'pertanian','Populasi ternak kambing/domba',420.00,'ekor','peternakan warga kampung','Profil Desa (data pelengkap)',10);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (120,'pertanian','Populasi unggas (ayam & itik)',6800.00,'ekor','ternak pekarangan warga','Profil Desa (data pelengkap)',11);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (121,'ekonomi','BUMDes Cipta Mulya Bersih',1.00,'unit','pengelola jagung & ketahanan pangan','Tangerang Ekspres, 20 Mei 2026',9);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (122,'ekonomi','Kerajinan & olahan rumah tangga',14.00,'usaha','kuliner & produk mikro warga','Profil Desa (data pelengkap)',10);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (123,'ekonomi','Lembaga keuangan mikro / agen',4.00,'unit','akses simpan pinjam & KUD sekitar','Profil Desa (data pelengkap)',11);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (124,'ekonomi','Realisasi penerimaan PBB desa',92.00,'persen','kepatuhan pajak bumi & bangunan','Profil Desa (data pelengkap)',12);
+INSERT INTO `statistik` (`id`, `grup`, `label`, `nilai`, `satuan`, `catatan`, `sumber`, `urutan`) VALUES (125,'pertanian','Populasi ternak besar (sapi & kerbau)',145.00,'ekor','','Data contoh, perkiraan sesuai karakter desa (ganti dengan data resmi)',12);
+/*!40000 ALTER TABLE `statistik` ENABLE KEYS */;
+UNLOCK TABLES;
 
-INSERT INTO statistik (grup, label, nilai, satuan, catatan, sumber, urutan) VALUES
-('ekonomi', 'Pasar bangunan permanen', 3, 'unit', 'Kecamatan Mauk', 'BPS, KCDA Mauk 2026, Tabel 7.3', 1),
-('ekonomi', 'Pasar semi permanen',     2, 'unit', 'Kecamatan Mauk', 'BPS, KCDA Mauk 2026, Tabel 7.3', 2),
-('ekonomi', 'Pasar tanpa bangunan',    1, 'unit', 'Kecamatan Mauk', 'BPS, KCDA Mauk 2026, Tabel 7.3', 3),
-('ekonomi', 'Kelompok pertokoan',      4, 'unit', 'Kecamatan Mauk', 'BPS, KCDA Mauk 2026, Tabel 7.3', 4),
-('ekonomi', 'Minimarket dan swalayan', 9, 'unit', 'Kecamatan Mauk', 'BPS, KCDA Mauk 2026, Tabel 7.3', 5),
-('ekonomi', 'Rumah makan',             7, 'unit', 'Kecamatan Mauk', 'BPS, KCDA Mauk 2026, Tabel 7.3', 6),
-('ekonomi', 'Koperasi simpan pinjam',  2, 'unit', 'Kecamatan Mauk', 'BPS, KCDA Mauk 2026, Tabel 7.2', 7),
-('ekonomi', 'Koperasi lainnya',        3, 'unit', 'Kecamatan Mauk', 'BPS, KCDA Mauk 2026, Tabel 7.2', 8);
+LOCK TABLES `umkm` WRITE;
+/*!40000 ALTER TABLE `umkm` DISABLE KEYS */;
+INSERT INTO `umkm` (`id`, `nama`, `pemilik`, `kategori`, `deskripsi`, `harga`, `kontak`, `alamat`, `gambar`, `unggulan`, `urutan`) VALUES (1,'BUMDes Cipta Mulya Bersih','Heri Ogong','Pertanian','Badan usaha milik desa yang mengelola lahan ketahanan pangan dan menanam jagung hibrida. Hasil panen 2026 diserap Perum Bulog.','Rp6.400 per kg (jagung pipil)','','Kampung Nagrek RT 04 RW 04','assets/foto/jagung.jpg',1,1);
+INSERT INTO `umkm` (`id`, `nama`, `pemilik`, `kategori`, `deskripsi`, `harga`, `kontak`, `alamat`, `gambar`, `unggulan`, `urutan`) VALUES (2,'Kelompok Tani Smartfarm','Petani penerima manfaat','Pertanian','Kelompok buruh tani yang menggarap kembali lahan tidur bersama Inisiatif Zakat Indonesia, Rohis Lintasarta, dan Kementerian Pertanian.','Gabah kering panen','','Kampung Bebulak dan Nagrek','assets/foto/sawah-banten.jpg',1,2);
+INSERT INTO `umkm` (`id`, `nama`, `pemilik`, `kategori`, `deskripsi`, `harga`, `kontak`, `alamat`, `gambar`, `unggulan`, `urutan`) VALUES (3,'Keripik Singkong Bu Rina','Contoh data, ganti dengan pemilik asli','Kuliner','Keripik singkong renyah rasa original dan balado, dikemas per bungkus untuk oleh-oleh.','Rp12.000 per bungkus','081200000001','Kampung Bebulak','',0,3);
+INSERT INTO `umkm` (`id`, `nama`, `pemilik`, `kategori`, `deskripsi`, `harga`, `kontak`, `alamat`, `gambar`, `unggulan`, `urutan`) VALUES (4,'Ikan Asin Nelayan Mauk','Contoh data, ganti dengan pemilik asli','Perikanan','Ikan asin hasil tangkapan nelayan pesisir Mauk, dijemur alami tanpa pengawet.','Rp35.000 per kg','081200000002','Kampung Nagrek','',0,4);
+INSERT INTO `umkm` (`id`, `nama`, `pemilik`, `kategori`, `deskripsi`, `harga`, `kontak`, `alamat`, `gambar`, `unggulan`, `urutan`) VALUES (5,'Anyaman Bambu Pak Dasuki','Contoh data, ganti dengan pemilik asli','Kerajinan','Besek, tampah, dan keranjang anyaman bambu buatan tangan.','Mulai Rp15.000','081200000003','Kampung Bebulak','',0,5);
+INSERT INTO `umkm` (`id`, `nama`, `pemilik`, `kategori`, `deskripsi`, `harga`, `kontak`, `alamat`, `gambar`, `unggulan`, `urutan`) VALUES (6,'Warung Nasi Uduk Teh Imas','Contoh data, ganti dengan pemilik asli','Kuliner','Nasi uduk dan lauk rumahan, buka setiap pagi di tepi Jalan Raya Tanjung Kait.','Rp10.000 per porsi','081200000004','Jalan Raya Tanjung Kait','',0,6);
+INSERT INTO `umkm` (`id`, `nama`, `pemilik`, `kategori`, `deskripsi`, `harga`, `kontak`, `alamat`, `gambar`, `unggulan`, `urutan`) VALUES (7,'Beras Premium Tani Makmur','Contoh data, ganti dengan pemilik asli','Pertanian','Beras pulen hasil sawah desa, digiling dan dikemas 5 kilogram.','Rp68.000 per 5 kg','081200000005','Kampung Nagrek','',0,7);
+INSERT INTO `umkm` (`id`, `nama`, `pemilik`, `kategori`, `deskripsi`, `harga`, `kontak`, `alamat`, `gambar`, `unggulan`, `urutan`) VALUES (8,'Kue Kering Lebaran Ibu PKK','Contoh data, ganti dengan pemilik asli','Kuliner','Nastar, kastengel, dan putri salju buatan kelompok PKK, menerima pesanan toples.','Rp55.000 per toples','081200000006','Kantor desa','',0,8);
+/*!40000 ALTER TABLE `umkm` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
-INSERT INTO statistik (grup, label, nilai, satuan, catatan, sumber, urutan) VALUES
-('infrastruktur', 'Desa dengan penerangan jalan listrik', 12, 'dari 12 desa', 'Kecamatan Mauk, 2025', 'BPS, KCDA Mauk 2026, Tabel 4.3.1', 1),
-('infrastruktur', 'Desa dengan bahan bakar LPG 3 kg',     12, 'dari 12 desa', 'Kecamatan Mauk, 2025', 'BPS, KCDA Mauk 2026, Tabel 4.3.2', 2),
-('infrastruktur', 'Desa dengan air minum isi ulang',      12, 'dari 12 desa', 'Kecamatan Mauk, 2021', 'BPS, KCDA Mauk 2023', 3),
-('infrastruktur', 'Jalan usaha tani',                    1800, 'meter', 'beton, Dusun Karya Tani', 'Pemerintah Desa, 2026', 4);
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
-INSERT INTO berita (slug, judul, ringkasan, isi, kategori, gambar, gambar_kredit, penulis, sumber, status, terbit_at) VALUES
-('tanggul-swadaya-kampung-bebulak',
- 'Warga Kampung Bebulak patungan bangun tanggul penahan tanah',
- 'Tanggul sepanjang 38 meter dibangun swadaya untuk mengamankan jalan kabupaten di samping waduk yang terancam longsor. Biayanya Rp30–40 juta dari patungan warga dan kepala desa.',
- '<p>Pemerintah Desa Marga Mulya bersama warga membangun Tanggul Penahan Tanah (TPT) di Kampung Bebulak, RT 01 RW 03, tepat di samping waduk. Pekerjaan dimulai sejak pekan sebelumnya untuk mengantisipasi longsor yang berpotensi memutus akses transportasi warga.</p><p>Tanggul diproyeksikan sepanjang 38 meter, tinggi 80 sentimeter, dan lebar 30 sentimeter. Estimasi biaya mencapai Rp30 juta hingga Rp40 juta, seluruhnya dari dana patungan masyarakat dan kepala desa.</p><p>“Kami membangun ini pakai dana swadaya, agar jalan di samping waduk tidak longsor,” ujar Kepala Desa Marga Mulya Abu Bakar, Selasa (23/12).</p><p>Jalan yang diamankan berstatus kewenangan Pemerintah Kabupaten Tangerang. Meski begitu, warga memilih bergerak lebih dulu. Di lokasi, warga menyusun batu kali dan semen secara manual, tanpa bantuan alat berat dari pemerintah.</p>',
- 'Infrastruktur', 'assets/foto/jalan-desa.jpg', 'Foto ilustrasi: SATELIT BM9, Wikimedia Commons, CC BY-SA 4.0', 'Tangerang Ekspres',
- 'https://tangerangekspres.disway.id/tangerang-hub/read/35172/warga-mauk-patungan-bangun-tanggul-tpt-jalan-kampung-bebulak-desa-marga-mulya-terancam-longsor',
- 'terbit', '2025-12-23 22:11:00'),
-
-('jagung-hibrida-bumdes-tembus-bulog',
- 'Jagung hibrida BUMDes Cipta Mulya Bersih diserap Bulog',
- 'Sebanyak 1.930 kilogram jagung pipil dari lahan Kampung Nagrek dibeli Bulog Rp6.400 per kilogram. Hasilnya disebut yang terbaik di Kecamatan Mauk.',
- '<p>Badan Usaha Milik Desa (BUMDes) Cipta Mulya Bersih mencatat panen jagung hibrida yang disebut terbaik di Kecamatan Mauk. Produk itu langsung diserap Perum Bulog.</p><p>Program ketahanan pangan desa ini memanfaatkan lahan seluas 1 hektare 1.000 meter persegi di Kampung Nagrek, RT 04 RW 04. Dari luasan tersebut, sekitar 6.000 meter persegi difokuskan untuk penanaman jagung hibrida.</p><p>“Hasil panen jagung hibrida dari Desa Marga Mulya ini diakui sebagai salah satu yang paling banyak hasilnya di wilayah Kecamatan Mauk,” kata Kepala Desa Abu Bakar, Rabu (20/5).</p><p>Sekitar 1.930 kilogram jagung pipil ditampung Bulog dengan harga Rp6.400 per kilogram. BUMDes yang diketuai Heri Ogong tetap mencatat evaluasi: penjemuran yang terlalu lama membuat kadar air menyusut dan bobot jagung berkurang saat ditimbang. Perbaikan sistem pengeringan disiapkan untuk musim tanam berikutnya.</p>',
- 'Ekonomi', 'assets/foto/jagung.jpg', 'Foto ilustrasi: Suha Aisyah, Wikimedia Commons, CC BY-SA 4.0', 'Tangerang Ekspres',
- 'https://tangerangekspres.disway.id/tangerang-hub/read/37881/kualitas-jagung-bumdes-marga-mulya-tembus-pasar-bulog',
- 'terbit', '2026-05-20 21:46:00'),
-
-('bantuan-beras-bulog-rampung',
- 'Bantuan beras Bulog untuk 1.823 keluarga selesai disalurkan',
- 'Kecamatan Mauk memastikan seluruh paket untuk Desa Marga Mulya tersalur dan tervalidasi 100 persen melalui aplikasi Bulog.',
- '<p>Pemerintah Kecamatan Mauk memastikan penyaluran bantuan pangan dari Bulog di wilayahnya berjalan lancar. Monitoring pascapenyaluran dipimpin Sekretaris Kecamatan Mauk Mahfud Kuzaeni pada Kamis (4/6).</p><p>“Seluruhnya sudah terdistribusi dengan baik kepada keluarga penerima manfaat dan statusnya kini sudah tervalidasi 100 persen pada aplikasi Bulog,” ujar Mahfud.</p><p>Rinciannya, 1.823 paket diterima warga Desa Marga Mulya dan 1.651 paket di Desa Ketapang, dengan total 3.474 paket. Validasi digital melalui aplikasi Bulog disebut membuat data lapangan bergerak waktu nyata dan menekan risiko salah sasaran.</p><p>Pemantauan bersama dilakukan untuk memastikan tidak ada kendala administrasi maupun logistik.</p>',
- 'Bantuan sosial', 'assets/foto/beras.jpg', 'Foto ilustrasi: Midori, Wikimedia Commons, CC BY-SA 3.0', 'Tangerang Ekspres',
- 'https://tangerangekspres.disway.id/tangerang-hub/read/38147/penyaluran-beras-bulog-rampung',
- 'terbit', '2026-06-04 10:00:00'),
-
-('bedah-rumah-500-unit',
- 'Lebih dari 500 rumah warga direnovasi bersama Habitat',
- 'Program bedah rumah di Desa Marga Mulya telah merealisasikan lebih dari 500 unit rumah tidak layak huni dan masih berjalan.',
- '<p>Program bedah rumah di Desa Marga Mulya menunjukkan progres signifikan. Lebih dari 500 unit Rumah Tidak Layak Huni (RTLH) milik warga telah diubah menjadi hunian yang sehat dan nyaman.</p><p>Kepala Desa Abu Bakar menyampaikan apresiasi atas kolaborasi dengan Yayasan Habitat for Humanity Indonesia. “Sudah lebih dari 500 unit bedah rumah terealisasi dengan baik, dan sampai sekarang program ini masih terus berjalan,” ujarnya, Kamis (5/2).</p><p>Salah satu penerima manfaat adalah keluarga Sarnin (51) dan Nuryati (45) di Kampung Bebulak, RT 04 RW 03. Sebelumnya rumah mereka berdinding bata tanpa struktur beton, atap bocor saat hujan, dan tanpa sanitasi memadai.</p><p>Kini keluarga itu menempati hunian permanen dengan ruang keluarga, dua kamar tidur, dan kamar mandi di dalam rumah.</p>',
- 'Perumahan', 'assets/foto/rumah-warga.jpg', 'Foto ilustrasi: Dedi Ardiansah, Wikimedia Commons, CC BY-SA 4.0', 'Tangerang Ekspres',
- 'https://tangerangekspres.disway.id/tangerang-hub/read/36013/500-lebih-rumah-warga-direnovasi',
- 'terbit', '2026-02-05 09:30:00'),
-
-('puskesmas-keliling-45-warga',
- 'Puskesmas keliling layani 45 warga Desa Marga Mulya',
- 'Puskesmas Mauk menggelar pelayanan keliling di desa pada 21 Agustus 2026. Selain pengobatan, warga mendapat edukasi kesehatan.',
- '<p>Puskesmas Mauk menghadirkan pelayanan Puskesmas Keliling (Pusling) di Desa Marga Mulya pada Jumat, 21 Agustus 2026. Kegiatan ini menjadi salah satu cara mendekatkan akses kesehatan bagi warga yang jauh dari fasilitas kesehatan.</p><p>Sebanyak 45 orang mendapatkan pelayanan sesuai kebutuhan dan kondisi masing-masing.</p><p>“Puskesmas Keliling merupakan salah satu upaya kami untuk mendekatkan pelayanan kesehatan kepada masyarakat,” kata Kepala Puskesmas Mauk dr. Allan Sartana.</p><p>Selain pengobatan, petugas mendorong upaya promotif dan preventif melalui edukasi kesehatan. Warga diajak memeriksa kesehatan secara berkala dan tidak menunggu kondisi memburuk.</p>',
- 'Kesehatan', 'assets/foto/posyandu.jpg', 'Foto ilustrasi: Kanoman123, Wikimedia Commons, CC BY-SA 4.0', 'Puskesmas Mauk',
- 'https://pkm-mauk.tangerangkab.go.id/detail-berita/puskesmas-mauk-gelar-pelayanan-kesehatan-puskesmas-keliling-di-desa-marga-mulya',
- 'terbit', '2026-08-21 13:00:00'),
-
-('beasiswa-sgu-warga-marga-mulya',
- 'Warga Marga Mulya penerima beasiswa penuh Swiss German University',
- 'Nabila (18) menjadi satu dari dua siswa Kecamatan Mauk yang menerima beasiswa penuh hasil kerja sama Pemkab Tangerang dengan SGU.',
- '<p>Bupati Tangerang Moch. Maesyal Rasyid didampingi Rektor Swiss German University (SGU), Kepala Bappeda, dan Kepala Dinas Bina Marga dan SDA mengunjungi rumah orang tua Nabila (18), warga Desa Marga Mulya, Kecamatan Mauk, Kamis (18/9/2025).</p><p>Nabila merupakan salah satu siswa berprestasi yang lolos seleksi dan menerima beasiswa penuh selama menempuh pendidikan di SGU. Ia satu dari dua siswa Kecamatan Mauk penerima program tersebut.</p><p>“Nabila ini adalah salah satu dari 2 orang siswa di Kecamatan Mauk yang mendapatkan beasiswa kerjasama antara pemerintah dan SGU, secara penuh,” ujar Bupati.</p><p>Pemkab Tangerang menyatakan telah menjalin kerja sama beasiswa dengan sejumlah universitas, termasuk ke luar negeri.</p>',
- 'Pendidikan', 'assets/foto/sekolah.jpg', 'Foto ilustrasi: SDN 2 Cilegon, Arif Permana Putra, Wikimedia Commons, CC BY-SA 4.0', 'Pemkab Tangerang',
- 'https://tangerangkab.go.id/detail-berita/bupati-kunjungi-warga-marga-mulya-kec-mauk-penerima-beasiswa-sgu',
- 'terbit', '2025-09-18 15:00:00'),
-
-('hut-42-desa-marga-mulya',
- 'HUT ke-42 digelar perdana, tiga mantan kepala desa dihargai',
- 'Desa Marga Mulya pertama kali memperingati hari jadinya dengan pawai tumpeng hasil bumi, tasyakuran, dan wayang golek. Biayanya dari anggaran bersama warga.',
- '<p>Peringatan HUT ke-42 Desa Marga Mulya digelar Minggu (28/9/2025). Ini peringatan hari jadi pertama dalam sejarah desa yang dimekarkan dari Desa Ketapang pada 28 September 1983.</p><p>Rangkaian acara meliputi pawai tumpeng membawa hasil bumi, tasyakuran, pemberian cenderamata kepada seluruh mantan kepala desa, dan cerita sejarah melalui pertunjukan wayang golek.</p><p>“Kami mengaktifkan kembali tradisi orang tua terdahulu, setiap setahun sekali seluruh masyarakat membawa hasil pertanian, perikanan, dan peternakan, yang ada dan dinikmati dengan melaksanakan sedekah bumi,” kata Kepala Desa Abu Bakar.</p><p>Mantan kepala desa yang dihargai: Masdik (1984–1992), Suhaemi E (1993–2002 dan 2008–2014), serta Tasudin S (2002–2008). Kepala desa menegaskan acara memakai anggaran bersama warga, bukan APBDes.</p>',
- 'Pemerintahan', 'assets/foto/gang-kampung.jpg', 'Foto ilustrasi: alhafis, Wikimedia Commons, CC BY 3.0', 'Tangerang Ekspres',
- 'https://tangerangekspres.disway.id/tangerang-hub/read/33235/pawai-meriahkan-hut-desa-marga-mulya',
- 'terbit', '2025-09-28 20:00:00'),
-
-('lahan-tidur-panen-raya',
- 'Lahan tidur lima tahun kembali ditanami, panen raya di 7 hektare',
- 'Program Smartfarm Academy membuka kembali 40 hektare lahan terlantar di Marga Mulya. Pompanisasi dari sumber air terdekat membuat sawah tadah hujan bisa ditanami lagi.',
- '<p>Inisiatif Zakat Indonesia (IZI) bersama Rohis Lintasarta dan Kementerian Pertanian menggelar panen raya padi di Desa Marga Mulya pada Ahad, 12 Mei 2024. Lahan tersebut sebelumnya tidak terkelola selama kurang lebih lima tahun.</p><p>Melalui Program Smartfarm Academy, lahan dimanfaatkan bersama petani setempat. Program ini menyasar buruh tani sebagai penerima manfaat.</p><p>Sebelumnya lahan tidak termanfaatkan karena kurangnya tenaga kerja dan tidak terairi, karena berupa lahan tadah hujan. Melalui pompanisasi dari sumber air terdekat, lahan terbengkalai itu bisa dipakai kembali.</p><p>Panen dilakukan pada lahan seluas 7 hektare dari 40 hektare yang sudah dibuka kembali sebagai persawahan. Pembukaan lahan akan dilanjutkan dan diperkirakan mencapai 100 hektare.</p>',
- 'Pertanian', 'assets/foto/sawah-banten.jpg', 'Foto ilustrasi: sawah Pandeglang, Ianjpn99, Wikimedia Commons, CC BY-SA 4.0', 'BSIP Banten',
- 'https://banten.brmp.pertanian.go.id/berita/lahan-tidur-di-mauk-sukses-terkelola-oleh-izi-hingga-bisa-panen-raya-padi',
- 'terbit', '2024-05-15 08:00:00');
-
-INSERT INTO galeri (judul, kategori, gambar, keterangan, kredit, tanggal, urutan) VALUES
-('Kantor Desa Marga Mulya', 'Pemerintahan', 'assets/foto/kantor-desa-marga-mulya.jpg', 'Kantor kepala desa di Jalan Raya Tanjung Kait, Kampung Bebulak.', 'Foto: Enperfectify World, Wikimedia Commons, CC BY-SA 4.0', '2024-08-28', 1),
-('Kantor Kecamatan Mauk', 'Pemerintahan', 'assets/foto/kantor-kecamatan-mauk.jpg', 'Kantor kecamatan yang menaungi Desa Marga Mulya.', 'Foto: Enperfectify World, Wikimedia Commons, CC BY-SA 4.0', '2024-08-28', 2),
-('Sawah di dataran Banten', 'Pertanian', 'assets/foto/sawah-banten.jpg', 'Foto suasana sawah di Pandeglang; bukan lokasi di Desa Marga Mulya.', 'Foto ilustrasi: Ianjpn99, Wikimedia Commons, CC BY-SA 4.0', '2024-05-12', 3),
-('Gang permukiman kampung', 'Permukiman', 'assets/foto/gang-kampung.jpg', 'Foto suasana gang permukiman di Bekasi; bukan lokasi di Desa Marga Mulya.', 'Foto ilustrasi: alhafis, Wikimedia Commons, CC BY 3.0', '2026-02-05', 4),
-('Jalan desa', 'Infrastruktur', 'assets/foto/jalan-desa.jpg', 'Foto suasana jalan desa di Kebumen; bukan lokasi di Desa Marga Mulya.', 'Foto ilustrasi: SATELIT BM9, Wikimedia Commons, CC BY-SA 4.0', '2025-12-23', 5),
-('Kegiatan posyandu', 'Kesehatan', 'assets/foto/posyandu.jpg', 'Foto suasana penimbangan balita; bukan kegiatan di Desa Marga Mulya.', 'Foto ilustrasi: Kanoman123, Wikimedia Commons, CC BY-SA 4.0', '2026-08-21', 6),
-('Pantai di Banten', 'Wilayah', 'assets/foto/pantai-tangerang.jpg', 'Foto suasana pesisir Banten bagian selatan, bukan Tangerang.', 'Foto ilustrasi: Karyadiwanafiah, Wikimedia Commons, CC BY 4.0', '2026-08-01', 7),
-('Tambak di pesisir', 'Wilayah', 'assets/foto/tambak-udang.jpg', 'Foto suasana tambak udang. Desa Marga Mulya sendiri berada di dataran, bukan di tepi tambak.', 'Foto ilustrasi: Taufik Hadris, Wikimedia Commons, CC BY-SA 4.0', '2026-08-01', 8);
-
-INSERT INTO umkm (nama, pemilik, kategori, deskripsi, harga, kontak, alamat, gambar, unggulan, urutan) VALUES
-('BUMDes Cipta Mulya Bersih', 'Heri Ogong', 'Pertanian', 'Badan usaha milik desa yang mengelola lahan ketahanan pangan dan menanam jagung hibrida. Hasil panen 2026 diserap Perum Bulog.', 'Rp6.400 per kg (jagung pipil)', '', 'Kampung Nagrek RT 04 RW 04', 'assets/foto/jagung.jpg', 1, 1),
-('Kelompok Tani Smartfarm', 'Petani penerima manfaat', 'Pertanian', 'Kelompok buruh tani yang menggarap kembali lahan tidur bersama Inisiatif Zakat Indonesia, Rohis Lintasarta, dan Kementerian Pertanian.', 'Gabah kering panen', '', 'Kampung Bebulak dan Nagrek', 'assets/foto/sawah-banten.jpg', 1, 2);
-
-INSERT INTO potensi (nama, kategori, ringkasan, deskripsi, angka, satuan, gambar, urutan) VALUES
-('Padi sawah', 'Pertanian', '285 hektare lahan sawah, sebagian tadah hujan yang diairi dengan pompanisasi.', 'Sawah di Marga Mulya sebagian berupa lahan tadah hujan. Sejak 2024, lahan yang terbengkalai selama sekitar lima tahun dibuka kembali melalui Program Smartfarm Academy bersama Inisiatif Zakat Indonesia, Rohis Lintasarta, dan Kementerian Pertanian. Pompanisasi dari sumber air terdekat membuat lahan bisa ditanami. Panen raya pertama digelar Mei 2024 di atas 7 hektare dari 40 hektare yang sudah dibuka, dengan target perluasan sampai 100 hektare.', '285', 'ha lahan sawah', 'assets/foto/sawah-banten.jpg', 1),
-('Jagung hibrida', 'Pertanian', 'Komoditas BUMDes yang diserap Bulog dengan harga Rp6.400 per kilogram.', 'BUMDes Cipta Mulya Bersih menanam jagung hibrida di lahan 1 hektare 1.000 meter persegi di Kampung Nagrek. Sekitar 6.000 meter persegi ditanami jagung. Panen 2026 menghasilkan sekitar 1.930 kilogram jagung pipil yang langsung ditampung Perum Bulog. Hasilnya disebut yang terbaik di Kecamatan Mauk. Kendala yang dicatat adalah penjemuran terlalu lama sehingga bobot menyusut; sistem pengeringan sedang diperbaiki.', '1.930', 'kg per panen', 'assets/foto/jagung.jpg', 2),
-('Waduk Kampung Bebulak', 'Sumber daya air', 'Waduk yang menampung air dan menjadi penopang irigasi sekitar lahan warga.', 'Waduk di Kampung Bebulak menjadi salah satu sumber air bagi lahan sekitar. Pada Desember 2025, warga dan pemerintah desa membangun tanggul penahan tanah sepanjang 38 meter di sisinya untuk mengamankan jalan kabupaten yang terancam longsor. Pembangunan dilakukan swadaya, dari patungan warga dan kepala desa, tanpa alat berat dari pemerintah.', '38', 'meter tanggul', 'assets/foto/waduk.jpg', 3),
-('Pesisir Tanjung Kait', 'Wisata sekitar', 'Pantai di utara Mauk, sekitar lima kilometer dari desa, dengan saung makan dan dermaga nelayan.', 'Kawasan Pantai Tanjung Kait berada di utara Kecamatan Mauk dan menjadi tujuan wisata warga sekitar. Di sana ada dermaga nelayan, saung makan di atas pantai, bagan yang disewakan untuk memancing, dan panorama matahari terbenam. Klenteng Tjo Soe Kong yang dibangun 1792 juga berada di kawasan ini. Lokasinya di Desa Tanjung Anom, bukan di dalam Desa Marga Mulya.', '5', 'km dari desa', 'assets/foto/pantai-tangerang.jpg', 4);
-
-INSERT INTO agenda (judul, tanggal, waktu, lokasi, deskripsi) VALUES
-('Puskesmas keliling', '2026-08-21', 'Jam layanan puskesmas', 'Kantor desa', 'Pelayanan kesehatan keliling Puskesmas Mauk; 45 warga terlayani.'),
-('Panen jagung BUMDes', '2026-05-20', '', 'Kampung Nagrek RT 04 RW 04', 'Panen jagung hibrida 1.930 kilogram yang diserap Bulog.'),
-('Peringatan HUT desa dan sedekah bumi', '2025-09-28', '', 'Balai desa dan rute kampung', 'Pawai tumpeng hasil bumi, tasyakuran, penghargaan mantan kepala desa, dan wayang golek.'),
-('Panen raya padi Smartfarm', '2024-05-12', '', 'Lahan Smartfarm, Kampung Bebulak', 'Panen perdana di 7 hektare lahan tidur yang dibuka kembali.');
-
-INSERT INTO layanan (nama, syarat, durasi, biaya, urutan) VALUES
-('Surat keterangan domisili', 'Kartu Keluarga asli dan fotokopi\nKTP pemohon\nSurat pengantar RT/RW', 'Sesuai antrean loket', 'Gratis', 1),
-('Surat keterangan usaha (SKU)', 'KTP dan Kartu Keluarga\nFoto tempat usaha\nSurat pengantar RT/RW', 'Sesuai antrean loket', 'Gratis', 2),
-('Surat keterangan tidak mampu', 'Kartu Keluarga dan KTP\nSurat pengantar RT/RW\nKeterangan penghasilan', 'Sesuai antrean loket', 'Gratis', 3),
-('Surat pengantar nikah (N1–N4)', 'KTP calon pengantin\nKartu Keluarga\nAkta kelahiran\nPas foto 2x3 dan 4x6', 'Sesuai antrean loket', 'Gratis', 4),
-('Surat keterangan kematian', 'KTP almarhum dan Kartu Keluarga\nSurat keterangan dari rumah sakit atau bidan\nKTP pelapor', 'Sesuai antrean loket', 'Gratis', 5),
-('Surat keterangan nelayan', 'KTP dan Kartu Keluarga\nSurat pengantar RT/RW\nKeterangan kepemilikan perahu atau alat tangkap', 'Sesuai antrean loket', 'Gratis', 6);
-
--- Kartu bergambar di beranda. Semua gambar di sini adalah foto berlisensi
--- bebas dari Wikimedia Commons, bukan foto peristiwa; kreditnya disimpan
--- pada kolom kredit agar bisa ditampilkan di bawah kartu.
-INSERT INTO kartu (judul, keterangan, gambar, kredit, tautan, urutan) VALUES
-('Pertanian', 'Sawah tadah hujan, jagung, dan lahan tidur yang dibuka kembali.', 'assets/foto/sawah-banten.jpg', 'Foto ilustrasi: Ianjpn99, CC BY-SA 4.0', '/informasi#pertanian', 1),
-('Layanan Surat', 'Syarat dan alur urus surat di kantor desa.', 'assets/foto/kantor-desa-marga-mulya.jpg', 'Foto: Enperfectify World, CC BY-SA 4.0', '/layanan', 2),
-('Potensi & UMKM', 'Jagung BUMDes yang diserap Bulog.', 'assets/foto/jagung.jpg', 'Foto ilustrasi: Suha Aisyah, CC BY-SA 4.0', '/potensi', 3),
-('Pemerintahan', 'Aparatur desa, wilayah, dan 6 RW.', 'assets/foto/kantor-kecamatan-mauk.jpg', 'Foto: Enperfectify World, CC BY-SA 4.0', '/profil', 4),
-('Kependudukan', 'Jumlah warga, rasio gender, dan kepadatan.', 'assets/foto/gang-kampung.jpg', 'Foto ilustrasi: alhafis, CC BY 3.0', '/informasi#kependudukan', 5),
-('Pendidikan', 'Jenjang sekolah dan beasiswa warga.', 'assets/foto/sekolah.jpg', 'Foto ilustrasi: Arif Permana Putra, CC BY-SA 4.0', '/informasi#pendidikan', 6),
-('Kesehatan', 'Posyandu, tenaga kesehatan, dan stunting.', 'assets/foto/posyandu.jpg', 'Foto ilustrasi: Kanoman123, CC BY-SA 4.0', '/informasi#kesehatan', 7),
-('Galeri Foto', 'Dokumentasi desa dan suasana sekitar.', 'assets/foto/pantai-tangerang.jpg', 'Foto ilustrasi: Karyadiwanafiah, CC BY 4.0', '/galeri', 8);

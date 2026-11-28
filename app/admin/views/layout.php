@@ -68,10 +68,10 @@ if ($view !== 'dasbor' && $u) {
     <meta name="robots" content="noindex,nofollow">
     <link rel="icon" href="<?= url('assets/img/tanda.svg') ?>" type="image/svg+xml">
 
-    <!-- Clean Modern Editorial Typography (Inter + Plus Jakarta Sans) -->
+    <!-- Tipografi sama dengan situs: Young Serif untuk judul, Inter untuk isi -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -80,17 +80,25 @@ if ($view !== 'dasbor' && $u) {
             theme: {
                 extend: {
                     fontFamily: {
-                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        display: ['Young Serif', 'Georgia', 'serif'],
                         sans: ['Inter', 'sans-serif'],
                     },
                     colors: {
-                        canvas: '#FFFFFF',
-                        subtle: '#F8F9FA',
-                        surface: '#F3F4F6',
-                        ink: '#0F0F0F',
-                        secondary: '#525252',
-                        tertiary: '#737373',
-                        line: '#E7E7E5',
+                        canvas: '#FBFCF7',
+                        subtle: '#F2F6EA',
+                        surface: '#E8EFDD',
+                        ink: '#14301F',
+                        secondary: '#3E5446',
+                        tertiary: '#66796D',
+                        line: '#DDE4D3',
+                        neutral: {
+                            50: '#F7F9F2', 100: '#EEF3E4', 200: '#DDE4D3', 300: '#C3CDB8',
+                            400: '#8FA096', 500: '#66796D', 600: '#4F6256', 700: '#3E5446',
+                            800: '#254434', 900: '#14301F', 950: '#0C1F14'
+                        },
+                        padi: { DEFAULT: '#2E7D4F', gelap: '#1B5434' },
+                        air: '#2B8A96',
+                        gabah: '#F2B544',
                         desa: {
                             50: '#F0FDF4',
                             100: '#DCFCE7',
@@ -98,8 +106,8 @@ if ($view !== 'dasbor' && $u) {
                             500: '#22C55E',
                             600: '#16A34A',
                             700: '#15803D',
-                            800: '#10564F',
-                            900: '#0A3833',
+                            800: '#1B5434',
+                            900: '#14301F',
                         }
                     }
                 }
@@ -110,7 +118,7 @@ if ($view !== 'dasbor' && $u) {
     <!-- Custom Administrative & Form Polish CSS -->
     <link rel="stylesheet" href="<?= url('assets/css/admin.css') ?>?v=<?= APP_VERSION ?>">
 </head>
-<body class="bg-subtle text-ink font-sans min-h-screen antialiased selection:bg-neutral-900 selection:text-white">
+<body class="bg-subtle text-ink font-sans min-h-screen antialiased selection:bg-padi selection:text-white">
 <a href="#cms-isi" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-ink focus:text-white focus:rounded-lg focus:shadow-lg focus:outline-none">
     Langsung ke isi utama
 </a>
