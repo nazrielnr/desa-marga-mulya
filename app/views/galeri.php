@@ -390,7 +390,7 @@ body.hal-galeri {
                             <video
                                 id="glr-video"
                                 class="glr-phone__video"
-                                src="<?= url($videoRel) ?>"
+                                src="<?= url($videoRel) ?>?v=<?= aset_v($videoRel) ?>"
                                 autoplay
                                 muted
                                 loop

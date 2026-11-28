@@ -30,8 +30,52 @@ if (str_starts_with($jalur, '/assets/') || str_starts_with($jalur, '/uploads/'))
 }
 
 if (str_starts_with($jalur, '/admin')) {
+    // Perubahan dari CMS harus langsung terlihat di halaman publik.
+    if ($metode !== 'GET') {
+        register_shutdown_function('cache_halaman_bersihkan');
+    }
     require APP_ROOT . '/app/admin/router.php';
     exit;
+}
+
+// -------------------------------------------------------------- cache halaman
+// Pengunjung anonim (tanpa cookie) pada halaman publik dilayani dari berkas
+// cache selama 5 menit. Lewati bila ada query selain paginasi/saringan.
+$bolehCache = $metode === 'GET'
+    && !isset($_COOKIE[session_name()])
+    && !isset($_GET['terkirim'])
+    && array_diff(array_keys($_GET), ['halaman', 'kategori']) === [];
+if ($bolehCache) {
+    $kunciCache = hash('sha256', $jalur . '?' . ($_SERVER['QUERY_STRING'] ?? ''));
+    $berkasCache = cache_halaman_dir() . '/' . $kunciCache . '.html';
+    $kirimCache = static function (string $html) {
+        $etag = '"' . md5($html) . '"';
+        header('Content-Type: text/html; charset=UTF-8');
+        header('Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=600');
+        header('ETag: ' . $etag);
+        if (($_SERVER['HTTP_IF_NONE_MATCH'] ?? '') === $etag) {
+            http_response_code(304);
+            return;
+        }
+        echo $html;
+    };
+    if (is_file($berkasCache) && time() - filemtime($berkasCache) < 300) {
+        $kirimCache((string) file_get_contents($berkasCache));
+        exit;
+    }
+    header('Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=600');
+    ob_start(static function (string $html) use ($berkasCache) {
+        if (http_response_code() !== 200 || $html === '') {
+            return $html;
+        }
+        $dir = dirname($berkasCache);
+        if (!is_dir($dir)) {
+            @mkdir($dir, 0700, true);
+        }
+        @file_put_contents($berkasCache . '.tmp', $html, LOCK_EX);
+        @rename($berkasCache . '.tmp', $berkasCache);
+        return $html;
+    });
 }
 
 /** Menampilkan view publik dengan kerangka halaman. */

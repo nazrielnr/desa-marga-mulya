@@ -148,8 +148,18 @@ function wajib_masuk(): void
     }
 }
 
+/** Token CSRF tanpa sesi (HMAC per hari) agar halaman publik tidak perlu cookie dan bisa di-cache. */
+function csrf_tanpa_sesi(string $hari): string
+{
+    global $config;
+    return hash_hmac('sha256', 'csrf|' . $hari, $config['db_pass'] . '|' . $config['db_name'] . '|' . $config['db_host']);
+}
+
 function csrf_token(): string
 {
+    if (session_status() !== PHP_SESSION_ACTIVE) {
+        return csrf_tanpa_sesi(date('Y-m-d'));
+    }
     if (empty($_SESSION['csrf'])) {
         $_SESSION['csrf'] = bin2hex(random_bytes(24));
     }
@@ -158,7 +168,37 @@ function csrf_token(): string
 
 function csrf_valid(?string $token): bool
 {
-    return is_string($token) && !empty($_SESSION['csrf']) && hash_equals($_SESSION['csrf'], $token);
+    if (!is_string($token) || $token === '') {
+        return false;
+    }
+    if (!empty($_SESSION['csrf']) && hash_equals($_SESSION['csrf'], $token)) {
+        return true;
+    }
+    foreach ([date('Y-m-d'), date('Y-m-d', strtotime('-1 day'))] as $hari) {
+        if (hash_equals(csrf_tanpa_sesi($hari), $token)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/** Versi aset berdasarkan waktu ubah berkas, agar cache browser aman dibuat lama. */
+function aset_v(string $jalur): string
+{
+    return (string) (@filemtime(APP_ROOT . '/public/' . ltrim($jalur, '/')) ?: APP_VERSION);
+}
+
+// ----------------------------------------------------------------- cache halaman
+function cache_halaman_dir(): string
+{
+    return sys_get_temp_dir() . '/desa-mm-cache';
+}
+
+function cache_halaman_bersihkan(): void
+{
+    foreach (glob(cache_halaman_dir() . '/*.html') ?: [] as $f) {
+        @unlink($f);
+    }
 }
 
 function kilat(string $pesan, string $jenis = 'sukses'): void

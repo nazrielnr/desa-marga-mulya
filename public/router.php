@@ -1,8 +1,6 @@
 <?php
-// Router untuk server bawaan PHP: berkas statis disajikan apa adanya.
-$jalur = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
-$berkas = __DIR__ . $jalur;
-if ($jalur !== '/' && is_file($berkas)) {
-    return false;
-}
+// Router untuk server bawaan PHP. Aset statis juga lewat index.php agar
+// mendapat header cache, ETag, dan respons 304 (server bawaan tidak
+// memberikannya). Pada Apache/Nginx berkas statis disajikan langsung.
+$_SERVER['SCRIPT_NAME'] = '/index.php';
 require __DIR__ . '/index.php';

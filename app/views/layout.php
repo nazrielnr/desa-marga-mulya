@@ -140,53 +140,21 @@ foreach ($cariAgenda as $a) {
     <!-- Tipografi Modern Studio & Editorial: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Young+Serif&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Young+Serif&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Young+Serif&display=swap"></noscript>
 
     <!-- Lenis: gulir halus (opsional, situs tetap jalan tanpanya) -->
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
 
-    <!-- Chart.js for Interactive Village Statistics -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
-    <!-- Tailwind CSS CDN Configured for Clean White & Deep Forest Green Palette -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        forest: {
-                            50: '#F0F5F2',
-                            100: '#E1EBE5',
-                            200: '#C3D7CB',
-                            300: '#9ABFB0',
-                            400: '#6DA28F',
-                            500: '#2FA368',
-                            600: '#1F7A4D',
-                            700: '#175435',
-                            800: '#0F3822',
-                            900: '#092617',
-                            950: '#04140C',
-                        },
-                        sand: {
-                            500: '#C9A25D',
-                            600: '#B08845',
-                        }
-                    }
-                }
-            }
-        };
-    </script>
+    <!-- Tailwind hasil build statis (bin/tailwind.config.js) -->
+    <link rel="stylesheet" href="<?= url('assets/css/tailwind.css') ?>?v=<?= aset_v('assets/css/tailwind.css') ?>">
 
     <!-- Custom Style Sheet (Modern Studio + Desa Hidup Maskot) -->
-    <link rel="stylesheet" href="<?= url('assets/css/situs.css') ?>?v=<?= APP_VERSION ?>">
-    <link rel="stylesheet" href="<?= url('assets/css/hidup.css') ?>?v=<?= APP_VERSION ?>">
-    <link rel="stylesheet" href="<?= url('assets/css/tampilan.css') ?>?v=<?= APP_VERSION ?>-<?= (int) @filemtime(APP_ROOT . '/public/assets/css/tampilan.css') ?>">
-     <link rel="stylesheet" href="<?= url('assets/css/halaman.css') ?>?v=<?= APP_VERSION ?>">
+    <link rel="stylesheet" href="<?= url('assets/css/situs.css') ?>?v=<?= aset_v('assets/css/situs.css') ?>">
+    <link rel="stylesheet" href="<?= url('assets/css/hidup.css') ?>?v=<?= aset_v('assets/css/hidup.css') ?>">
+    <link rel="stylesheet" href="<?= url('assets/css/tampilan.css') ?>?v=<?= aset_v('assets/css/tampilan.css') ?>">
+     <link rel="stylesheet" href="<?= url('assets/css/halaman.css') ?>?v=<?= aset_v('assets/css/halaman.css') ?>">
 </head>
 <body class="bg-white text-[#0F1914] selection:bg-forest-800 selection:text-white min-h-screen flex flex-col hal-<?= e(basename($view ?? 'beranda')) ?>">
 
@@ -359,8 +327,8 @@ foreach ($cariAgenda as $a) {
         window.DESA_SEARCH_INDEX = <?= json_encode($indeksCari, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;
         window.HD_FAKTA = <?= json_encode($faktaKuntul, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;
     </script>
-    <script src="<?= url('assets/js/situs.js') ?>?v=<?= APP_VERSION ?>-<?= (int) @filemtime(APP_ROOT . '/public/assets/js/situs.js') ?>" defer></script>
-    <script src="<?= url('assets/js/hidup.js') ?>?v=<?= APP_VERSION ?>" defer></script>
-    <script src="<?= url('assets/js/halaman.js') ?>?v=<?= APP_VERSION ?>" defer></script>
+    <script src="<?= url('assets/js/situs.js') ?>?v=<?= aset_v('assets/js/situs.js') ?>" defer></script>
+    <script src="<?= url('assets/js/hidup.js') ?>?v=<?= aset_v('assets/js/hidup.js') ?>" defer></script>
+    <script src="<?= url('assets/js/halaman.js') ?>?v=<?= aset_v('assets/js/halaman.js') ?>" defer></script>
 </body>
 </html>

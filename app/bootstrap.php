@@ -106,11 +106,21 @@ final class SesiBasisData implements SessionHandlerInterface
     }
 }
 
-if (session_status() === PHP_SESSION_NONE) {
+/**
+ * Sesi dimulai hanya bila perlu: area admin, permintaan POST, atau pengunjung
+ * yang sudah membawa cookie sesi. Pengunjung biasa tidak memicu tulis ke basis
+ * data dan tidak menerima cookie, sehingga halaman publik bisa di-cache.
+ */
+function mulai_sesi(): void
+{
+    if (session_status() !== PHP_SESSION_NONE) {
+        return;
+    }
     session_set_cookie_params([
         'httponly' => true,
         'samesite' => 'Lax',
-        'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+        'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off'
+            || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https',
     ]);
     // Bila tabel sesi belum ada (misalnya saat pemasangan awal), PHP memakai
     // penyimpanan berkas bawaan agar instalasi tetap bisa berjalan.
@@ -125,6 +135,14 @@ if (session_status() === PHP_SESSION_NONE) {
         session_set_save_handler(new SesiBasisData(db()), true);
     }
     session_start();
+}
+
+if (PHP_SAPI === 'cli'
+    || isset($_COOKIE[session_name()])
+    || !in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)
+    || str_starts_with(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/', '/admin')
+    || str_starts_with(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/', '/berkas/')) {
+    mulai_sesi();
 }
 
 // -------------------------------------------------------------------- koneksi
