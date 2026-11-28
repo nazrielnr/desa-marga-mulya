@@ -373,7 +373,6 @@ body.hal-kabar #utama {
                         </div>
                     </a>
                     <div class="wrt-cover__shade"></div>
-                    <?= foto_sumber_badge($coverStory['gambar'], $coverStory['gambar_kredit'] ?? '', 'mm-sumber-foto--utama') ?>
 
                     <button
                         type="button"
@@ -449,7 +448,6 @@ body.hal-kabar #utama {
 
                         <a href="<?= url('/kabar/' . $b['slug']) ?>" class="wrt-row__foto block">
                             <img src="<?= e(media($b['gambar'])) ?>" alt="<?= e($b['judul']) ?>" loading="lazy" onerror="this.src='<?= url('assets/img/tanpa-gambar.svg') ?>'">
-                            <?= foto_sumber_badge($b['gambar'], $b['gambar_kredit'] ?? '') ?>
                         </a>
 
                         <div class="flex flex-col gap-1.5 min-w-0">

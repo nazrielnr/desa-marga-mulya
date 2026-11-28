@@ -9,12 +9,8 @@ foreach ($galeri as $g) {
     $jalur = ltrim((string) ($g['gambar'] ?? ''), '/');
     if ($jalur === '' || isset($sudahAda[$jalur]) || !is_file(APP_ROOT . '/public/' . $jalur)) continue;
     $sudahAda[$jalur] = true;
-    $kreditTampil = foto_sumber($jalur, (string) ($g['kredit'] ?? ''));
     $ketAsli = trim((string) ($g['keterangan'] ?? ''));
     $ketLengkap = $ketAsli !== '' ? $ketAsli : (string) ($g['judul'] ?? 'Potret Desa');
-    if ($kreditTampil !== '') {
-        $ketLengkap .= ' (' . $kreditTampil . ')';
-    }
     $koleksi[] = [
         'gambar'     => $jalur,
         'judul'      => (string) ($g['judul'] ?? 'Potret Desa'),
@@ -479,7 +475,6 @@ body.hal-galeri {
                         <span class="glr-tile__overlay">
                             <span class="glr-tile__judul"><?= e($item['judul']) ?></span>
                         </span>
-                        <?= foto_sumber_badge($item['gambar'], $item['kredit']) ?>
                     </button>
                 <?php endforeach; ?>
             </div>

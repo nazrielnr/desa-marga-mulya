@@ -136,7 +136,6 @@ body.hal-kontak {
                             alt="Kantor Desa Marga Mulya"
                             onerror="this.src='<?= url('assets/img/og.svg') ?>'"
                         >
-                        <?= foto_sumber_badge('assets/foto/kantor-desa-marga-mulya.jpg') ?>
                     </div>
                     <div class="p-6 flex flex-col gap-4">
                         <div>

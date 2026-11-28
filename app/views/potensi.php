@@ -148,10 +148,8 @@ body.hal-potensi {
                     <div class="aspect-[16/10] bg-white/55 relative overflow-hidden flex items-center justify-center">
                         <?php if ($u['gambar'] !== ''): ?>
                         <img src="<?= e(media($u['gambar'])) ?>" alt="<?= e($u['nama']) ?>" class="w-full h-full object-cover" loading="lazy" onerror="this.style.display='none'">
-                        <?= foto_sumber_badge($u['gambar'], '', 'mm-sumber-foto--terang') ?>
                         <?php else: ?>
                         <svg class="w-28 h-28" viewBox="0 0 240 240" aria-hidden="true"><use href="#ua-<?= e($u['jenis']) ?>"/></svg>
-                        <span class="mm-sumber-foto mm-sumber-foto--terang">Ilustrasi</span>
                         <?php endif; ?>
                         <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#14301F] text-xs sm:text-sm font-semibold" style="color: #FFFFFF !important;">
                             <?= e($u['kategori']) ?>

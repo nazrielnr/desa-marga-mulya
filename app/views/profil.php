@@ -126,7 +126,6 @@ body.hal-profil {
             <figure class="hl-bingkai" data-naik style="--d:1">
                 <div class="hl-bingkai__foto" data-tirai>
                     <img src="<?= e(url('assets/foto/kantor-desa-marga-mulya.jpg')) ?>" alt="Kantor Desa Marga Mulya di Kampung Bebulak" loading="eager" data-parallax="0.05">
-                    <?= foto_sumber_badge('assets/foto/kantor-desa-marga-mulya.jpg') ?>
                 </div>
                 <figcaption>
                     <span><small>Pusat pemerintahan</small><b>Kampung Bebulak &middot; Jl. Raya Tanjung Kait</b></span>
@@ -459,7 +458,6 @@ body.hal-profil {
                     <div class="hl-budaya-foto">
                         <img src="<?= e(url('assets/foto/pawai-hut42-marga-mulya.jpg')) ?>" alt="Pawai HUT ke-42 dan Sedekah Bumi Desa Marga Mulya" loading="lazy">
                         <span class="hl-budaya-badge">Tradisi Tahunan</span>
-                        <?= foto_sumber_badge('assets/foto/pawai-hut42-marga-mulya.jpg') ?>
                     </div>
                     <div class="hl-budaya-isi">
                         <h3>Sedekah Bumi &amp; Pawai Tumpeng</h3>
@@ -471,7 +469,6 @@ body.hal-profil {
                     <div class="hl-budaya-foto">
                         <img src="<?= e(url('assets/foto/budaya2.webp')) ?>" alt="Pertunjukan Wayang Golek dan Seni Tradisi" loading="lazy">
                         <span class="hl-budaya-badge">Seni Pertunjukan</span>
-                        <?= foto_sumber_badge('assets/foto/budaya2.webp') ?>
                     </div>
                     <div class="hl-budaya-isi">
                         <h3>Wayang Golek &amp; Seni Rakyat</h3>
@@ -483,7 +480,6 @@ body.hal-profil {
                     <div class="hl-budaya-foto">
                         <img src="<?= e(url('assets/foto/tanggul-bebulak-marga-mulya.jpg')) ?>" alt="Gotong Royong Warga Kampung Bebulak, Desa Marga Mulya" loading="lazy">
                         <span class="hl-budaya-badge">Keguyuban Warga</span>
-                        <?= foto_sumber_badge('assets/foto/tanggul-bebulak-marga-mulya.jpg') ?>
                     </div>
                     <div class="hl-budaya-isi">
                         <h3>Gotong Royong &amp; Pengajian Akbar</h3>

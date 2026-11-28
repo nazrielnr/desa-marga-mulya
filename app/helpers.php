@@ -257,29 +257,14 @@ function foto_info(?string $jalur): array
     ];
 }
 
-/** Teks ringkas sumber foto untuk label pojok kanan bawah. */
+/** Teks ringkas sumber foto untuk label pojok kanan bawah (dinonaktifkan). */
 function foto_sumber(?string $jalur, string $kreditDb = ''): string
 {
-    $info = foto_info($jalur);
-    if ($info['sumber_tampil'] !== '') {
-        return 'Sumber: ' . $info['sumber_tampil'];
-    }
-    $k = trim($kreditDb);
-    if ($k === '') {
-        return '';
-    }
-    $k = (string) preg_replace('/^(Foto ilustrasi|Foto peristiwa|Foto):\s*/i', '', $k);
-    $k = (string) preg_replace('/,\s*CC\s+BY[^,]*$/i', '', $k);
-    return $k !== '' ? 'Sumber: ' . $k : '';
+    return '';
 }
 
-/** Merender badge kecil sumber foto di pojok kanan bawah bingkai foto. */
+/** Merender badge kecil sumber foto di pojok kanan bawah bingkai foto (dinonaktifkan). */
 function foto_sumber_badge(?string $jalur, string $kreditDb = '', string $kelas = ''): string
 {
-    $teks = foto_sumber($jalur, $kreditDb);
-    if ($teks === '') {
-        return '';
-    }
-    $cls = 'mm-sumber-foto' . ($kelas !== '' ? ' ' . $kelas : '');
-    return '<span class="' . e($cls) . '">' . e($teks) . '</span>';
+    return '';
 }

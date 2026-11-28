@@ -53,10 +53,9 @@ $baris2 = array_reverse($galeriMuat);
     <div class="mm-hero__stick">
         <div class="mm-hero__frame" data-hero-frame>
             <div class="mm-hero__foto">
-                <img class="mm-hero__img" data-hero-img src="<?= url('assets/foto/kantor-desa-marga-mulya.jpg') ?>" alt="Kantor Kepala Desa Marga Mulya, Kecamatan Mauk, Kabupaten Tangerang" fetchpriority="high">
+                <img class="mm-hero__img" data-hero-img src="<?= url('assets/foto/desa-marga-mulya-hero.jpg') ?>" alt="Pemandangan Desa Marga Mulya yang asri dengan sawah hijau, rumah warga, dan pepohonan" fetchpriority="high">
             </div>
             <div class="mm-hero__shade"></div>
-            <?= foto_sumber_badge('assets/foto/kantor-desa-marga-mulya.jpg', '', 'mm-sumber-foto--hero') ?>
 
             <div class="mm-hero__isi" data-hero-isi>
                 <h1 class="mm-hero__judul" data-split>Desa Marga Mulya</h1>
@@ -185,7 +184,7 @@ $baris2 = array_reverse($galeriMuat);
             <ul class="mm-langkah">
                 <li class="mm-langkah__item" data-fokus="kantor" style="--c: #2E7D4F">
                     <article class="mm-langkah__kartu">
-                        <div class="mm-langkah__foto mm-foto" data-tirai><img src="<?= url('assets/foto/kantor-desa-marga-mulya.jpg') ?>" alt="Kantor Desa Marga Mulya" loading="lazy"><?= foto_sumber_badge('assets/foto/kantor-desa-marga-mulya.jpg') ?></div>
+                        <div class="mm-langkah__foto mm-foto" data-tirai><img src="<?= url('assets/foto/kantor-desa-marga-mulya.jpg') ?>" alt="Kantor Desa Marga Mulya" loading="lazy"></div>
                         <div class="mm-langkah__teks">
                             <h3 class="mm-langkah__judul"><i class="mm-langkah__titik"></i>Kantor desa di Kampung Bebulak</h3>
                             <p>Surat pengantar, keterangan domisili, dan keterangan usaha diurus di sini, di tepi Jalan Raya Tanjung Kait. Jam layanan: <?= e($jamLayanan) ?>.</p>
@@ -195,7 +194,7 @@ $baris2 = array_reverse($galeriMuat);
                 </li>
                 <li class="mm-langkah__item" data-fokus="sawah" style="--c: #6E9A3C">
                     <article class="mm-langkah__kartu">
-                        <div class="mm-langkah__foto mm-foto" data-tirai><img src="<?= url('assets/foto/sawah-banten.jpg') ?>" alt="Ilustrasi sawah di dataran Banten" loading="lazy"><?= foto_sumber_badge('assets/foto/sawah-banten.jpg') ?></div>
+                        <div class="mm-langkah__foto mm-foto" data-tirai><img src="<?= url('assets/foto/sawah-banten.jpg') ?>" alt="Sawah di dataran Banten" loading="lazy"></div>
                         <div class="mm-langkah__teks">
                             <h3 class="mm-langkah__judul"><i class="mm-langkah__titik"></i>Sawah yang dihidupkan lagi</h3>
                             <p>Sekitar <?= number_format($sawahHa, 0, ',', '.') ?> hektare sawah, sebagian tadah hujan. Lewat pompanisasi, <?= number_format($lahanTidur, 0, ',', '.') ?> hektare lahan tidur kembali ditanami sejak 2024.</p>
@@ -205,7 +204,7 @@ $baris2 = array_reverse($galeriMuat);
                 </li>
                 <li class="mm-langkah__item" data-fokus="nagrek" style="--c: #E0A526">
                     <article class="mm-langkah__kartu">
-                        <div class="mm-langkah__foto mm-foto" data-tirai><img src="<?= url('assets/foto/panen-jagung-marga-mulya.jpg') ?>" alt="Panen jagung BUMDes Cipta Mulya Bersih Desa Marga Mulya" loading="lazy"><?= foto_sumber_badge('assets/foto/panen-jagung-marga-mulya.jpg') ?></div>
+                        <div class="mm-langkah__foto mm-foto" data-tirai><img src="<?= url('assets/foto/jagung.jpg') ?>" alt="Tanaman jagung" loading="lazy"></div>
                         <div class="mm-langkah__teks">
                             <h3 class="mm-langkah__judul"><i class="mm-langkah__titik"></i>Jagung dari Kampung Nagrek</h3>
                             <p>BUMDes Cipta Mulya Bersih menanam jagung hibrida. Panen 2026 sekitar <?= number_format($jagungKg, 0, ',', '.') ?> kg pipil, dibeli Bulog Rp6.400 per kilogram.</p>
@@ -215,7 +214,7 @@ $baris2 = array_reverse($galeriMuat);
                 </li>
                 <li class="mm-langkah__item" data-fokus="waduk" style="--c: #2B8A96">
                     <article class="mm-langkah__kartu">
-                        <div class="mm-langkah__foto mm-foto" data-tirai><img src="<?= url('assets/foto/tanggul-bebulak-marga-mulya.jpg') ?>" alt="Gotong royong warga Kampung Bebulak membangun tanggul penahan tanah" loading="lazy"><?= foto_sumber_badge('assets/foto/tanggul-bebulak-marga-mulya.jpg') ?></div>
+                        <div class="mm-langkah__foto mm-foto" data-tirai><img src="<?= url('assets/foto/waduk.jpg') ?>" alt="Waduk" loading="lazy"></div>
                         <div class="mm-langkah__teks">
                             <h3 class="mm-langkah__judul"><i class="mm-langkah__titik"></i>Waduk Kampung Bebulak</h3>
                             <p>Salah satu sumber air bagi lahan sekitar. Desember 2025, warga dan pemerintah desa membangun tanggul penahan sepanjang 38 meter dari patungan sendiri.</p>
@@ -225,7 +224,7 @@ $baris2 = array_reverse($galeriMuat);
                 </li>
                 <li class="mm-langkah__item" data-fokus="mauk" style="--c: #5C7380">
                     <article class="mm-langkah__kartu">
-                        <div class="mm-langkah__foto mm-foto" data-tirai><img src="<?= url('assets/foto/kantor-kecamatan-mauk.jpg') ?>" alt="Kantor Kecamatan Mauk" loading="lazy"><?= foto_sumber_badge('assets/foto/kantor-kecamatan-mauk.jpg') ?></div>
+                        <div class="mm-langkah__foto mm-foto" data-tirai><img src="<?= url('assets/foto/kantor-kecamatan-mauk.jpg') ?>" alt="Kantor Kecamatan Mauk" loading="lazy"></div>
                         <div class="mm-langkah__teks">
                             <h3 class="mm-langkah__judul"><i class="mm-langkah__titik"></i>Sekitar <?= e($jarakKec) ?> km ke Kecamatan Mauk</h3>
                             <p>Kantor kecamatan berjarak sekitar <?= e($jarakKec) ?> kilometer dari kantor desa lewat Jalan Raya Tanjung Kait.</p>
@@ -295,7 +294,6 @@ $baris2 = array_reverse($galeriMuat);
                     <div class="mm-kartu__teks">
                         <h3><?= e($k['judul']) ?></h3>
                         <p><?= e($k['keterangan']) ?></p>
-                        <span class="mm-kartu__kredit self-end text-right"><?= e(foto_sumber($k['gambar'], $k['kredit'] ?? '')) ?></span>
                     </div>
                 </a>
                 <?php endforeach; ?>
@@ -318,7 +316,6 @@ $baris2 = array_reverse($galeriMuat);
         <?php if ($utama !== null): ?>
         <a class="mm-utama" href="<?= url('/kabar/' . $utama['slug']) ?>">
             <div class="mm-foto" data-tirai><img src="<?= media($utama['gambar']) ?>" alt="" data-parallax="-.06"></div>
-            <?= foto_sumber_badge($utama['gambar'], $utama['gambar_kredit'] ?? '', 'mm-sumber-foto--utama') ?>
             <div class="mm-utama__kartu" data-naik>
                 <div class="mm-meta"><b><?= e($utama['kategori']) ?></b><span><?= tanggal_id($utama['terbit_at']) ?></span></div>
                 <h3><?= e($utama['judul']) ?></h3>
@@ -331,7 +328,7 @@ $baris2 = array_reverse($galeriMuat);
         <div class="mm-kabar__baris">
             <?php foreach ($lain as $i => $b): ?>
             <a class="mm-kecil" href="<?= url('/kabar/' . $b['slug']) ?>" data-naik style="--d: <?= $i ?>">
-                <div class="mm-foto" data-tirai><img src="<?= media($b['gambar']) ?>" alt="" loading="lazy"><?= foto_sumber_badge($b['gambar'], $b['gambar_kredit'] ?? '') ?></div>
+                <div class="mm-foto" data-tirai><img src="<?= media($b['gambar']) ?>" alt="" loading="lazy"></div>
                 <div class="mm-meta"><b><?= e($b['kategori']) ?></b><span><?= tanggal_id($b['terbit_at']) ?></span></div>
                 <h3><?= e($b['judul']) ?></h3>
             </a>
@@ -372,7 +369,7 @@ $baris2 = array_reverse($galeriMuat);
         <?php foreach (range(0, 1) as $ulang): ?>
         <div class="mm-lajur__isi"<?= $ulang === 1 ? ' aria-hidden="true"' : '' ?>>
             <?php foreach ($baris1 as $g): ?>
-            <a class="mm-foto-g" href="<?= url('/galeri') ?>"<?= $ulang === 1 ? ' tabindex="-1"' : '' ?>><img src="<?= media($g['gambar']) ?>" alt="<?= $ulang === 1 ? '' : e($g['judul']) ?>" loading="lazy"><span class="mm-foto-g__judul"><?= e($g['judul']) ?></span><?= foto_sumber_badge($g['gambar'], $g['kredit'] ?? '') ?></a>
+            <a class="mm-foto-g" href="<?= url('/galeri') ?>"<?= $ulang === 1 ? ' tabindex="-1"' : '' ?>><img src="<?= media($g['gambar']) ?>" alt="<?= $ulang === 1 ? '' : e($g['judul']) ?>" loading="lazy"><span class="mm-foto-g__judul"><?= e($g['judul']) ?></span></a>
             <?php endforeach; ?>
         </div>
         <?php endforeach; ?>
@@ -381,7 +378,7 @@ $baris2 = array_reverse($galeriMuat);
         <?php foreach (range(0, 1) as $ulang): ?>
         <div class="mm-lajur__isi"<?= $ulang === 1 ? ' aria-hidden="true"' : '' ?>>
             <?php foreach ($baris2 as $g): ?>
-            <a class="mm-foto-g" href="<?= url('/galeri') ?>" tabindex="-1"><img src="<?= media($g['gambar']) ?>" alt="" loading="lazy"><span class="mm-foto-g__judul"><?= e($g['judul']) ?></span><?= foto_sumber_badge($g['gambar'], $g['kredit'] ?? '') ?></a>
+            <a class="mm-foto-g" href="<?= url('/galeri') ?>" tabindex="-1"><img src="<?= media($g['gambar']) ?>" alt="" loading="lazy"><span class="mm-foto-g__judul"><?= e($g['judul']) ?></span></a>
             <?php endforeach; ?>
         </div>
         <?php endforeach; ?>

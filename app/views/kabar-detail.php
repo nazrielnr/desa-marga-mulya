@@ -146,7 +146,6 @@ body.hal-kabar-detail #utama {
                             class="w-full h-full object-cover"
                             onerror="this.src='<?= url('assets/img/og.svg') ?>'"
                         >
-                        <?= foto_sumber_badge($berita['gambar'], $berita['gambar_kredit'] ?? '') ?>
                     </div>
                 </figure>
             <?php endif; ?>
