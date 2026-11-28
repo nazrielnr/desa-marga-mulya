@@ -63,7 +63,7 @@ if ($view !== 'dasbor' && $u) {
 <html lang="id" class="h-full scroll-smooth">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title><?= e($judul) ?> | CMS <?= e($namaDesa) ?></title>
     <meta name="robots" content="noindex,nofollow">
     <link rel="icon" href="<?= url('assets/img/tanda.svg') ?>?v=2" type="image/svg+xml">
@@ -118,7 +118,7 @@ if ($view !== 'dasbor' && $u) {
     <!-- Custom Administrative & Form Polish CSS -->
     <link rel="stylesheet" href="<?= url('assets/css/admin.css') ?>?v=<?= APP_VERSION ?>">
 </head>
-<body class="bg-subtle text-ink font-sans text-[15.5px] min-h-screen antialiased selection:bg-padi selection:text-white" style="background-image: linear-gradient(180deg, rgba(242,246,234,0.88), rgba(242,246,234,0.96)), url('<?= url('assets/foto/desa-marga-mulya-hero.jpg') ?>'); background-size: cover; background-attachment: fixed; background-position: center;">
+<body class="bg-subtle text-ink font-sans text-[15.5px] min-h-screen antialiased selection:bg-padi selection:text-white" style="background-image: linear-gradient(180deg, rgba(242,246,234,0.88), rgba(242,246,234,0.96)), url('<?= url('assets/foto/kantor-desa-marga-mulya.jpg') ?>'); background-size: cover; background-attachment: fixed; background-position: center;">
 <a href="#cms-isi" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-ink focus:text-white focus:rounded-lg focus:shadow-lg focus:outline-none">
     Langsung ke isi utama
 </a>
@@ -150,7 +150,7 @@ if ($view !== 'dasbor' && $u) {
                 </a>
 
                 <!-- Mobile close button -->
-                <button type="button" onclick="toggleCmsSidebar()" class="lg:hidden w-8 h-8 rounded-lg text-secondary hover:text-ink hover:bg-neutral-100 flex items-center justify-center transition-colors">
+                <button type="button" onclick="toggleCmsSidebar()" aria-label="Tutup menu navigasi" class="lg:hidden w-11 h-11 rounded-lg text-secondary hover:text-ink hover:bg-neutral-100 flex items-center justify-center transition-colors">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
                     </svg>
@@ -229,7 +229,7 @@ if ($view !== 'dasbor' && $u) {
                     <button
                         type="button"
                         onclick="toggleCmsSidebar()"
-                        class="lg:hidden w-9 h-9 rounded-xl border border-line bg-white hover:bg-neutral-50 flex items-center justify-center text-secondary hover:text-ink transition-colors cursor-pointer"
+                        class="lg:hidden w-11 h-11 rounded-xl border border-line bg-white hover:bg-neutral-50 flex items-center justify-center text-secondary hover:text-ink transition-colors cursor-pointer shrink-0"
                         aria-label="Buka menu navigasi"
                     >
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -388,7 +388,7 @@ if ($view !== 'dasbor' && $u) {
                     <span class="text-[11px] text-secondary leading-tight">Perbarui nilai dan simpan tanpa meninggalkan halaman</span>
                 </div>
             </div>
-            <button type="button" onclick="closeCmsDrawer()" class="w-8 h-8 rounded-lg text-secondary hover:text-ink hover:bg-neutral-100 flex items-center justify-center transition-colors cursor-pointer" aria-label="Tutup panel">
+            <button type="button" onclick="closeCmsDrawer()" class="w-11 h-11 sm:w-9 sm:h-9 rounded-lg text-secondary hover:text-ink hover:bg-neutral-100 flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup panel">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
         </div>
@@ -400,7 +400,7 @@ if ($view !== 'dasbor' && $u) {
 
     <!-- ==================== MODAL DIALOG (TULIS / TAMBAH BARU) ==================== -->
     <div id="cms-modal-backdrop" class="fixed inset-0 bg-neutral-950/40 backdrop-blur-xs z-50 hidden items-center justify-center p-4 sm:p-6 transition-opacity duration-200 opacity-0" onclick="handleCmsModalBackdrop(event)">
-        <div id="cms-center-modal" class="w-full max-w-2xl bg-white rounded-2xl border border-line shadow-2xl flex flex-col max-h-[90vh] overflow-hidden transform scale-95 transition-all duration-200 ease-out" role="dialog" aria-modal="true" aria-labelledby="cms-modal-title">
+        <div id="cms-center-modal" class="w-full max-w-2xl bg-white rounded-2xl border border-line shadow-2xl flex flex-col max-h-[90svh] overflow-hidden transform scale-95 transition-all duration-200 ease-out" role="dialog" aria-modal="true" aria-labelledby="cms-modal-title">
             <!-- Header Modal -->
             <div class="h-16 px-6 border-b border-line flex items-center justify-between gap-4 shrink-0 bg-white">
                 <div class="flex items-center gap-3 min-w-0">
@@ -412,7 +412,7 @@ if ($view !== 'dasbor' && $u) {
                         <span class="text-[11px] text-secondary leading-tight">Isi informasi untuk menambahkan entri baru ke sistem</span>
                     </div>
                 </div>
-                <button type="button" onclick="closeCmsModal()" class="w-8 h-8 rounded-lg text-secondary hover:text-ink hover:bg-neutral-100 flex items-center justify-center transition-colors cursor-pointer" aria-label="Tutup dialog">
+                <button type="button" onclick="closeCmsModal()" class="w-11 h-11 sm:w-9 sm:h-9 rounded-lg text-secondary hover:text-ink hover:bg-neutral-100 flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Tutup dialog">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>

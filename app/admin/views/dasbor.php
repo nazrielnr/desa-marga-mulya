@@ -12,7 +12,7 @@ $namaDesa = pengaturan('nama_desa', 'Desa Marga Mulya');
 <div class="space-y-8">
 
     <!-- ==================== 1. HEADER DASBOR ==================== -->
-    <div class="relative overflow-hidden rounded-3xl border border-ink/15 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 text-white shadow-sm" style="background-image: linear-gradient(125deg, rgba(20,48,31,0.92), rgba(30,72,46,0.78)), url('<?= url('assets/foto/desa-marga-mulya-hero.jpg') ?>'); background-size: cover; background-position: center;">
+    <div class="relative overflow-hidden rounded-3xl border border-ink/15 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 text-white shadow-sm" style="background-image: linear-gradient(125deg, rgba(20,48,31,0.92), rgba(30,72,46,0.78)), url('<?= url('assets/foto/kantor-desa-marga-mulya.jpg') ?>'); background-size: cover; background-position: center;">
         <div>
             <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-[#CFE5B8] text-xs font-semibold uppercase tracking-wider mb-2">Panel Pengelolaan Desa</span>
             <h1 class="font-display text-[28px] sm:text-[34px] font-bold tracking-tight text-white">

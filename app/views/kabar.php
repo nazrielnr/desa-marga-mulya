@@ -23,6 +23,7 @@ $estimasiBaca = static function (string $teks): int {
 $coverStory   = ($halaman === 1 && count($daftar) > 0) ? $daftar[0] : null;
 $sideStories  = $coverStory !== null ? array_slice($daftar, 1, 3) : [];
 $listStories  = $coverStory !== null ? array_slice($daftar, 4) : $daftar;
+$totalSemua   = array_sum(array_map(static fn ($k) => (int) ($k['jumlah'] ?? 0), $kategoriAda));
 ?>
 
 <style>
@@ -131,7 +132,12 @@ body.hal-kabar #utama {
   position: relative;
   z-index: 2;
   padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  padding-bottom: clamp(2.6rem, 4.2vw, 3rem);
   width: 100%;
+  pointer-events: none;
+}
+.wrt-cover__isi a {
+  pointer-events: auto;
 }
 .wrt-cover__judul,
 .wrt-cover__judul a {
@@ -164,6 +170,24 @@ body.hal-kabar #utama {
   border-radius: 16px;
   overflow: hidden;
   background: #E6ECE0;
+}
+@media (max-width: 480px) {
+  .wrt-side-item {
+    grid-template-columns: 84px 1fr;
+    gap: .75rem;
+    padding: .8rem;
+  }
+  .wrt-side-thumb {
+    width: 84px;
+    height: 84px;
+  }
+}
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 .wrt-side-thumb img {
   width: 100%;
@@ -280,7 +304,7 @@ body.hal-kabar #utama {
             </div>
 
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 py-2">
-                <h1 class="mm-serif text-[clamp(2.5rem,6vw,4.75rem)] leading-[0.98] text-[#14301F]" data-split>
+                <h1 class="mm-serif text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.12] text-[#14301F]" data-split>
                     Kabar Marga Mulya.
                 </h1>
                 <div class="flex flex-wrap items-center gap-2.5" data-naik style="--d: 1">
@@ -314,9 +338,9 @@ body.hal-kabar #utama {
             <?php endif; ?>
 
             <!-- Filter Topik Inline -->
-            <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1" aria-label="Saring menurut kategori">
+            <nav class="flex flex-wrap items-center gap-2 pt-1 pb-1" aria-label="Saring menurut kategori">
                 <a href="<?= e($dasar) ?>" class="wrt-chip <?= $kategori === null ? 'is-aktif' : '' ?>">
-                    Semua (<?= e(angka($total)) ?>)
+                    Semua (<?= e(angka($totalSemua > 0 ? $totalSemua : $total)) ?>)
                 </a>
                 <?php foreach ($kategoriAda as $k): ?>
                     <a href="<?= e($dasar . '?kategori=' . urlencode($k['kategori'])) ?>" class="wrt-chip <?= $kategori === $k['kategori'] ? 'is-aktif' : '' ?>">
@@ -349,6 +373,7 @@ body.hal-kabar #utama {
                         </div>
                     </a>
                     <div class="wrt-cover__shade"></div>
+                    <?= foto_sumber_badge($coverStory['gambar'], $coverStory['gambar_kredit'] ?? '', 'mm-sumber-foto--utama') ?>
 
                     <button
                         type="button"
@@ -424,6 +449,7 @@ body.hal-kabar #utama {
 
                         <a href="<?= url('/kabar/' . $b['slug']) ?>" class="wrt-row__foto block">
                             <img src="<?= e(media($b['gambar'])) ?>" alt="<?= e($b['judul']) ?>" loading="lazy" onerror="this.src='<?= url('assets/img/tanpa-gambar.svg') ?>'">
+                            <?= foto_sumber_badge($b['gambar'], $b['gambar_kredit'] ?? '') ?>
                         </a>
 
                         <div class="flex flex-col gap-1.5 min-w-0">
@@ -481,6 +507,8 @@ body.hal-kabar #utama {
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    if (document.documentElement.classList.contains('hd-hemat')) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var ticker = document.querySelector('.wrt-ticker');
     var track  = document.querySelector('.wrt-ticker__track');
     if (!ticker || !track) return;
@@ -493,6 +521,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     ticker.addEventListener('mouseenter', function () { jeda = true; });
     ticker.addEventListener('mouseleave', function () { jeda = false; });
+    ticker.addEventListener('focusin', function () { jeda = true; });
+    ticker.addEventListener('focusout', function () { jeda = false; });
+    ticker.addEventListener('touchstart', function () { jeda = true; }, { passive: true });
+    ticker.addEventListener('touchend', function () { setTimeout(function () { jeda = false; }, 1200); }, { passive: true });
 
     window.addEventListener('resize', function () {
         setengah = track.scrollWidth / 2;

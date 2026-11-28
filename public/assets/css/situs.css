@@ -45,6 +45,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  overflow-x: clip;
   padding-top: 5rem; /* Space for fixed navbar on sub-pages */
 }
 
@@ -65,13 +66,13 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Global White-on-White Text Contrast Cure Across All Pages */
-.hal-informasi .text-white:not(button):not(.badge-pill *):not([class*="bg-forest-9"] *),
-.hal-profil .text-white:not(button):not([class*="bg-forest-9"] *),
-.hal-layanan .text-white:not(button):not([class*="bg-forest-9"] *),
-.hal-potensi .text-white:not(button):not([class*="bg-forest-9"] *),
-.hal-galeri .text-white:not(button):not([class*="bg-forest-9"] *),
-.hal-kabar .text-white:not(button):not([class*="bg-forest-9"] *),
-.hal-kontak .text-white:not(button):not([class*="bg-forest-9"] *) {
+.hal-informasi .text-white:not(button):not(.badge-pill *):not([class*="bg-forest-9"] *):not(.bingkai *),
+.hal-profil .text-white:not(button):not([class*="bg-forest-9"] *):not(.bingkai *),
+.hal-layanan .text-white:not(button):not([class*="bg-forest-9"] *):not(.bingkai *),
+.hal-potensi .text-white:not(button):not([class*="bg-forest-9"] *):not(.bingkai *),
+.hal-galeri .text-white:not(button):not([class*="bg-forest-9"] *):not(.bingkai *),
+.hal-kabar .text-white:not(button):not([class*="bg-forest-9"] *):not(.bingkai *),
+.hal-kontak .text-white:not(button):not([class*="bg-forest-9"] *):not(.bingkai *) {
   color: #0F1914 !important;
 }
 
@@ -106,8 +107,13 @@ h1, h2, h3, h4, h5, h6 {
   background-color: #F9FAF9 !important;
   border: 1px solid #E5E7EB !important;
 }
-.bg-white\/10 {
+.bg-white\/10:not(.bingkai *) {
   background-color: #F3F4F6 !important;
+}
+.bingkai__tutup {
+  background-color: rgba(20, 48, 31, 0.85) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
 }
 
 /* Glass Panels and Cards */

@@ -92,6 +92,7 @@
     var sec = $('[data-hero]'); if (!sec || hemat) return;
     var pin = $('[data-hero-pin]'), isi = $('[data-hero-isi]'), sky = $('[data-sky]'), hint = $('[data-hero-petunjuk]');
     var L = { jauh: $('[data-layer="jauh"]'), tengah: $('[data-layer="tengah"]'), dekat: $('[data-layer="dekat"]'), sun: $('[data-layer="sun"]'), awan: $('[data-layer="awan"]') };
+    if (!pin || !isi || !sky || !L.jauh || !L.tengah || !L.dekat || !L.sun || !L.awan) return;
     var mx = 0, my = 0, tx = 0, ty = 0, p = 0, raf = 0;
     var A1 = [143, 211, 234], B1 = [255, 231, 184], A2 = [64, 168, 224], B2 = [201, 236, 255];
     var mix = function (a, b, t) { return 'rgb(' + a.map(function (v, i) { return Math.round(lerp(v, b[i], t)); }).join(',') + ')'; };

@@ -11,20 +11,7 @@ if (!function_exists('hl_manifest')) {
     /** @return array<string, array<string, string>> daftar foto menurut nama berkas */
     function hl_manifest(): array
     {
-        static $peta = null;
-        if ($peta === null) {
-            $peta = [];
-            $berkas = APP_ROOT . '/public/assets/foto/manifest.json';
-            if (is_file($berkas)) {
-                $baris = json_decode((string) file_get_contents($berkas), true);
-                foreach (is_array($baris) ? $baris : [] as $b) {
-                    if (isset($b['berkas'])) {
-                        $peta[(string) $b['berkas']] = $b;
-                    }
-                }
-            }
-        }
-        return $peta;
+        return foto_manifest();
     }
 }
 
@@ -37,17 +24,12 @@ if (!function_exists('hl_foto')) {
      */
     function hl_foto(?string $jalur): array
     {
-        $nama = basename((string) $jalur);
-        $m = hl_manifest()[$nama] ?? null;
-        if ($m === null) {
-            return ['asli' => false, 'kredit' => '', 'lisensi' => '', 'tautan' => ''];
-        }
-        $lokasi = strtolower((string) ($m['catatan_lokasi'] ?? ''));
+        $info = foto_info($jalur);
         return [
-            'asli'    => str_starts_with($lokasi, 'lokasi persis'),
-            'kredit'  => (string) ($m['penulis'] ?? ''),
-            'lisensi' => (string) ($m['lisensi'] ?? ''),
-            'tautan'  => (string) ($m['halaman'] ?? ''),
+            'asli'    => $info['asli'],
+            'kredit'  => $info['kredit'],
+            'lisensi' => $info['lisensi'],
+            'tautan'  => $info['tautan'],
         ];
     }
 }

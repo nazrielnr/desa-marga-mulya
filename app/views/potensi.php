@@ -90,10 +90,13 @@ $lebarDunia = $jumlahLapak * 470 + 700;
 
 <style>
 body.hal-potensi {
-  background-image: linear-gradient(180deg, rgba(242,246,234,0.87), rgba(242,246,234,0.96)), url('<?= e(url('assets/foto/bgumkm.jpeg')) ?>');
+  background-image: linear-gradient(180deg, rgba(242,246,234,0.87), rgba(242,246,234,0.96)), url('<?= e(url('assets/foto/kantor-desa-marga-mulya.jpg')) ?>');
   background-size: cover;
   background-attachment: fixed;
   background-position: center;
+}
+@media (max-width: 1023px), (hover: none) {
+  body.hal-potensi { background-attachment: scroll; }
 }
 [data-usaha].is-sembunyi { display: none !important; }
 </style>
@@ -145,8 +148,10 @@ body.hal-potensi {
                     <div class="aspect-[16/10] bg-white/55 relative overflow-hidden flex items-center justify-center">
                         <?php if ($u['gambar'] !== ''): ?>
                         <img src="<?= e(media($u['gambar'])) ?>" alt="<?= e($u['nama']) ?>" class="w-full h-full object-cover" loading="lazy" onerror="this.style.display='none'">
+                        <?= foto_sumber_badge($u['gambar'], '', 'mm-sumber-foto--terang') ?>
                         <?php else: ?>
                         <svg class="w-28 h-28" viewBox="0 0 240 240" aria-hidden="true"><use href="#ua-<?= e($u['jenis']) ?>"/></svg>
+                        <span class="mm-sumber-foto mm-sumber-foto--terang">Ilustrasi</span>
                         <?php endif; ?>
                         <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#14301F] text-xs sm:text-sm font-semibold" style="color: #FFFFFF !important;">
                             <?= e($u['kategori']) ?>
@@ -214,39 +219,5 @@ body.hal-potensi {
         </div>
     </section>
 
-</div>
-
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    var inputCari = document.getElementById('umkm-cari');
-    var chips = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
-    var cards = Array.prototype.slice.call(document.querySelectorAll('[data-usaha]'));
-    var kosong = document.getElementById('umkm-kosong');
-    var aktifKat = 'semua';
-    if (!cards.length) return;
-
-    function saringSemua() {
-        var q = inputCari ? inputCari.value.trim().toLowerCase() : '';
-        var tampil = 0;
-        cards.forEach(function (c) {
-            var kat = c.getAttribute('data-kategori') || '';
-            var teks = c.getAttribute('data-cari') || '';
-            var cocokKat = (aktifKat === 'semua' || kat === aktifKat);
-            var cocokTeks = (!q || teks.indexOf(q) !== -1);
-            var ok = cocokKat && cocokTeks;
-            c.classList.toggle('is-sembunyi', !ok);
-            c.style.display = ok ? '' : 'none';
-            if (ok) tampil++;
-        });
-        if (kosong) kosong.classList.toggle('hidden', tampil > 0);
-    }
-
-    if (inputCari) inputCari.addEventListener('input', saringSemua);
-    chips.forEach(function (chip) {
-        chip.addEventListener('click', function () {
-            aktifKat = chip.getAttribute('data-filter') || 'semua';
-            saringSemua();
-        });
-    });
-});
-</script>
+    </div>
+<?php /* Logika saring kategori & pencarian ditangani terpadu oleh initFilterUsaha() di situs.js */ ?>

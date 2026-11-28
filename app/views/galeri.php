@@ -1,49 +1,27 @@
 <?php
 /** @var array $galeri */
 
-// Kumpulkan seluruh foto unik dari database + seluruh aset foto desa agar koleksi maksimal & beragam
+// Kumpulkan foto dari database (khusus dokumentasi asli desa, sekitar Mauk/Tangerang, dan objek komoditas)
 $koleksi  = [];
 $sudahAda = [];
 
 foreach ($galeri as $g) {
     $jalur = ltrim((string) ($g['gambar'] ?? ''), '/');
-    if ($jalur === '' || isset($sudahAda[$jalur])) continue;
+    if ($jalur === '' || isset($sudahAda[$jalur]) || !is_file(APP_ROOT . '/public/' . $jalur)) continue;
     $sudahAda[$jalur] = true;
-    $koleksi[] = [
-        'gambar'   => $jalur,
-        'judul'    => (string) ($g['judul'] ?? 'Potret Desa'),
-        'kategori' => (string) ($g['kategori'] ?: 'Umum'),
-    ];
-}
-
-$semuaFotoTambahan = [
-    ['gambar' => 'assets/foto/desa-marga-mulya-hero.jpg', 'judul' => 'Suasana Pedesaan Marga Mulya', 'kategori' => 'Wilayah'],
-    ['gambar' => 'assets/foto/tambak-udang.jpg', 'judul' => 'Tambak Udang Pesisir', 'kategori' => 'Perikanan'],
-    ['gambar' => 'assets/foto/kerupuk-udang.jpg', 'judul' => 'Olahan Kerupuk Udang Warga', 'kategori' => 'UMKM'],
-    ['gambar' => 'assets/foto/nelayan-perahu.jpg', 'judul' => 'Perahu Nelayan Pesisir', 'kategori' => 'Perikanan'],
-    ['gambar' => 'assets/foto/nelayan-menarik-jaring.jpg', 'judul' => 'Nelayan Menarik Jaring', 'kategori' => 'Perikanan'],
-    ['gambar' => 'assets/foto/pasar-ikan.jpg', 'judul' => 'Pasar Hasil Laut', 'kategori' => 'Ekonomi'],
-    ['gambar' => 'assets/foto/mangrove-dan-tambak.jpg', 'judul' => 'Kawasan Mangrove & Tambak', 'kategori' => 'Wilayah'],
-    ['gambar' => 'assets/foto/tambak-silvofishery.jpg', 'judul' => 'Tambak Silvofishery', 'kategori' => 'Perikanan'],
-    ['gambar' => 'assets/foto/pantai-tangerang.jpg', 'judul' => 'Pesisir Utara Tangerang', 'kategori' => 'Wilayah'],
-    ['gambar' => 'assets/foto/sungai-cisadane.jpg', 'judul' => 'Aliran Sungai Cisadane', 'kategori' => 'Wilayah'],
-    ['gambar' => 'assets/foto/tambak-panen-ikan.jpg', 'judul' => 'Panen Ikan Tambak', 'kategori' => 'Perikanan'],
-    ['gambar' => 'assets/foto/beras.jpg', 'judul' => 'Beras Hasil Petani', 'kategori' => 'Pertanian'],
-    ['gambar' => 'assets/foto/jagung.jpg', 'judul' => 'Panen Jagung Hibrida', 'kategori' => 'Pertanian'],
-    ['gambar' => 'assets/foto/sawah-banten.jpg', 'judul' => 'Hamparan Sawah Hijau', 'kategori' => 'Pertanian'],
-    ['gambar' => 'assets/foto/waduk.jpg', 'judul' => 'Waduk Pengairan', 'kategori' => 'Sumber daya air'],
-    ['gambar' => 'assets/foto/posyandu.jpg', 'judul' => 'Pelayanan Posyandu Warga', 'kategori' => 'Kesehatan'],
-    ['gambar' => 'assets/foto/sekolah.jpg', 'judul' => 'Sarana Pendidikan Dasar', 'kategori' => 'Pendidikan'],
-    ['gambar' => 'assets/foto/rumah-warga.jpg', 'judul' => 'Permukiman Warga Desa', 'kategori' => 'Permukiman'],
-    ['gambar' => 'assets/foto/gang-kampung.jpg', 'judul' => 'Lingkungan Kampung', 'kategori' => 'Permukiman'],
-    ['gambar' => 'assets/foto/jalan-desa.jpg', 'judul' => 'Akses Jalan Desa', 'kategori' => 'Infrastruktur'],
-];
-
-foreach ($semuaFotoTambahan as $t) {
-    if (!isset($sudahAda[$t['gambar']]) && is_file(APP_ROOT . '/public/' . $t['gambar'])) {
-        $sudahAda[$t['gambar']] = true;
-        $koleksi[] = $t;
+    $kreditTampil = foto_sumber($jalur, (string) ($g['kredit'] ?? ''));
+    $ketAsli = trim((string) ($g['keterangan'] ?? ''));
+    $ketLengkap = $ketAsli !== '' ? $ketAsli : (string) ($g['judul'] ?? 'Potret Desa');
+    if ($kreditTampil !== '') {
+        $ketLengkap .= ' (' . $kreditTampil . ')';
     }
+    $koleksi[] = [
+        'gambar'     => $jalur,
+        'judul'      => (string) ($g['judul'] ?? 'Potret Desa'),
+        'kategori'   => (string) ($g['kategori'] ?: 'Umum'),
+        'kredit'     => (string) ($g['kredit'] ?? ''),
+        'keterangan' => $ketLengkap,
+    ];
 }
 
 $kategoriList = [];
@@ -336,12 +314,18 @@ body.hal-galeri {
   transition: opacity .28s ease;
   display: flex;
   align-items: flex-end;
-  padding: .9rem;
+  padding: .9rem .9rem 2rem .9rem;
   text-align: left;
 }
 .glr-tile:hover .glr-tile__overlay,
 .glr-tile:focus-visible .glr-tile__overlay {
   opacity: 1;
+}
+@media (hover: none) {
+  .glr-tile__overlay {
+    opacity: 1;
+    background: linear-gradient(180deg, transparent 58%, rgba(10, 26, 17, .76) 100%);
+  }
 }
 .glr-tile__judul {
   color: #FFFFFF !important;
@@ -373,6 +357,16 @@ body.hal-galeri {
 }
 .glr-lb-prev { left: 16px; }
 .glr-lb-next { right: 16px; }
+@media (max-width: 640px) {
+  .glr-lb-nav {
+    top: auto;
+    bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    transform: none;
+    background: rgba(20, 48, 31, .78);
+  }
+  .glr-lb-prev { left: 20px; }
+  .glr-lb-next { right: 20px; }
+}
 </style>
 
 <div class="glr-hp-wrap">
@@ -469,7 +463,7 @@ body.hal-galeri {
                         data-kategori="<?= e(mb_strtolower($item['kategori'])) ?>"
                         data-galeri="<?= e(media($item['gambar'])) ?>"
                         data-alt="<?= e($item['judul']) ?>"
-                        data-keterangan="<?= e($item['judul']) ?>"
+                        data-keterangan="<?= e($item['keterangan']) ?>"
                         data-naik
                         style="--d: <?= $idx % 4 ?>"
                         aria-label="Buka foto <?= e($item['judul']) ?>"
@@ -485,6 +479,7 @@ body.hal-galeri {
                         <span class="glr-tile__overlay">
                             <span class="glr-tile__judul"><?= e($item['judul']) ?></span>
                         </span>
+                        <?= foto_sumber_badge($item['gambar'], $item['kredit']) ?>
                     </button>
                 <?php endforeach; ?>
             </div>
@@ -570,13 +565,22 @@ document.addEventListener('DOMContentLoaded', function () {
     if (heroEl && phone) {
         var ticking = false;
         var rateTimer = null;
+        var hemat = document.documentElement.classList.contains('hd-hemat');
         function updateHeroScroll() {
             ticking = false;
+            if (hemat) {
+                phone.style.transform = '';
+                phone.style.borderRadius = '';
+                return;
+            }
             var rect = heroEl.getBoundingClientRect();
             var total = Math.max(1, heroEl.offsetHeight - window.innerHeight);
             var prog = Math.min(1, Math.max(0, -rect.top / total));
 
-            var scale = 1 + prog * 1.35;
+            var maksSkala = window.innerWidth < 768
+                ? Math.max(1.06, Math.min(1.22, (window.innerWidth * 0.94) / Math.max(1, phone.offsetWidth)))
+                : 2.35;
+            var scale = 1 + prog * (maksSkala - 1);
             var rad   = 42 * (1 - prog * 0.75);
             phone.style.transform = 'scale(' + scale.toFixed(3) + ')';
             phone.style.borderRadius = rad.toFixed(1) + 'px';
@@ -670,7 +674,8 @@ document.addEventListener('DOMContentLoaded', function () {
         bingkai.classList.add('flex');
         prevBtn.classList.remove('hidden');
         nextBtn.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
+        if (typeof window.__kunciGulir === 'function') window.__kunciGulir(true);
+        else document.body.style.overflow = 'hidden';
     }
 
     function tutupModal() {
@@ -680,7 +685,8 @@ document.addEventListener('DOMContentLoaded', function () {
         prevBtn.classList.add('hidden');
         nextBtn.classList.add('hidden');
         gbr.src = '';
-        document.body.style.overflow = '';
+        if (typeof window.__kunciGulir === 'function') window.__kunciGulir(false);
+        else document.body.style.overflow = '';
     }
 
     tiles.forEach(function (tile) {
@@ -691,6 +697,18 @@ document.addEventListener('DOMContentLoaded', function () {
     nextBtn.addEventListener('click', function (e) { e.stopPropagation(); tampilkan(curPos + 1); });
     if (tutup) tutup.addEventListener('click', tutupModal);
     bingkai.addEventListener('click', function (e) { if (e.target === bingkai) tutupModal(); });
+    bingkai.setAttribute('data-lenis-prevent', '');
+
+    var touchStartX = 0;
+    bingkai.addEventListener('touchstart', function (e) {
+        if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    bingkai.addEventListener('touchend', function (e) {
+        if (!touchStartX || !e.changedTouches || !e.changedTouches.length) return;
+        var dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = 0;
+        if (Math.abs(dx) > 48) tampilkan(dx > 0 ? curPos - 1 : curPos + 1);
+    }, { passive: true });
 
     document.addEventListener('keydown', function (e) {
         if (bingkai.hidden) return;

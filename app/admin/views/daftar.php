@@ -20,7 +20,7 @@ declare(strict_types=1);
                 id="cms-table-search"
                 placeholder="Cari dalam daftar <?= e(strtolower($konfig['judul'])) ?>..."
                 oninput="filterCmsTable(this.value)"
-                class="cms-input pl-10 h-10 text-xs sm:text-sm font-medium"
+                class="cms-input pl-10 h-11 sm:h-10 text-base sm:text-sm font-medium"
             >
         </div>
 

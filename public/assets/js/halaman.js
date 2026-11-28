@@ -303,7 +303,7 @@
   function initBanding() {
     var wadah = $('[data-hl-banding]');
     if (!wadah) return;
-    var baris = $$('.hl-batang li', wadah), tombol = $$('[data-hl-ukuran]', wadah);
+    var baris = $$('.hl-batang li', wadah), tombol = $$('[data-hl-ukuran]', wadah), lencana = $('[data-hl-persen]', wadah);
     var fmt = function (n, d) { return n.toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d }); };
     function pasang(ukuran) {
       var kunci = ukuran === 'jiwa' ? 'jiwa' : 'luas';
@@ -313,6 +313,10 @@
         b.style.setProperty('--w', (v / maks * 100).toFixed(2) + '%');
         $('[data-hl-nilai]', b).textContent = kunci === 'jiwa' ? fmt(v, 0) + ' jiwa' : fmt(v, 2) + ' km²';
       });
+      if (lencana) {
+        var teks = lencana.getAttribute('data-teks-' + kunci);
+        if (teks) lencana.textContent = teks;
+      }
       tombol.forEach(function (t) {
         var on = t.getAttribute('data-hl-ukuran') === ukuran;
         t.classList.toggle('is-aktif', on); t.setAttribute('aria-pressed', on ? 'true' : 'false');

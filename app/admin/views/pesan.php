@@ -12,7 +12,7 @@ $totalSudahDibaca = $totalPesan - $totalBelumDibaca;
     <div class="bg-white border border-neutral-200/90 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         
         <!-- Filter Tabs -->
-        <div class="flex items-center gap-1.5 p-1 rounded-xl bg-neutral-100 self-start md:self-auto text-xs font-semibold">
+        <div class="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-neutral-100 self-start md:self-auto text-xs font-semibold">
             <button
                 type="button"
                 onclick="filterPesanTab('semua')"
@@ -53,7 +53,7 @@ $totalSudahDibaca = $totalPesan - $totalBelumDibaca;
                 type="text"
                 placeholder="Cari pengirim atau subjek..."
                 oninput="cariPesan(this.value)"
-                class="cms-input pl-9 h-9 text-xs"
+                class="cms-input pl-9 h-10 sm:h-9 text-base sm:text-xs"
             >
         </div>
     </div>

@@ -219,3 +219,67 @@ function catatan_sumber(array $baris, string $kelas = ''): string
     }
     return '<p class="sumber' . ($kelas !== '' ? ' ' . $kelas : '') . '">' . $isi . '</p>';
 }
+
+/** Membaca indeks kredit foto dari public/assets/foto/manifest.json. */
+function foto_manifest(): array
+{
+    static $peta = null;
+    if ($peta === null) {
+        $peta = [];
+        $berkas = APP_ROOT . '/public/assets/foto/manifest.json';
+        if (is_file($berkas)) {
+            $baris = json_decode((string) file_get_contents($berkas), true);
+            foreach (is_array($baris) ? $baris : [] as $b) {
+                if (isset($b['berkas'])) {
+                    $peta[(string) $b['berkas']] = $b;
+                }
+            }
+        }
+    }
+    return $peta;
+}
+
+/** Informasi lengkap kredit foto untuk lightbox / rincian. */
+function foto_info(?string $jalur): array
+{
+    $nama = basename((string) $jalur);
+    $m = foto_manifest()[$nama] ?? null;
+    if ($m === null) {
+        return ['asli' => false, 'kredit' => '', 'lisensi' => '', 'tautan' => '', 'sumber_tampil' => ''];
+    }
+    $lokasi = strtolower((string) ($m['catatan_lokasi'] ?? ''));
+    return [
+        'asli'          => str_starts_with($lokasi, 'lokasi persis'),
+        'kredit'        => (string) ($m['penulis'] ?? ''),
+        'lisensi'       => (string) ($m['lisensi'] ?? ''),
+        'tautan'        => (string) ($m['halaman'] ?? ''),
+        'sumber_tampil' => (string) ($m['sumber_tampil'] ?? ($m['penulis'] ?? '')),
+    ];
+}
+
+/** Teks ringkas sumber foto untuk label pojok kanan bawah. */
+function foto_sumber(?string $jalur, string $kreditDb = ''): string
+{
+    $info = foto_info($jalur);
+    if ($info['sumber_tampil'] !== '') {
+        return 'Sumber: ' . $info['sumber_tampil'];
+    }
+    $k = trim($kreditDb);
+    if ($k === '') {
+        return '';
+    }
+    $k = (string) preg_replace('/^(Foto ilustrasi|Foto peristiwa|Foto):\s*/i', '', $k);
+    $k = (string) preg_replace('/,\s*CC\s+BY[^,]*$/i', '', $k);
+    return $k !== '' ? 'Sumber: ' . $k : '';
+}
+
+/** Merender badge kecil sumber foto di pojok kanan bawah bingkai foto. */
+function foto_sumber_badge(?string $jalur, string $kreditDb = '', string $kelas = ''): string
+{
+    $teks = foto_sumber($jalur, $kreditDb);
+    if ($teks === '') {
+        return '';
+    }
+    $cls = 'mm-sumber-foto' . ($kelas !== '' ? ' ' . $kelas : '');
+    return '<span class="' . e($cls) . '">' . e($teks) . '</span>';
+}

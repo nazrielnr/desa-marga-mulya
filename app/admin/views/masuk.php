@@ -55,7 +55,7 @@ $lanjut = (string) ($_GET['lanjut'] ?? '/admin');
                             autocomplete="username"
                             placeholder="admin@margamulya.desa.id"
                             autofocus
-                            class="cms-input pl-10 h-11 text-sm font-medium"
+                            class="cms-input pl-10 h-11 text-base sm:text-sm font-medium"
                         >
                     </div>
                     <p class="text-[12.5px] text-secondary mt-1">Surel demo: <strong class="text-ink select-all">admin@margamulya.desa.id</strong></p>
@@ -79,12 +79,12 @@ $lanjut = (string) ($_GET['lanjut'] ?? '/admin');
                             required
                             autocomplete="current-password"
                             placeholder="margamulya2026"
-                            class="cms-input pl-10 pr-10 h-11 text-sm"
+                            class="cms-input pl-10 pr-12 h-11 text-base sm:text-sm"
                         >
                         <button
                             type="button"
                             onclick="togglePasswordVisibility()"
-                            class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-tertiary hover:text-ink cursor-pointer transition-colors"
+                            class="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-tertiary hover:text-ink cursor-pointer transition-colors"
                             aria-label="Tampilkan sandi"
                         >
                             <svg id="eye-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">

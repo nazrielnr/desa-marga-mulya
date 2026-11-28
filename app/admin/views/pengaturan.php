@@ -132,7 +132,7 @@ $terpakai = [];
             </span>
             <button
                 type="submit"
-                class="inline-flex items-center gap-2 bg-ink text-white hover:bg-neutral-800 rounded-xl px-6 py-2.5 text-sm font-semibold transition-all shadow-sm active:scale-95 cursor-pointer ml-auto"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-ink text-white hover:bg-neutral-800 rounded-xl px-6 py-2.5 min-h-[44px] text-sm font-semibold transition-all shadow-sm active:scale-95 cursor-pointer sm:ml-auto"
             >
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                 <span>Simpan Seluruh Pengaturan</span>
