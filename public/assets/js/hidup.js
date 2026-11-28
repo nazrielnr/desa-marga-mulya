@@ -22,12 +22,24 @@
   function initGerak() {
     var tb = $('[data-gerak-tombol]');
     if (!tb) return;
+    var perf = window.hdPerforma || {};
     var set = function () {
+      var info = perf.tier ? ' (perangkat ' + perf.tier + ', ' + (perf.sumber === 'pilihan' ? 'pilihan Anda' : 'otomatis') + ')' : '';
       tb.setAttribute('aria-pressed', hemat ? 'true' : 'false');
       tb.setAttribute('aria-label', hemat ? 'Nyalakan animasi' : 'Matikan animasi');
-      tb.title = hemat ? 'Animasi mati. Tekan untuk menyalakan' : 'Animasi menyala. Tekan untuk mematikan';
+      tb.title = (hemat ? 'Animasi mati. Tekan untuk menyalakan' : 'Animasi menyala. Tekan untuk mematikan') + info;
     };
     set();
+    // Kondisi jaringan berubah: perbarui info saja, tanpa memuat ulang halaman
+    var net = navigator.connection;
+    if (net && net.addEventListener) net.addEventListener('change', function () {
+      if (window.hdPerforma && window.hdPerforma.ukur) {
+        var u = window.hdPerforma.ukur();
+        window.hdPerforma.jaringan = u.net; window.hdPerforma.tierSaatIni = u.tier;
+        root.setAttribute('data-jaringan', u.net);
+        document.dispatchEvent(new CustomEvent('hd:performa', { detail: window.hdPerforma }));
+      }
+    });
     tb.addEventListener('click', function () {
       try { localStorage.setItem('hd_gerak', hemat ? 'penuh' : 'hemat'); } catch (e) {}
       toast(hemat ? 'Animasi dinyalakan' : 'Animasi dimatikan');

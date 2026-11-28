@@ -125,15 +125,46 @@ foreach ($cariAgenda as $a) {
         (function () {
             var d = document.documentElement;
             d.classList.add('hd-js');
-            var hemat = false;
-            try {
-                var g = localStorage.getItem('hd_gerak');
-                if (g === 'hemat') hemat = true;
-                else if (g !== 'penuh' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) hemat = true;
-            } catch (e) {
-                hemat = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+            var nav = navigator;
+            var urut = { low: 0, mid: 1, high: 2 };
+            var nama = ['low', 'mid', 'high'];
+
+            // 1) Ukur perangkat: memori (Chrome), jumlah core, dan kondisi jaringan (Network Information API)
+            function ukur() {
+                var tier = 2, alasan = [];
+                var turun = function (t, a) { if (urut[t] < tier) tier = urut[t]; alasan.push(a); };
+                var mem = nav.deviceMemory;            // GB, hanya Chromium
+                var core = nav.hardwareConcurrency;    // semua browser
+                var net = nav.connection || nav.mozConnection || nav.webkitConnection;
+                if (mem) { if (mem <= 2) turun('low', 'ram ' + mem + 'GB'); else if (mem <= 4) turun('mid', 'ram ' + mem + 'GB'); }
+                if (core) { if (core <= 2) turun('low', 'cpu ' + core + ' core'); else if (core <= 4) turun('mid', 'cpu ' + core + ' core'); }
+                if (net) {
+                    if (net.saveData) turun('low', 'hemat data');
+                    var et = net.effectiveType;
+                    if (et === 'slow-2g' || et === '2g') turun('low', 'jaringan ' + et);
+                    else if (et === '3g') turun('mid', 'jaringan 3g');
+                    if (typeof net.downlink === 'number' && net.downlink > 0 && net.downlink < 1.5) turun('mid', 'unduh ' + net.downlink + 'Mbps');
+                }
+                if (mem === undefined && !core && !net) { tier = 1; alasan.push('perangkat tidak terdeteksi'); }
+                return { tier: nama[tier], alasan: alasan.join(', ') || 'spesifikasi memadai', net: net ? (net.effectiveType || '') : '' };
             }
+
+            // 2) Putuskan: pilihan tombol (tersimpan) menang; jika belum memilih, ikuti perangkat.
+            //    Bawaan TANPA animasi; animasi menyala otomatis hanya di perangkat "high".
+            var u = ukur(), pilihan = '', hemat = true, sumber = 'otomatis';
+            try { pilihan = localStorage.getItem('hd_gerak') || ''; } catch (e) {}
+            var kurangi = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+            if (pilihan === 'penuh') { hemat = false; sumber = 'pilihan'; }
+            else if (pilihan === 'hemat') { hemat = true; sumber = 'pilihan'; }
+            else if (kurangi) { hemat = true; sumber = 'sistem'; }
+            else hemat = u.tier !== 'high';
+
             if (hemat) d.classList.add('hd-hemat');
+            d.classList.add('hd-perf-' + u.tier);
+            d.setAttribute('data-perf', u.tier);
+            d.setAttribute('data-gerak', hemat ? 'mati' : 'hidup');
+            // Dibaca oleh JS halaman: window.hdPerforma
+            window.hdPerforma = { tier: u.tier, gerak: !hemat, sumber: sumber, alasan: u.alasan, jaringan: u.net, ukur: ukur };
         })();
     </script>
 
