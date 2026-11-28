@@ -218,6 +218,7 @@ button.mm-pin.is-aktif .mm-pin__isi, button.mm-pin:hover .mm-pin__isi { transfor
 button.mm-pin.is-aktif .mm-pin__kepala::before { animation: mm-denyut 1.8s ease-out infinite; }
 @keyframes mm-denyut { 0% { transform: scale(.7); opacity: .9; } 100% { transform: scale(1.6); opacity: 0; } }
 .mm-pin__label { position: absolute; left: 30px; bottom: 34px; white-space: nowrap; padding: .4rem .8rem; border-radius: 999px; background: #fff; color: var(--mm-ink); font: 600 .78rem/1 var(--mm-sans); box-shadow: 0 8px 20px -8px rgba(10,30,18,.5); opacity: 0; transform: translateX(-8px) scale(.92); transform-origin: 0 100%; transition: opacity .3s, transform .45s var(--mm-ease); pointer-events: none; }
+button.mm-pin[data-pin="mauk"] .mm-pin__label { left: auto; right: 30px; transform: translateX(8px) scale(.92); transform-origin: 100% 100%; }
 button.mm-pin:hover .mm-pin__label, button.mm-pin:focus-visible .mm-pin__label, button.mm-pin.is-aktif .mm-pin__label { opacity: 1; transform: none; }
 html.hd-js:not(.hd-hemat) .mm-pin__isi { opacity: 0; transform: translateX(-50%) translateY(-46px); }
 html.hd-js:not(.hd-hemat) .mm-peta.is-in .mm-pin__isi { opacity: 1; transform: translateX(-50%); transition: opacity .3s calc(.9s + var(--i, 0) * .16s), transform .8s calc(.9s + var(--i, 0) * .16s) var(--mm-pegas); }
