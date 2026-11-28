@@ -73,6 +73,17 @@ foreach ($urut as $i => $r) {
 }
 $maksLuas = max(array_column($barisWil, 'luas') ?: [1]);
 $maksJiwa = max(array_column($barisWil, 'jiwa') ?: [1]);
+$totalLuasKec = array_sum(array_column($barisWil, 'luas')) ?: 1;
+$totalJiwaKec = array_sum(array_column($barisWil, 'jiwa')) ?: 1;
+$persenLuasKita = 0;
+$persenJiwaKita = 0;
+foreach ($barisWil as $r) {
+    if ($r['kita']) {
+        $persenLuasKita = $r['luas'] / $totalLuasKec * 100;
+        $persenJiwaKita = $r['jiwa'] / $totalJiwaKec * 100;
+        break;
+    }
+}
 
 $fotoKantor = hl_foto('assets/foto/kantor-desa-marga-mulya.jpg');
 $batas = [
@@ -82,14 +93,16 @@ $batas = [
     'Barat'   => pengaturan('batas_kecamatan_barat'),
 ];
 $bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-$perempuanAparatur = count(array_filter($aparatur, static fn ($a) => $a['jenis_kelamin'] === 'P'));
 ?>
 <style>
 body.hal-profil {
-  background-image: linear-gradient(180deg, rgba(242,246,234,0.86), rgba(242,246,234,0.95)), url('<?= e(url('assets/foto/desa-marga-mulya-hero.jpg')) ?>');
+  background-image: linear-gradient(180deg, rgba(242,246,234,0.86), rgba(242,246,234,0.95)), url('<?= e(url('assets/foto/kantor-desa-marga-mulya.jpg')) ?>');
   background-size: cover;
   background-attachment: fixed;
   background-position: center;
+}
+@media (max-width: 1023px), (hover: none) {
+  body.hal-profil { background-attachment: scroll; }
 }
 .hl-profil, .hl-profil .hl-bagian--lembut {
   background: transparent;
@@ -113,6 +126,7 @@ body.hal-profil {
             <figure class="hl-bingkai" data-naik style="--d:1">
                 <div class="hl-bingkai__foto" data-tirai>
                     <img src="<?= e(url('assets/foto/kantor-desa-marga-mulya.jpg')) ?>" alt="Kantor Desa Marga Mulya di Kampung Bebulak" loading="eager" data-parallax="0.05">
+                    <?= foto_sumber_badge('assets/foto/kantor-desa-marga-mulya.jpg') ?>
                 </div>
                 <figcaption>
                     <span><small>Pusat pemerintahan</small><b>Kampung Bebulak &middot; Jl. Raya Tanjung Kait</b></span>
@@ -148,7 +162,12 @@ body.hal-profil {
                         <button type="button" class="is-aktif" data-hl-ukuran="luas" aria-pressed="true">Luas wilayah</button>
                         <button type="button" data-hl-ukuran="jiwa" aria-pressed="false">Jumlah penduduk</button>
                     </div>
-                    <span class="hl-pil hl-pil--hijau">Marga Mulya: 13,66% luas kecamatan</span>
+                    <span
+                        class="hl-pil hl-pil--hijau"
+                        data-hl-persen
+                        data-teks-luas="Marga Mulya: <?= e(number_format($persenLuasKita, 2, ',', '.')) ?>% luas kecamatan"
+                        data-teks-jiwa="Marga Mulya: <?= e(number_format($persenJiwaKita, 2, ',', '.')) ?>% penduduk kecamatan"
+                    >Marga Mulya: <?= e(number_format($persenLuasKita, 2, ',', '.')) ?>% luas kecamatan</span>
                 </div>
                 <ol class="hl-batang">
                     <?php foreach ($barisWil as $i => $r): ?>
@@ -326,7 +345,7 @@ body.hal-profil {
                     <span class="hl-eyebrow" data-naik><i></i> Pemerintahan desa</span>
                     <h2 class="hl-h2" id="judul-aparatur" data-split>Orang-orang yang melayani.</h2>
                 </div>
-                <p class="hl-sub" data-naik style="--d:1"><?= count($aparatur) ?> aparatur melayani <?= $rw ?> RW dan <?= $rt ?> RT. Perempuan: <?= $perempuanAparatur ?> dari <?= count($aparatur) ?> aparatur.</p>
+                <p class="hl-sub" data-naik style="--d:1"><?= count($aparatur) ?> aparatur melayani <?= $rw ?> RW dan <?= $rt ?> RT.</p>
             </div>
 
             <?php if ($kepala): ?>
@@ -438,8 +457,9 @@ body.hal-profil {
             <div class="hl-budaya-grid">
                 <article class="hl-budaya-kartu" data-naik style="--d:0">
                     <div class="hl-budaya-foto">
-                        <img src="<?= e(url('assets/foto/budaya.jpg')) ?>" alt="Sedekah Bumi dan Pawai Tumpeng Hasil Bumi" loading="lazy">
+                        <img src="<?= e(url('assets/foto/pawai-hut42-marga-mulya.jpg')) ?>" alt="Pawai HUT ke-42 dan Sedekah Bumi Desa Marga Mulya" loading="lazy">
                         <span class="hl-budaya-badge">Tradisi Tahunan</span>
+                        <?= foto_sumber_badge('assets/foto/pawai-hut42-marga-mulya.jpg') ?>
                     </div>
                     <div class="hl-budaya-isi">
                         <h3>Sedekah Bumi &amp; Pawai Tumpeng</h3>
@@ -451,6 +471,7 @@ body.hal-profil {
                     <div class="hl-budaya-foto">
                         <img src="<?= e(url('assets/foto/budaya2.webp')) ?>" alt="Pertunjukan Wayang Golek dan Seni Tradisi" loading="lazy">
                         <span class="hl-budaya-badge">Seni Pertunjukan</span>
+                        <?= foto_sumber_badge('assets/foto/budaya2.webp') ?>
                     </div>
                     <div class="hl-budaya-isi">
                         <h3>Wayang Golek &amp; Seni Rakyat</h3>
@@ -460,8 +481,9 @@ body.hal-profil {
 
                 <article class="hl-budaya-kartu" data-naik style="--d:2">
                     <div class="hl-budaya-foto">
-                        <img src="<?= e(url('assets/foto/budaya3.jpg')) ?>" alt="Gotong Royong dan Pengajian Lintas Kampung" loading="lazy">
+                        <img src="<?= e(url('assets/foto/tanggul-bebulak-marga-mulya.jpg')) ?>" alt="Gotong Royong Warga Kampung Bebulak, Desa Marga Mulya" loading="lazy">
                         <span class="hl-budaya-badge">Keguyuban Warga</span>
+                        <?= foto_sumber_badge('assets/foto/tanggul-bebulak-marga-mulya.jpg') ?>
                     </div>
                     <div class="hl-budaya-isi">
                         <h3>Gotong Royong &amp; Pengajian Akbar</h3>

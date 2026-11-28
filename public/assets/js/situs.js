@@ -51,8 +51,10 @@
 
   function kunciGulir(on) {
     document.body.style.overflow = on ? 'hidden' : '';
+    if (!on) root.style.overflow = '';
     if (lenis) { if (on) lenis.stop(); else lenis.start(); }
   }
+  window.__kunciGulir = kunciGulir;
 
   function initTautanJangkar() {
     document.addEventListener('click', function (e) {
@@ -353,14 +355,15 @@
   var navTerakhir = 0;
   function navUpdate(y) {
     if (!nav) return;
-    nav.classList.toggle('is-gulir', y > 30);
+    var scrollY = Math.max(0, y);
+    nav.classList.toggle('is-gulir', scrollY > 30);
     var menuBuka = $('#fullscreen-menu.is-buka');
-    var turun = y - navTerakhir;
+    var turun = scrollY - navTerakhir;
     if (!hemat && !menuBuka) {
-      if (y > 260 && turun > 6) nav.classList.add('is-sembunyi');
-      else if (turun < -4 || y < 260) nav.classList.remove('is-sembunyi');
+      if (scrollY > 260 && turun > 6) nav.classList.add('is-sembunyi');
+      else if (turun < -4 || scrollY < 260) nav.classList.remove('is-sembunyi');
     }
-    navTerakhir = y;
+    navTerakhir = scrollY;
   }
   function initPenandaNav() {
     var wadah = $('[data-nav-tautan]');
@@ -582,19 +585,42 @@
     var chips = $$('[data-filter]');
     var baris = $$('[data-usaha]');
     if (!chips.length || !baris.length) return;
+    var inputCari = $('#umkm-cari');
+    var kosong = $('#umkm-kosong');
+    var aktifKat = 'semua';
+
+    function terapkan() {
+      var q = inputCari ? inputCari.value.trim().toLowerCase() : '';
+      var tampil = 0;
+      baris.forEach(function (b, i) {
+        var katOk = aktifKat === 'semua' || b.getAttribute('data-kategori') === aktifKat;
+        var teks = b.getAttribute('data-cari') || '';
+        var teksOk = !q || teks.indexOf(q) !== -1;
+        var sembunyi = !(katOk && teksOk);
+        b.classList.toggle('is-sembunyi', sembunyi);
+        b.style.display = sembunyi ? 'none' : '';
+        b.classList.remove('is-masuk');
+        if (!sembunyi) {
+          tampil++;
+          void b.offsetWidth;
+          b.style.animationDelay = ((tampil - 1) * 50) + 'ms';
+          b.classList.add('is-masuk');
+        }
+      });
+      if (kosong) kosong.classList.toggle('hidden', tampil > 0);
+      ukur();
+    }
+
     chips.forEach(function (c) {
       c.addEventListener('click', function () {
-        var k = c.getAttribute('data-filter');
+        aktifKat = c.getAttribute('data-filter') || 'semua';
         chips.forEach(function (x) { x.classList.toggle('is-aktif', x === c); });
-        baris.forEach(function (b, i) {
-          var sembunyi = k !== 'semua' && b.getAttribute('data-kategori') !== k;
-          b.classList.toggle('is-sembunyi', sembunyi);
-          b.classList.remove('is-masuk');
-          if (!sembunyi) { void b.offsetWidth; b.style.animationDelay = (i * 50) + 'ms'; b.classList.add('is-masuk'); }
-        });
-        ukur();
+        terapkan();
       });
     });
+    if (inputCari) {
+      inputCari.addEventListener('input', terapkan);
+    }
   }
 
   /* ------------------------------------------------------------------ BARU: pasar desa (gulir menyusuri lapak) */
@@ -735,19 +761,27 @@
     var m = $('#fullscreen-menu'), b = $('#sandwich-btn');
     if (!m) return;
     m.classList.add('is-buka');
+    m.setAttribute('aria-hidden', 'false');
     kunciGulir(true);
     if (b) b.setAttribute('aria-expanded', 'true');
     var g = $$('.mm-burger__garis i', b || document);
     if (g.length === 3) { g[0].style.transform = 'translateY(7px) rotate(45deg)'; g[1].style.opacity = '0'; g[2].style.transform = 'translateY(-7px) rotate(-45deg)'; }
+    var tutupBtn = $('.mm-menu__tutup', m);
+    if (tutupBtn) setTimeout(function () {
+      try { tutupBtn.focus({ preventScroll: true }); } catch (e) { tutupBtn.focus(); }
+    }, 120);
   };
   window.closeFullscreenMenu = function () {
     var m = $('#fullscreen-menu'), b = $('#sandwich-btn');
     if (!m) return;
+    var wasOpen = m.classList.contains('is-buka');
     m.classList.remove('is-buka');
+    m.setAttribute('aria-hidden', 'true');
     kunciGulir(false);
     if (b) b.setAttribute('aria-expanded', 'false');
     var g = $$('.mm-burger__garis i', b || document);
     if (g.length === 3) { g[0].style.transform = ''; g[1].style.opacity = ''; g[2].style.transform = ''; }
+    if (wasOpen && b && m.contains(document.activeElement)) b.focus();
   };
 
   /* ------------------------------------------------------------------ 7. pencarian dan modal */
@@ -811,6 +845,64 @@
     bukaModal('info-modal');
   };
   window.closeInfoModal = function () { tutupModal('info-modal'); };
+  window.closeArticleModal = function () { tutupModal('article-modal'); };
+
+  window.copyArticleLink = function () {
+    var tautan = window.location.href;
+    var selesai = function () { window.showToast('Tautan berita disalin'); };
+    if (navigator.share && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+      navigator.share({ title: document.title, url: tautan }).catch(function () {});
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(tautan).then(selesai, selesai);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = tautan;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      selesai();
+    }
+  };
+
+  function getBookmarks() {
+    try {
+      var raw = localStorage.getItem('mm_simpan_kabar');
+      var parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) { return []; }
+  }
+  function sinkronBookmark() {
+    var simpanan = getBookmarks();
+    $$('[data-bookmark-btn]').forEach(function (btn) {
+      var slug = btn.getAttribute('data-bookmark-btn');
+      var aktif = simpanan.indexOf(slug) !== -1;
+      btn.setAttribute('aria-pressed', aktif ? 'true' : 'false');
+      var svg = $('svg', btn);
+      if (svg) {
+        svg.classList.toggle('fill-ink', aktif);
+        svg.classList.toggle('fill-none', !aktif);
+      }
+      var label = $('span', btn);
+      if (label && /Simpan|Tersimpan/.test(label.textContent)) {
+        label.textContent = aktif ? 'Tersimpan' : 'Simpan Artikel';
+      }
+    });
+  }
+  window.toggleBookmark = function (slug, e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (e && e.stopPropagation) e.stopPropagation();
+    if (!slug) return;
+    var simpanan = getBookmarks();
+    var idx = simpanan.indexOf(slug);
+    var ditambah = idx === -1;
+    if (ditambah) simpanan.push(slug); else simpanan.splice(idx, 1);
+    try { localStorage.setItem('mm_simpan_kabar', JSON.stringify(simpanan)); } catch (err) {}
+    sinkronBookmark();
+    window.showToast(ditambah ? 'Artikel disimpan di perangkat ini' : 'Artikel dihapus dari simpanan');
+  };
 
   if (!window.showToast) {
     window.showToast = function (pesan) {
@@ -825,9 +917,9 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
-    window.closeFullscreenMenu(); window.closeSearchModal(); window.closeContactModal(); window.closeInfoModal();
+    window.closeFullscreenMenu(); window.closeSearchModal(); window.closeContactModal(); window.closeInfoModal(); window.closeArticleModal();
   });
-  ['search-modal', 'contact-modal', 'info-modal'].forEach(function (id) {
+  ['search-modal', 'contact-modal', 'info-modal', 'article-modal'].forEach(function (id) {
     var el = document.getElementById(id);
     if (!el) return;
     el.setAttribute('data-lenis-prevent', '');
@@ -849,6 +941,7 @@
     initFilterUsaha();
     initPenandaNav();
     hsGulirNatif();
+    sinkronBookmark();
     ukur();
 
     window.addEventListener('scroll', jadwal, { passive: true });

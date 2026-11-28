@@ -308,9 +308,10 @@ html.hd-hemat .hl * { transition-duration: .01ms !important; }
 .hl-metrik b small { font: 500 .95rem var(--hl-sans); color: var(--hl-ink3); }
 .hl-metrik li > span:last-child { font-size: .82rem; color: var(--hl-ink3); }
 @media (max-width: 639px) {
-  .hl-h1 { font-size: clamp(2rem, 8.2vw, 2.5rem); }
-  .hl-h2 { font-size: clamp(1.6rem, 6.8vw, 2rem); }
+  .hl-h1 { font-size: clamp(2rem, 8.2vw, 2.5rem); overflow-wrap: anywhere; }
+  .hl-h2 { font-size: clamp(1.6rem, 6.8vw, 2rem); overflow-wrap: anywhere; }
   .hl-lead { font-size: .96rem; line-height: 1.55; }
+  .hl-bagian--lembut { border-radius: 28px; }
   .hl-metrik li { padding: 1rem .6rem .9rem 0; }
   .hl-metrik b { font-size: clamp(1.6rem, 7vw, 2.1rem); }
   .hl-kartu, .hl-gelap { border-radius: 24px; padding: 1.25rem; }

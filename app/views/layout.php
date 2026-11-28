@@ -110,7 +110,7 @@ foreach ($cariAgenda as $a) {
 <html lang="id" class="scroll-smooth">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title><?= e($judul) ?> | <?= e($namaDesa) ?></title>
     <meta name="description" content="<?= e($deskripsi) ?>">
     <meta property="og:title" content="<?= e($judul . ' | ' . $namaDesa) ?>">
@@ -221,10 +221,10 @@ foreach ($cariAgenda as $a) {
                     id="search-input"
                     oninput="handleLiveSearch(this.value)"
                     placeholder="Ketik topik: surat, statistik, UMKM, kabar desa..."
-                    class="w-full bg-transparent text-sm sm:text-base text-gray-900 placeholder-gray-400 focus:outline-none"
+                    class="w-full bg-transparent text-base text-gray-900 placeholder-gray-400 focus:outline-none"
                     autocomplete="off"
                 >
-                <button type="button" onclick="closeSearchModal()" aria-label="Tutup pencarian" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-400 hover:text-gray-700 cursor-pointer transition-colors">
+                <button type="button" onclick="closeSearchModal()" aria-label="Tutup pencarian" class="w-11 h-11 shrink-0 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-400 hover:text-gray-700 cursor-pointer transition-colors">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
                     </svg>
@@ -254,7 +254,7 @@ foreach ($cariAgenda as $a) {
                         type="button"
                         onclick="closeArticleModal()"
                         aria-label="Tutup artikel"
-                        class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center transition-colors cursor-pointer ml-2"
+                        class="w-11 h-11 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center transition-colors cursor-pointer ml-2"
                     >
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
@@ -270,12 +270,12 @@ foreach ($cariAgenda as $a) {
 
     <!-- ==================== CONTACT MODAL ==================== -->
     <div id="contact-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/50 backdrop-blur-md p-4" role="dialog" aria-modal="true">
-        <div class="bg-white border border-gray-200 rounded-3xl w-full max-w-lg p-6 sm:p-8 shadow-2xl relative">
+        <div class="bg-white border border-gray-200 rounded-3xl w-full max-w-lg max-h-[90svh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative" data-lenis-prevent>
             <button
                 type="button"
                 onclick="closeContactModal()"
                 aria-label="Tutup modal"
-                class="absolute top-5 right-5 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center transition-colors cursor-pointer"
+                class="absolute top-4 right-4 w-11 h-11 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center transition-colors cursor-pointer"
             >
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
@@ -283,7 +283,7 @@ foreach ($cariAgenda as $a) {
             </button>
 
             <span class="badge-clean mb-3">Layanan Siaga</span>
-            <h3 class="font-display text-2xl font-bold tracking-tight text-forest-900 mb-2">Hubungi Kantor Desa</h3>
+            <h3 class="font-display text-2xl font-bold tracking-tight text-forest-900 mb-2 pr-10">Hubungi Kantor Desa</h3>
             <p class="text-xs sm:text-sm text-gray-600 mb-6">Sampaikan pesan, aspirasi, atau pengaduan secara langsung ke petugas Desa Marga Mulya.</p>
 
             <form action="<?= url('/kontak/kirim') ?>" method="post" class="flex flex-col gap-4">
@@ -292,27 +292,27 @@ foreach ($cariAgenda as $a) {
 
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">Nama Lengkap</label>
-                    <input type="text" name="nama" required placeholder="Contoh: Budi Santoso" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-900 focus:outline-none focus:border-forest-600 focus:bg-white transition-all">
+                    <input type="text" name="nama" required placeholder="Contoh: Budi Santoso" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-base sm:text-sm text-gray-900 focus:outline-none focus:border-forest-600 focus:bg-white transition-all">
                 </div>
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-semibold text-gray-700 mb-1">Nomor Telepon/WA</label>
-                        <input type="tel" name="telepon" required placeholder="0812xxxx" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-900 focus:outline-none focus:border-forest-600 focus:bg-white transition-all">
+                        <input type="tel" name="telepon" required placeholder="0812xxxx" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-base sm:text-sm text-gray-900 focus:outline-none focus:border-forest-600 focus:bg-white transition-all">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-gray-700 mb-1">Alamat Surel (Opsional)</label>
-                        <input type="email" name="email" placeholder="nama@email.com" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-900 focus:outline-none focus:border-forest-600 focus:bg-white transition-all">
+                        <input type="email" name="email" placeholder="nama@email.com" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-base sm:text-sm text-gray-900 focus:outline-none focus:border-forest-600 focus:bg-white transition-all">
                     </div>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">Perihal / Kategori</label>
-                    <input type="text" name="subjek" required placeholder="Contoh: Permohonan Surat, Usulan Saluran Air" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-900 focus:outline-none focus:border-forest-600 focus:bg-white transition-all">
+                    <input type="text" name="subjek" required placeholder="Contoh: Permohonan Surat, Usulan Saluran Air" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-base sm:text-sm text-gray-900 focus:outline-none focus:border-forest-600 focus:bg-white transition-all">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">Isi Pesan</label>
-                    <textarea name="isi" rows="4" required placeholder="Tuliskan pesan Anda secara lengkap..." class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-900 focus:outline-none focus:border-forest-600 focus:bg-white transition-all resize-none"></textarea>
+                    <textarea name="isi" rows="4" required placeholder="Tuliskan pesan Anda secara lengkap..." class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-base sm:text-sm text-gray-900 focus:outline-none focus:border-forest-600 focus:bg-white transition-all resize-none"></textarea>
                 </div>
-                <button type="submit" class="bg-forest-800 hover:bg-forest-900 text-white rounded-full py-3 text-sm font-semibold transition-all shadow-md hover:shadow-lg active:scale-98 cursor-pointer mt-2">
+                <button type="submit" class="bg-forest-800 hover:bg-forest-900 text-white rounded-full py-3 min-h-[44px] text-sm font-semibold transition-all shadow-md hover:shadow-lg active:scale-98 cursor-pointer mt-2">
                     Kirim Pesan Resmi
                 </button>
             </form>
@@ -321,18 +321,18 @@ foreach ($cariAgenda as $a) {
 
     <!-- ==================== INFO / POLICY MODAL ==================== -->
     <div id="info-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/50 backdrop-blur-md p-4" role="dialog" aria-modal="true">
-        <div class="bg-white border border-gray-200 rounded-3xl w-full max-w-lg p-6 sm:p-8 shadow-2xl relative text-gray-800">
+        <div class="bg-white border border-gray-200 rounded-3xl w-full max-w-lg max-h-[90svh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative text-gray-800" data-lenis-prevent>
             <button
                 type="button"
                 onclick="closeInfoModal()"
                 aria-label="Tutup modal"
-                class="absolute top-5 right-5 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center transition-colors cursor-pointer"
+                class="absolute top-4 right-4 w-11 h-11 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center transition-colors cursor-pointer"
             >
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
             </button>
-            <h3 id="info-modal-title" class="font-display text-2xl font-bold tracking-tight text-forest-900 mb-4"></h3>
+            <h3 id="info-modal-title" class="font-display text-2xl font-bold tracking-tight text-forest-900 mb-4 pr-10"></h3>
             <div id="info-modal-body" class="text-sm leading-relaxed text-gray-600 space-y-3"></div>
         </div>
     </div>

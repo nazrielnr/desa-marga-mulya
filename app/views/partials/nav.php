@@ -64,7 +64,7 @@ $menuWa = pengaturan('whatsapp', '');
     </div>
 </header>
 
-<div class="mm-menu" id="fullscreen-menu" role="dialog" aria-modal="true" aria-label="Menu situs" data-lenis-prevent>
+<div class="mm-menu" id="fullscreen-menu" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Menu situs" data-lenis-prevent>
     <div class="mm-menu__atas">
         <a href="<?= url('/') ?>" class="mm-merek" onclick="closeFullscreenMenu()">
             <?= $logoSvg ?>

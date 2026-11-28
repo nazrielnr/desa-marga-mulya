@@ -21,6 +21,12 @@ html {
   font-size: 16.5px;
 }
 
+@media (max-width: 1023px), (hover: none) {
+  body {
+    background-attachment: scroll !important;
+  }
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }

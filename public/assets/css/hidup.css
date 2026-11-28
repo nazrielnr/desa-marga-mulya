@@ -443,7 +443,7 @@ html.hd-js:not(.hd-hemat) .hd-kabar__kartu[data-hd].is-in { transition: opacity 
 .hd-kuntul__tutup { position: absolute; top: 4px; right: 6px; border: 0; background: none; font-size: 1.3rem; line-height: 1; cursor: pointer; color: var(--tinta3); }
 @keyframes hd-muncul { from { opacity: 0; transform: translateY(10px) scale(.7); } }
 .hd-konfeti { position: fixed; z-index: 120; pointer-events: none; font-size: 1.5rem; will-change: transform, opacity; }
-@media (max-width: 640px) { .hd-kuntul, .hd-kuntul__tombol { width: 48px; } .hd-kuntul { right: 14px; left: auto; } .hd-kuntul__gelembung { bottom: 60px; } }
+@media (max-width: 640px) { .hd-kuntul, .hd-kuntul__tombol { width: 48px; } .hd-kuntul { right: 14px; left: auto; bottom: calc(4px + env(safe-area-inset-bottom, 0px)); } .hd-kuntul__gelembung { bottom: 60px; } .hd-pematang { bottom: env(safe-area-inset-bottom, 0px); } }
 
 /* ---------------------------------------------------------------- Mode hemat animasi / dukungan aksesibilitas */
 html.hd-hemat *, html.hd-hemat *::before, html.hd-hemat *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }

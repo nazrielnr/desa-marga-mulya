@@ -17,6 +17,23 @@ body.hal-kabar-detail #utama {
   color: #14301F;
   font-size: 1.0625rem;
   line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+.kdt-isi img,
+.kdt-isi video,
+.kdt-isi iframe {
+  max-width: 100%;
+  height: auto;
+}
+.kdt-isi table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.kdt-isi pre {
+  max-width: 100%;
+  overflow-x: auto;
 }
 .kdt-isi p,
 .kdt-isi li,
@@ -48,6 +65,7 @@ body.hal-kabar-detail #utama {
   display: inline-flex;
   align-items: center;
   gap: .5rem;
+  min-height: 44px;
   padding: .55rem 1.05rem;
   border-radius: 999px;
   background: var(--mm-kertas);
@@ -84,7 +102,7 @@ body.hal-kabar-detail #utama {
                     <span>Oleh <?= e($berita['penulis']) ?></span>
                 </div>
 
-                <h1 class="mm-serif text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.08] text-[#14301F]" data-split>
+                <h1 class="mm-serif text-[clamp(1.85rem,4.5vw,3.4rem)] leading-[1.2] text-[#14301F]" data-split>
                     <?= e($berita['judul']) ?>
                 </h1>
 
@@ -128,6 +146,7 @@ body.hal-kabar-detail #utama {
                             class="w-full h-full object-cover"
                             onerror="this.src='<?= url('assets/img/og.svg') ?>'"
                         >
+                        <?= foto_sumber_badge($berita['gambar'], $berita['gambar_kredit'] ?? '') ?>
                     </div>
                 </figure>
             <?php endif; ?>
