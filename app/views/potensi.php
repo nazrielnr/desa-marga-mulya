@@ -95,6 +95,7 @@ body.hal-potensi {
   background-attachment: fixed;
   background-position: center;
 }
+[data-usaha].is-sembunyi { display: none !important; }
 </style>
 <div class="pt">
 
@@ -218,19 +219,34 @@ body.hal-potensi {
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     var inputCari = document.getElementById('umkm-cari');
+    var chips = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
     var cards = Array.prototype.slice.call(document.querySelectorAll('[data-usaha]'));
     var kosong = document.getElementById('umkm-kosong');
-    if (!inputCari || !cards.length) return;
+    var aktifKat = 'semua';
+    if (!cards.length) return;
 
-    inputCari.addEventListener('input', function () {
-        var q = inputCari.value.trim().toLowerCase();
+    function saringSemua() {
+        var q = inputCari ? inputCari.value.trim().toLowerCase() : '';
         var tampil = 0;
         cards.forEach(function (c) {
-            var cocok = !q || (c.getAttribute('data-cari') || '').indexOf(q) !== -1;
-            c.style.display = cocok ? '' : 'none';
-            if (cocok) tampil++;
+            var kat = c.getAttribute('data-kategori') || '';
+            var teks = c.getAttribute('data-cari') || '';
+            var cocokKat = (aktifKat === 'semua' || kat === aktifKat);
+            var cocokTeks = (!q || teks.indexOf(q) !== -1);
+            var ok = cocokKat && cocokTeks;
+            c.classList.toggle('is-sembunyi', !ok);
+            c.style.display = ok ? '' : 'none';
+            if (ok) tampil++;
         });
         if (kosong) kosong.classList.toggle('hidden', tampil > 0);
+    }
+
+    if (inputCari) inputCari.addEventListener('input', saringSemua);
+    chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+            aktifKat = chip.getAttribute('data-filter') || 'semua';
+            saringSemua();
+        });
     });
 });
 </script>
