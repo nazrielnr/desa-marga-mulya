@@ -88,6 +88,14 @@ $jumlahLapak = count($slot);
 $lebarDunia = $jumlahLapak * 470 + 700;
 ?>
 
+<style>
+body.hal-potensi {
+  background-image: linear-gradient(180deg, rgba(242,246,234,0.87), rgba(242,246,234,0.96)), url('<?= e(url('assets/foto/bgumkm.jpeg')) ?>');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+}
+</style>
 <div class="pt">
 
     <!-- ==================== USAHA WARGA (LANGSUNG DI ATAS, TAMPIL BANYAK) ==================== -->

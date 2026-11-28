@@ -25,7 +25,7 @@ $grupMenu = [
         'dasbor' => ['/admin', 'Dasbor', '<svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>', 0],
         'berita' => ['/admin/berita', 'Kabar Desa', '<svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>', 0],
         'galeri' => ['/admin/galeri', 'Galeri Foto', '<svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>', 0],
-        'kartu' => ['/admin/kartu', 'Kartu Beranda', '<svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v4H4zM14 15h6v4h-6z"/></svg>', 0],
+        'kartu' => ['/admin/kartu', 'Menu Sorotan Beranda', '<svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v4H4zM14 15h6v4h-6z"/></svg>', 0],
         'agenda' => ['/admin/agenda', 'Agenda Kegiatan', '<svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>', 0],
     ],
     'Data & Layanan' => [
@@ -66,7 +66,7 @@ if ($view !== 'dasbor' && $u) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($judul) ?> | CMS <?= e($namaDesa) ?></title>
     <meta name="robots" content="noindex,nofollow">
-    <link rel="icon" href="<?= url('assets/img/tanda.svg') ?>" type="image/svg+xml">
+    <link rel="icon" href="<?= url('assets/img/tanda.svg') ?>?v=2" type="image/svg+xml">
 
     <!-- Tipografi sama dengan situs: Young Serif untuk judul, Inter untuk isi -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -118,7 +118,7 @@ if ($view !== 'dasbor' && $u) {
     <!-- Custom Administrative & Form Polish CSS -->
     <link rel="stylesheet" href="<?= url('assets/css/admin.css') ?>?v=<?= APP_VERSION ?>">
 </head>
-<body class="bg-subtle text-ink font-sans min-h-screen antialiased selection:bg-padi selection:text-white">
+<body class="bg-subtle text-ink font-sans text-[15.5px] min-h-screen antialiased selection:bg-padi selection:text-white" style="background-image: linear-gradient(180deg, rgba(242,246,234,0.88), rgba(242,246,234,0.96)), url('<?= url('assets/foto/desa-marga-mulya-hero.jpg') ?>'); background-size: cover; background-attachment: fixed; background-position: center;">
 <a href="#cms-isi" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-ink focus:text-white focus:rounded-lg focus:shadow-lg focus:outline-none">
     Langsung ke isi utama
 </a>
@@ -140,14 +140,12 @@ if ($view !== 'dasbor' && $u) {
             <!-- Sidebar Brand Header -->
             <div class="h-16 px-6 border-b border-line flex items-center justify-between gap-3 shrink-0">
                 <a href="<?= url('/admin') ?>" class="flex items-center gap-3 group focus:outline-none">
-                    <span class="w-9 h-9 rounded-xl bg-ink text-white flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 28 28">
-                            <path d="M0 0h11v17H0z"/><path d="M13 0h15v9H13z"/><path d="M13 11h6v17h-6z"/><path d="M21 11h7v17h-7z"/><path d="M0 19h11v9H0z"/>
-                        </svg>
+                    <span class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                        <svg viewBox="0 0 32 32" class="w-9 h-9" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#F4B836"/><path d="M16 27V11" stroke="#1F3B2D" stroke-width="2.4" stroke-linecap="round"/><path d="M16 11c-4 0-5-3-5-6 4 0 5 3 5 6zM16 11c4 0 5-3 5-6-4 0-5 3-5 6zM16 18c-4 0-5-3-5-6 4 0 5 3 5 6zM16 18c4 0 5-3 5-6-4 0-5 3-5 6z" fill="#2F7A48"/></svg>
                     </span>
                     <div class="flex flex-col">
-                        <span class="font-display font-bold text-[15px] tracking-tight text-ink leading-tight group-hover:text-neutral-700 transition-colors">Marga Mulya</span>
-                        <span class="text-[11px] font-medium text-tertiary leading-tight">Panel Administrasi</span>
+                        <span class="font-display font-bold text-[17px] tracking-tight text-ink leading-tight group-hover:text-neutral-700 transition-colors">Marga Mulya</span>
+                        <span class="text-[12.5px] font-medium text-secondary leading-tight">Panel Administrasi</span>
                     </div>
                 </a>
 

@@ -84,6 +84,17 @@ $batas = [
 $bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 $perempuanAparatur = count(array_filter($aparatur, static fn ($a) => $a['jenis_kelamin'] === 'P'));
 ?>
+<style>
+body.hal-profil {
+  background-image: linear-gradient(180deg, rgba(242,246,234,0.86), rgba(242,246,234,0.95)), url('<?= e(url('assets/foto/desa-marga-mulya-hero.jpg')) ?>');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+}
+.hl-profil, .hl-profil .hl-bagian--lembut {
+  background: transparent;
+}
+</style>
 <div class="hl hl-profil">
 
     <!-- ============================ HERO ============================ -->
@@ -337,6 +348,126 @@ $perempuanAparatur = count(array_filter($aparatur, static fn ($a) => $a['jenis_k
                         <div><small><?= e($a['jabatan']) ?></small><b><?= e($a['nama']) ?></b></div>
                     </article>
                 <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================ BUDAYA & KESENIAN ============================ -->
+    <section class="hl-bagian hl-bagian--lembut" id="budaya" aria-labelledby="judul-budaya">
+        <div class="hl-wadah">
+            <div class="hl-kepala">
+                <div>
+                    <span class="hl-eyebrow" data-naik><i></i> Budaya &amp; kesenian</span>
+                    <h2 class="hl-h2" id="judul-budaya" data-split>Tradisi yang terus dirawat bersama.</h2>
+                </div>
+                <p class="hl-sub" data-naik style="--d:1">Setiap tahun, warga Marga Mulya menghidupkan kembali tradisi syukur panen, seni pertunjukan rakyat, dan gotong royong lintas kampung.</p>
+            </div>
+
+            <style>
+            .hl-budaya-grid {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr);
+                gap: 1.25rem;
+            }
+            @media (min-width: 820px) {
+                .hl-budaya-grid {
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                }
+            }
+            .hl-budaya-kartu {
+                background: #FBFDF7;
+                border: 1px solid rgba(20, 48, 31, .12);
+                border-radius: 26px;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+                transition: transform .35s ease, box-shadow .35s ease;
+            }
+            .hl-budaya-kartu:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 22px 42px -26px rgba(20, 48, 31, .32);
+            }
+            .hl-budaya-foto {
+                position: relative;
+                aspect-ratio: 16 / 10;
+                overflow: hidden;
+                background: #DCE5D5;
+            }
+            .hl-budaya-foto img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform .6s ease;
+            }
+            .hl-budaya-kartu:hover .hl-budaya-foto img {
+                transform: scale(1.06);
+            }
+            .hl-budaya-badge {
+                position: absolute;
+                left: 14px;
+                top: 14px;
+                display: inline-flex;
+                align-items: center;
+                gap: .4rem;
+                padding: .35rem .8rem;
+                border-radius: 999px;
+                background: rgba(20, 48, 31, .88);
+                color: #FFFFFF;
+                font-size: .75rem;
+                font-weight: 600;
+            }
+            .hl-budaya-isi {
+                padding: 1.35rem 1.4rem 1.5rem;
+                display: flex;
+                flex-direction: column;
+                gap: .5rem;
+            }
+            .hl-budaya-isi h3 {
+                font: 400 1.35rem/1.2 var(--hl-serif);
+                color: var(--hl-ink);
+                margin: 0;
+            }
+            .hl-budaya-isi p {
+                font-size: .92rem;
+                line-height: 1.58;
+                color: var(--hl-ink2);
+                margin: 0;
+            }
+            </style>
+
+            <div class="hl-budaya-grid">
+                <article class="hl-budaya-kartu" data-naik style="--d:0">
+                    <div class="hl-budaya-foto">
+                        <img src="<?= e(url('assets/foto/budaya.jpg')) ?>" alt="Sedekah Bumi dan Pawai Tumpeng Hasil Bumi" loading="lazy">
+                        <span class="hl-budaya-badge">Tradisi Tahunan</span>
+                    </div>
+                    <div class="hl-budaya-isi">
+                        <h3>Sedekah Bumi &amp; Pawai Tumpeng</h3>
+                        <p>Warga dari tiap RT/RW membawa hasil pertanian, perikanan, dan peternakan untuk tasyakuran serta doa bersama saat peringatan HUT Desa setiap 28 September.</p>
+                    </div>
+                </article>
+
+                <article class="hl-budaya-kartu" data-naik style="--d:1">
+                    <div class="hl-budaya-foto">
+                        <img src="<?= e(url('assets/foto/budaya2.webp')) ?>" alt="Pertunjukan Wayang Golek dan Seni Tradisi" loading="lazy">
+                        <span class="hl-budaya-badge">Seni Pertunjukan</span>
+                    </div>
+                    <div class="hl-budaya-isi">
+                        <h3>Wayang Golek &amp; Seni Rakyat</h3>
+                        <p>Pagelaran wayang golek dan pentas kesenian daerah menjadi ruang bertemunya warga lintas generasi untuk mengenang sejarah berdirinya Desa Marga Mulya.</p>
+                    </div>
+                </article>
+
+                <article class="hl-budaya-kartu" data-naik style="--d:2">
+                    <div class="hl-budaya-foto">
+                        <img src="<?= e(url('assets/foto/budaya3.jpg')) ?>" alt="Gotong Royong dan Pengajian Lintas Kampung" loading="lazy">
+                        <span class="hl-budaya-badge">Keguyuban Warga</span>
+                    </div>
+                    <div class="hl-budaya-isi">
+                        <h3>Gotong Royong &amp; Pengajian Akbar</h3>
+                        <p>Warga Kampung Bebulak, Nagrek, dan sekitarnya rutin menggelar pengajian akbar, kerja bakti lingkungan, serta swadaya menjaga fasilitas desa.</p>
+                    </div>
+                </article>
             </div>
         </div>
     </section>

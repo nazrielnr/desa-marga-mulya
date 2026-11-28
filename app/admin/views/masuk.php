@@ -3,17 +3,15 @@ declare(strict_types=1);
 
 $lanjut = (string) ($_GET['lanjut'] ?? '/admin');
 ?>
-<div class="w-full min-h-screen flex items-center justify-center px-4 py-12 bg-subtle">
-    <div class="w-full max-w-[420px]">
+<div class="w-full min-h-screen flex items-center justify-center px-4 py-12">
+    <div class="w-full max-w-[440px]">
         <!-- Main Card -->
-        <div class="bg-white border border-line rounded-2xl p-8 sm:p-10 shadow-sm">
+        <div class="bg-white/95 backdrop-blur-sm border border-line rounded-3xl p-8 sm:p-10 shadow-lg">
             
             <!-- Logo & Brand Header -->
             <div class="flex flex-col items-center text-center mb-8">
-                <a href="<?= url('/') ?>" class="w-11 h-11 rounded-xl bg-ink text-white flex items-center justify-center shadow-xs mb-4 hover:scale-105 transition-transform" aria-label="Beranda Desa">
-                    <svg class="w-5 h-5 fill-current" viewBox="0 0 28 28">
-                        <path d="M0 0h11v17H0z"/><path d="M13 0h15v9H13z"/><path d="M13 11h6v17h-6z"/><path d="M21 11h7v17h-7z"/><path d="M0 19h11v9H0z"/>
-                    </svg>
+                <a href="<?= url('/') ?>" class="w-14 h-14 rounded-full flex items-center justify-center shadow-sm mb-4 hover:scale-105 transition-transform" aria-label="Beranda Desa">
+                    <svg viewBox="0 0 32 32" class="w-14 h-14" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#F4B836"/><path d="M16 27V11" stroke="#1F3B2D" stroke-width="2.4" stroke-linecap="round"/><path d="M16 11c-4 0-5-3-5-6 4 0 5 3 5 6zM16 11c4 0 5-3 5-6-4 0-5 3-5 6zM16 18c-4 0-5-3-5-6 4 0 5 3 5 6zM16 18c4 0 5-3 5-6-4 0-5 3-5 6z" fill="#2F7A48"/></svg>
                 </a>
                 <h1 class="font-display text-[24px] sm:text-[26px] font-bold tracking-tight text-ink">
                     Panel Petugas Desa
@@ -60,6 +58,7 @@ $lanjut = (string) ($_GET['lanjut'] ?? '/admin');
                             class="cms-input pl-10 h-11 text-sm font-medium"
                         >
                     </div>
+                    <p class="text-[12.5px] text-secondary mt-1">Surel demo: <strong class="text-ink select-all">admin@margamulya.desa.id</strong></p>
                 </div>
 
                 <!-- Password Input -->
@@ -79,7 +78,7 @@ $lanjut = (string) ($_GET['lanjut'] ?? '/admin');
                             name="sandi"
                             required
                             autocomplete="current-password"
-                            placeholder="••••••••"
+                            placeholder="margamulya2026"
                             class="cms-input pl-10 pr-10 h-11 text-sm"
                         >
                         <button
@@ -94,6 +93,7 @@ $lanjut = (string) ($_GET['lanjut'] ?? '/admin');
                             </svg>
                         </button>
                     </div>
+                    <p class="text-[12.5px] text-secondary mt-1">Sandi demo: <strong class="text-ink select-all">margamulya2026</strong></p>
                 </div>
 
                 <!-- Submit Button -->

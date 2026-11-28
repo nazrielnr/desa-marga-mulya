@@ -12,21 +12,22 @@ $namaDesa = pengaturan('nama_desa', 'Desa Marga Mulya');
 <div class="space-y-8">
 
     <!-- ==================== 1. HEADER DASBOR ==================== -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-line">
+    <div class="relative overflow-hidden rounded-3xl border border-ink/15 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 text-white shadow-sm" style="background-image: linear-gradient(125deg, rgba(20,48,31,0.92), rgba(30,72,46,0.78)), url('<?= url('assets/foto/desa-marga-mulya-hero.jpg') ?>'); background-size: cover; background-position: center;">
         <div>
-            <h1 class="font-display text-[26px] sm:text-[30px] font-bold tracking-tight text-ink">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-[#CFE5B8] text-xs font-semibold uppercase tracking-wider mb-2">Panel Pengelolaan Desa</span>
+            <h1 class="font-display text-[28px] sm:text-[34px] font-bold tracking-tight text-white">
                 Dasbor Pengelolaan
             </h1>
-            <p class="text-[14px] text-secondary mt-1">
-                Ringkasan publikasi kabar, administrasi surat, direktori UMKM, dan kotak pesan warga <?= e($namaDesa) ?>.
+            <p class="text-[15px] text-white/90 mt-1.5 max-w-2xl">
+                Kelola kabar desa, syarat surat, direktori UMKM warga, agenda kegiatan, dan pesan masuk <?= e($namaDesa) ?>.
             </p>
         </div>
-        <div class="flex items-center gap-3 shrink-0">
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
             <a
                 href="<?= url('/admin/berita/baru') ?>"
                 data-cms-modal="<?= url('/admin/berita/baru?fragmen=1') ?>"
                 data-cms-title="Tulis Kabar Desa Baru"
-                class="inline-flex items-center gap-2 bg-ink hover:bg-neutral-800 text-white rounded-xl px-4 py-2.5 text-[13px] font-semibold transition-colors cursor-pointer shadow-xs"
+                class="inline-flex items-center gap-2 bg-[#F4B836] hover:bg-[#e5aa2b] text-ink rounded-xl px-5 py-3 text-[14px] font-bold transition-colors cursor-pointer shadow-sm"
             >
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
                 <span>Tulis Kabar</span>
@@ -35,9 +36,9 @@ $namaDesa = pengaturan('nama_desa', 'Desa Marga Mulya');
                 href="<?= url('/admin/agenda/baru') ?>"
                 data-cms-modal="<?= url('/admin/agenda/baru?fragmen=1') ?>"
                 data-cms-title="Tambah Agenda Kegiatan Desa"
-                class="inline-flex items-center gap-2 border border-line hover:border-ink bg-white text-ink rounded-xl px-4 py-2.5 text-[13px] font-semibold transition-colors cursor-pointer shadow-xs"
+                class="inline-flex items-center gap-2 border border-white/30 bg-white/15 hover:bg-white/25 text-white rounded-xl px-5 py-3 text-[14px] font-semibold transition-colors cursor-pointer"
             >
-                <svg class="w-4 h-4 text-tertiary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                 <span>Tambah Agenda</span>
             </a>
         </div>

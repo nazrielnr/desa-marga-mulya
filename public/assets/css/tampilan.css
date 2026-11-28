@@ -164,6 +164,19 @@ html.hd-js:not(.hd-hemat) .mm-hero__sub, html.hd-js:not(.hd-hemat) .mm-hero__isi
 .mm-hero__gulir i::after { content: ""; position: absolute; left: 50%; top: 7px; width: 3px; height: 8px; margin-left: -1.5px; border-radius: 2px; background: #fff; animation: mm-roda 1.8s var(--mm-ease) infinite; }
 @keyframes mm-roda { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(12px); opacity: 0; } 100% { opacity: 0; } }
 @media (max-width: 699px) { .mm-hero__gulir span { display: none; } .mm-hero__kredit { max-width: 66%; } }
+@media (max-width: 639px) {
+  .mm-hero__judul { font-size: clamp(2.15rem, 9.5vw, 2.8rem); }
+  .mm-hero__sub { font-size: .95rem; line-height: 1.5; }
+  .mm-hero__isi { gap: 1rem; padding: 5.2rem 1rem 3.2rem; }
+  button.mm-cari { min-height: 48px; padding: .35rem .35rem .35rem 1rem; font-size: .88rem; }
+  button.mm-cari b { padding: .65rem 1rem; font-size: .82rem; }
+  .mm-h2, .dt-h2, .dt-judul { font-size: clamp(1.75rem, 7.5vw, 2.2rem); line-height: 1.1; }
+  .mm-angka li { padding: .85rem .95rem; gap: .85rem; border-radius: 20px; }
+  .mm-angka__ikon { width: 48px; height: 48px; }
+  .mm-angka__ikon svg { width: 24px; height: 24px; }
+  .ly-panel { border-radius: 24px; padding: 1.15rem; }
+  .ly-tanya__kotak, .us-ajak__kotak { border-radius: 26px; padding: 1.4rem 1.15rem; }
+}
 
 /* =========================================================================
    KISAH + PETA BERCERITA

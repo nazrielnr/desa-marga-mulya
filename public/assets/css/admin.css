@@ -17,6 +17,10 @@
   --desa-dark:    #14301F;
 }
 
+html {
+  font-size: 16.5px;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -45,9 +49,9 @@
   border-radius: 0.75rem;
   border: 1px solid #DDE4D3;
   background-color: #FFFFFF;
-  padding: 0.625rem 0.875rem;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  padding: 0.72rem 0.95rem;
+  font-size: 0.96rem;
+  line-height: 1.4rem;
   color: #14301F;
   transition: all 0.15s ease;
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
@@ -79,12 +83,12 @@
   width: 100%;
   border-collapse: collapse;
   text-align: left;
-  font-size: 0.875rem;
+  font-size: 0.95rem;
 }
 
 .cms-table th {
-  padding: 0.75rem 1rem;
-  font-size: 0.75rem;
+  padding: 0.85rem 1rem;
+  font-size: 0.8rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;

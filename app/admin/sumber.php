@@ -16,7 +16,7 @@ return [
         'kolom' => ['judul' => 'Judul', 'kategori' => 'Kategori', 'terbit_at' => 'Terbit', 'status' => 'Status'],
         'bidang' => [
             'judul'     => ['label' => 'Judul', 'jenis' => 'teks', 'wajib' => true, 'panjang' => 200],
-            'slug'      => ['label' => 'Slug URL', 'jenis' => 'slug', 'wajib' => true, 'panjang' => 160, 'bantuan' => 'Dipakai pada alamat halaman, contoh: panen-raya-petak-barat.'],
+            'slug'      => ['label' => 'Alamat Halaman (Otomatis)', 'jenis' => 'slug', 'wajib' => true, 'panjang' => 160, 'bantuan' => 'Terisi otomatis dari judul. Biarkan saja kalau tidak perlu diubah.'],
             'kategori'  => ['label' => 'Kategori', 'jenis' => 'teks', 'wajib' => true, 'panjang' => 60],
             'ringkasan' => ['label' => 'Ringkasan', 'jenis' => 'teks-panjang', 'wajib' => true, 'panjang' => 320, 'bantuan' => 'Tampil di daftar kabar, maksimal 320 huruf.'],
             'isi'       => ['label' => 'Isi tulisan', 'jenis' => 'html', 'wajib' => true],
@@ -70,23 +70,23 @@ return [
         'judul' => 'Potensi desa',
         'keterangan' => 'Komoditas dan sumber daya unggulan.',
         'urut' => 'urutan ASC, id ASC',
-        'kolom' => ['nama' => 'Nama', 'kategori' => 'Kategori', 'angka' => 'Angka'],
+        'kolom' => ['nama' => 'Nama Potensi', 'kategori' => 'Kategori', 'angka' => 'Angka / Ukuran'],
         'bidang' => [
             'nama'      => ['label' => 'Nama potensi', 'jenis' => 'teks', 'wajib' => true, 'panjang' => 160],
             'kategori'  => ['label' => 'Kategori', 'jenis' => 'teks', 'wajib' => true, 'panjang' => 60],
             'ringkasan' => ['label' => 'Ringkasan', 'jenis' => 'teks-panjang', 'panjang' => 320],
             'deskripsi' => ['label' => 'Uraian', 'jenis' => 'html', 'wajib' => true],
-            'angka'     => ['label' => 'Angka utama', 'jenis' => 'teks', 'panjang' => 40, 'bantuan' => 'Contoh: 4.120'],
-            'satuan'    => ['label' => 'Satuan', 'jenis' => 'teks', 'panjang' => 40, 'bantuan' => 'Contoh: ton per tahun'],
+            'angka'     => ['label' => 'Angka / Ukuran (Opsional)', 'jenis' => 'teks', 'panjang' => 40, 'bantuan' => 'Contoh: 285 (untuk 285 ha sawah). Kosongkan bila tidak ada angka khusus, misalnya untuk budaya atau kegiatan.'],
+            'satuan'    => ['label' => 'Satuan Ukuran (Opsional)', 'jenis' => 'teks', 'panjang' => 40, 'bantuan' => 'Contoh: ha lahan sawah, kg per panen, meter. Kosongkan bila tidak perlu.'],
             'gambar'    => ['label' => 'Gambar', 'jenis' => 'gambar'],
-            'urutan'    => ['label' => 'Urutan tampil', 'jenis' => 'angka', 'bawaan' => 0],
+            'urutan'    => ['label' => 'Urutan Tampil', 'jenis' => 'angka', 'bawaan' => 0, 'bantuan' => 'Angka lebih kecil tampil paling atas (contoh: 1, 2, 3).'],
         ],
     ],
 
     'kartu' => [
         'tabel' => 'kartu',
-        'judul' => 'Kartu beranda',
-        'keterangan' => 'Kartu bergambar di bagian "Jelajahi sektor desa" pada beranda.',
+        'judul' => 'Menu Sorotan Beranda',
+        'keterangan' => 'Daftar kartu foto yang digeser menyamping di halaman Beranda.',
         'urut' => 'urutan ASC, id ASC',
         'kolom' => ['judul' => 'Judul', 'tautan' => 'Tautan', 'urutan' => 'Urutan'],
         'bidang' => [
