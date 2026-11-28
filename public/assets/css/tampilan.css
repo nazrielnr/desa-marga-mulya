@@ -176,11 +176,12 @@ html.hd-js:not(.hd-hemat) .mm-hero__sub, html.hd-js:not(.hd-hemat) .mm-hero__isi
 .mm-angka { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .8rem; }
 .mm-angka li { display: grid; grid-template-columns: 58px 1fr; gap: 1.1rem; align-items: center; padding: 1rem 1.2rem 1rem 1rem; border-radius: 26px; background: var(--mm-kertas); border: 1px solid var(--mm-garis); transition: transform .5s var(--mm-ease), box-shadow .5s var(--mm-ease); }
 .mm-angka li:hover { transform: translateX(8px); box-shadow: 0 18px 36px -24px rgba(20,48,31,.45); }
-.mm-angka__ikon { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #DCEBD3; color: var(--mm-padi-gelap); }
-.mm-angka__ikon svg { width: 30px; height: 30px; overflow: visible; }
-.mm-angka strong { display: block; font: 400 clamp(1.5rem, 2.6vw, 2.15rem)/1.05 var(--mm-serif); color: var(--mm-ink); }
-.mm-angka strong small { font: 500 .95rem var(--mm-sans); color: var(--mm-ink3); margin-left: .3rem; }
-.mm-angka span { display: block; margin-top: .25rem; font-size: .88rem; line-height: 1.45; color: var(--mm-ink3); }
+.mm-angka__ikon { width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #DCEBD3; color: var(--mm-padi-gelap); flex-shrink: 0; }
+.mm-angka__ikon svg { width: 28px; height: 28px; display: block; overflow: visible; }
+.mm-angka strong { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem; font: 400 clamp(1.5rem, 2.6vw, 2.15rem)/1.1 var(--mm-serif); color: var(--mm-ink); }
+.mm-angka strong span { display: inline; margin-top: 0; font: inherit; color: inherit; }
+.mm-angka strong small { font: 500 .95rem var(--mm-sans); color: var(--mm-ink3); margin-left: 0; }
+.mm-angka li > div > span { display: block; margin-top: .25rem; font-size: .88rem; line-height: 1.45; color: var(--mm-ink3); }
 
 /* ikon bergambar sendiri: garis menggambar diri, lalu bergerak pelan */
 .mm-ikon-gambar * { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
