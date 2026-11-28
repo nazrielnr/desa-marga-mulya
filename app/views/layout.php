@@ -126,45 +126,102 @@ foreach ($cariAgenda as $a) {
             var d = document.documentElement;
             d.classList.add('hd-js');
             var nav = navigator;
-            var urut = { low: 0, mid: 1, high: 2 };
-            var nama = ['low', 'mid', 'high'];
+            var KUNCI_PROBE = 'hd_perf';
 
-            // 1) Ukur perangkat: memori (Chrome), jumlah core, dan kondisi jaringan (Network Information API)
+            // 1) Spesifikasi: RAM (Chromium, dibulatkan ke bawah), jumlah core, hemat data.
+            //    Kecepatan jaringan sengaja tidak dipakai: animasi tidak mengunduh apa pun.
             function ukur() {
-                var tier = 2, alasan = [];
-                var turun = function (t, a) { if (urut[t] < tier) tier = urut[t]; alasan.push(a); };
-                var mem = nav.deviceMemory;            // GB, hanya Chromium
-                var core = nav.hardwareConcurrency;    // semua browser
+                var tier = 'high', alasan = [];
+                var turun = function (t, a) {
+                    if (t === 'low' || (t === 'mid' && tier === 'high')) tier = t;
+                    alasan.push(a);
+                };
+                var mem = nav.deviceMemory;
+                var core = nav.hardwareConcurrency;
                 var net = nav.connection || nav.mozConnection || nav.webkitConnection;
-                if (mem) { if (mem <= 2) turun('low', 'ram ' + mem + 'GB'); else if (mem <= 4) turun('mid', 'ram ' + mem + 'GB'); }
-                if (core) { if (core <= 2) turun('low', 'cpu ' + core + ' core'); else if (core <= 4) turun('mid', 'cpu ' + core + ' core'); }
+                if (mem && mem <= 2) turun('low', 'ram ' + mem + 'GB');
+                if (core && core <= 2) turun('low', 'cpu ' + core + ' core');
+                else if (core === 3) turun('mid', 'cpu 3 core');
                 if (net) {
                     if (net.saveData) turun('low', 'hemat data');
-                    var et = net.effectiveType;
-                    if (et === 'slow-2g' || et === '2g') turun('low', 'jaringan ' + et);
-                    else if (et === '3g') turun('mid', 'jaringan 3g');
-                    if (typeof net.downlink === 'number' && net.downlink > 0 && net.downlink < 1.5) turun('mid', 'unduh ' + net.downlink + 'Mbps');
+                    if (net.effectiveType === 'slow-2g' || net.effectiveType === '2g') turun('low', 'jaringan ' + net.effectiveType);
                 }
-                if (mem === undefined && !core && !net) { tier = 1; alasan.push('perangkat tidak terdeteksi'); }
-                return { tier: nama[tier], alasan: alasan.join(', ') || 'spesifikasi memadai', net: net ? (net.effectiveType || '') : '' };
+                if (mem === undefined && !core) { tier = 'mid'; alasan.push('perangkat tidak terdeteksi'); }
+                return { tier: tier, alasan: alasan.join(', ') || 'spesifikasi memadai', net: net ? (net.effectiveType || '') : '' };
             }
 
-            // 2) Putuskan: pilihan tombol (tersimpan) menang; jika belum memilih, ikuti perangkat.
-            //    Bawaan TANPA animasi; animasi menyala otomatis hanya di perangkat "high".
-            var u = ukur(), pilihan = '', hemat = true, sumber = 'otomatis';
+            // 2) Hasil probe terakhir (FPS nyata / baterai), disimpan agar kunjungan berikut langsung tepat.
+            function bacaProbe() {
+                try {
+                    var r = JSON.parse(localStorage.getItem(KUNCI_PROBE) || 'null');
+                    if (r && r.t && Date.now() - r.t < r.ttl) return r;
+                } catch (e) {}
+                return null;
+            }
+
+            // 3) Putuskan: pilihan tombol menang, lalu pengaturan sistem, lalu perangkat + probe.
+            //    Animasi menyala di tier "high" (atau "mid" yang terbukti lancar), kecuali probe menyatakan lambat.
+            var u = ukur(), probe = bacaProbe(), pilihan = '', hemat = true, sumber = 'otomatis';
             try { pilihan = localStorage.getItem('hd_gerak') || ''; } catch (e) {}
             var kurangi = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
             if (pilihan === 'penuh') { hemat = false; sumber = 'pilihan'; }
             else if (pilihan === 'hemat') { hemat = true; sumber = 'pilihan'; }
             else if (kurangi) { hemat = true; sumber = 'sistem'; }
-            else hemat = u.tier !== 'high';
+            else if (u.tier === 'low') hemat = true;
+            else if (probe && probe.v === 'lambat') { hemat = true; sumber = 'probe'; u.alasan = probe.alasan; }
+            else if (u.tier === 'mid') hemat = !(probe && probe.v === 'ok');
+            else hemat = false;
 
             if (hemat) d.classList.add('hd-hemat');
             d.classList.add('hd-perf-' + u.tier);
             d.setAttribute('data-perf', u.tier);
             d.setAttribute('data-gerak', hemat ? 'mati' : 'hidup');
-            // Dibaca oleh JS halaman: window.hdPerforma
-            window.hdPerforma = { tier: u.tier, gerak: !hemat, sumber: sumber, alasan: u.alasan, jaringan: u.net, ukur: ukur };
+            var info = { tier: u.tier, gerak: !hemat, sumber: sumber, alasan: u.alasan, jaringan: u.net, probe: probe ? probe.v : '', ukur: ukur };
+            window.hdPerforma = info;
+
+            // 4) Probe di latar belakang setelah halaman selesai dimuat: ukur FPS nyata ~0,5 detik
+            //    dan cek baterai. Hasilnya dipakai mulai kunjungan berikutnya (tanpa memuat ulang halaman).
+            function simpan(v, alasan, ttl) {
+                try { localStorage.setItem(KUNCI_PROBE, JSON.stringify({ v: v, alasan: alasan, t: Date.now(), ttl: ttl })); } catch (e) {}
+                info.probe = v;
+                document.dispatchEvent(new CustomEvent('hd:probe', { detail: info }));
+            }
+            function ukurFps() {
+                if (document.hidden || !window.requestAnimationFrame) return;
+                var n = 0, terakhir = 0, total = 0, sampel = 0, batal = false;
+                var henti = function () { batal = true; };
+                document.addEventListener('visibilitychange', henti, { once: true });
+                (function langkah(t) {
+                    if (batal) return;
+                    if (terakhir) {
+                        var dt = t - terakhir;
+                        if (n >= 3 && dt < 250) { total += dt; sampel++; }   // abaikan 3 frame awal dan tersendat sesaat
+                    }
+                    terakhir = t; n++;
+                    if (n < 36) { requestAnimationFrame(langkah); return; }
+                    document.removeEventListener('visibilitychange', henti);
+                    if (sampel < 20) return;
+                    var fps = Math.round(1000 / (total / sampel));
+                    info.fps = fps;
+                    if (fps < 40) simpan('lambat', 'fps ' + fps, 864e5);       // 1 hari: mode hemat daya/30 Hz bisa sementara
+                    else simpan('ok', 'fps ' + fps, 7 * 864e5);
+                })(0);
+            }
+            function jalankanProbe() {
+                var mulai = function () {
+                    if (nav.getBattery) {
+                        nav.getBattery().then(function (b) {
+                            if (!b.charging && b.level < 0.2) simpan('lambat', 'baterai ' + Math.round(b.level * 100) + '%', 30 * 6e4);
+                            else ukurFps();
+                        }, ukurFps);
+                    } else ukurFps();
+                };
+                (window.requestIdleCallback || function (f) { setTimeout(f, 1200); })(mulai, { timeout: 4000 });
+            }
+            if (!probe && pilihan === '' && !kurangi && u.tier !== 'low') {
+                if (document.readyState === 'complete') jalankanProbe();
+                else window.addEventListener('load', jalankanProbe, { once: true });
+            }
         })();
     </script>
 

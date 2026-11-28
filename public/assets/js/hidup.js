@@ -24,7 +24,8 @@
     if (!tb) return;
     var perf = window.hdPerforma || {};
     var set = function () {
-      var info = perf.tier ? ' (perangkat ' + perf.tier + ', ' + (perf.sumber === 'pilihan' ? 'pilihan Anda' : 'otomatis') + ')' : '';
+      var asal = { pilihan: 'pilihan Anda', sistem: 'pengaturan sistem', probe: 'uji kelancaran' }[perf.sumber] || 'otomatis';
+      var info = perf.tier ? ' (perangkat ' + perf.tier + ', ' + asal + (perf.alasan ? ': ' + perf.alasan : '') + ')' : '';
       tb.setAttribute('aria-pressed', hemat ? 'true' : 'false');
       tb.setAttribute('aria-label', hemat ? 'Nyalakan animasi' : 'Matikan animasi');
       tb.title = (hemat ? 'Animasi mati. Tekan untuk menyalakan' : 'Animasi menyala. Tekan untuk mematikan') + info;
