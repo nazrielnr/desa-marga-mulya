@@ -1,0 +1,5 @@
+node_modules
+out
+# Klip rekaman besar (±150 MB): buat ulang dengan `node capture/run.mjs` lalu `node capture/reenc.mjs`
+public/clips
+capture/tw.*.css
