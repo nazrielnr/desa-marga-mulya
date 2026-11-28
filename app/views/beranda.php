@@ -1,4 +1,3 @@
-<?php $petaAwal = true; require APP_ROOT . '/app/views/partials/peta-desa.php'; ?>
 <?php
 /** @var array $wilayahDesa, $penduduk, $potensi, $kabar, $agenda, $galeri, $kartu */
 
@@ -60,27 +59,75 @@ $baris2 = array_reverse($galeriMuat);
 
             <div class="mm-hero__isi" data-hero-isi>
                 <h1 class="mm-hero__judul" data-split>Desa Marga Mulya</h1>
-                <p class="mm-hero__sub" style="--ad: .55s">Sawah, kampung, dan waduk di dataran Kecamatan Mauk. Baca kabar desa, cek data terbuka, dan pelajari syarat surat kapan saja.</p>
+                <p class="mm-hero__sub" style="--ad: .55s">Portal resmi Desa Marga Mulya — temukan direktori UMKM warga, kontak pedagang lokal, kabar desa, dan layanan surat.</p>
 
                 <button type="button" class="mm-cari" onclick="openSearchModal()" style="--ad: .7s">
                     <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
-                    <span>Cari surat, kabar, atau usaha warga</span>
+                    <span>Cari produk UMKM, kontak pedagang, atau layanan surat...</span>
                     <b>Cari</b>
                 </button>
 
                 <div class="mm-hero__aksi" style="--ad: .85s">
-                    <a href="#kisah-desa" class="mm-btn mm-btn--terang" data-magnet data-gulir-ke="#kisah-desa">
-                        Jelajahi desa
+                    <a href="<?= url('/potensi') ?>" class="mm-btn mm-btn--terang" data-magnet>
+                        Direktori UMKM
                         <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                     </a>
-                    <a href="<?= url('/layanan') ?>" class="mm-btn mm-btn--kaca" data-magnet>Syarat surat</a>
+                    <a href="<?= url('/layanan') ?>" class="mm-btn mm-btn--kaca" data-magnet>Layanan Surat</a>
                 </div>
             </div>
 
-            <p class="mm-hero__kredit" data-hero-kredit>Foto ilustrasi: suasana pedesaan asri</p>
             <a href="#kisah-desa" class="mm-hero__gulir" data-gulir-ke="#kisah-desa" data-hero-kredit aria-label="Gulir ke bawah">
                 <span>Gulir</span><i aria-hidden="true"></i>
             </a>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== 1b. SEHARI DI MARGA MULYA (langit berganti saat digulir) ==================== -->
+<section class="hr" id="sehari" data-hari aria-label="Sehari di Marga Mulya">
+    <div class="hr__stick">
+        <div class="hr__kaca">
+            <?php require APP_ROOT . '/app/views/partials/sehari-desa.php'; ?>
+
+            <div class="hr__atas">
+                <h2 class="hr__judul" data-split>Sehari di Marga Mulya</h2>
+                <div class="hr__jam" aria-hidden="true">
+                    <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><line data-hari-jarum x1="24" y1="24" x2="24" y2="10" stroke="currentColor" stroke-width="3" stroke-linecap="round" style="transform-origin:24px 24px"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg>
+                    <b data-hari-jam>05.30</b>
+                </div>
+            </div>
+
+            <div class="hr__panel-wadah">
+                <article class="hr__panel is-aktif" data-hari-panel>
+                    <span class="hr__waktu">Subuh</span>
+                    <h3>Sawah mulai diairi</h3>
+                    <p>Sebagian sawah di Marga Mulya tadah hujan. Pompa air membantu mengairi lahan supaya tetap bisa ditanam.</p>
+                </article>
+                <article class="hr__panel" data-hari-panel>
+                    <span class="hr__waktu">Pagi</span>
+                    <h3>Jagung dari Kampung Nagrek</h3>
+                    <p>BUMDes Cipta Mulya Bersih mengurus jagung hibrida. Panen 2026 sekitar <?= number_format($jagungKg, 0, ',', '.') ?> kg, diserap Bulog.</p>
+                </article>
+                <article class="hr__panel" data-hari-panel>
+                    <span class="hr__waktu">Siang</span>
+                    <h3>Kantor desa melayani warga</h3>
+                    <p>Surat pengantar, domisili, dan keterangan usaha diurus di kantor desa. Jam layanan: <?= e($jamLayanan) ?>.</p>
+                    <a class="mm-tautan" href="<?= url('/layanan') ?>">Lihat syarat surat <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </article>
+                <article class="hr__panel" data-hari-panel>
+                    <span class="hr__waktu">Sore</span>
+                    <h3>Di tepi waduk Bebulak</h3>
+                    <p>Desember 2025, warga dan pemerintah desa membangun tanggul penahan tanah 38 meter di sisi waduk secara swadaya.</p>
+                </article>
+                <article class="hr__panel" data-hari-panel>
+                    <span class="hr__waktu">Malam</span>
+                    <h3>Dibaca dari rumah</h3>
+                    <p>Kabar, data, dan syarat surat bisa dibuka kapan saja, tanpa menunggu jam layanan kantor.</p>
+                    <a class="mm-tautan" href="<?= url('/informasi') ?>">Buka data desa <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </article>
+            </div>
+
+            <div class="hr__titik" aria-hidden="true"><i class="is-aktif"></i><i></i><i></i><i></i><i></i></div>
         </div>
     </div>
 </section>
@@ -147,7 +194,7 @@ $baris2 = array_reverse($galeriMuat);
                 </li>
                 <li class="mm-langkah__item" data-fokus="sawah" style="--c: #6E9A3C">
                     <article class="mm-langkah__kartu">
-                        <div class="mm-langkah__foto mm-foto" data-tirai><img src="<?= url('assets/foto/sawah-banten.jpg') ?>" alt="Sawah di dataran Banten" loading="lazy"><span class="mm-langkah__tag">Foto ilustrasi</span></div>
+                        <div class="mm-langkah__foto mm-foto" data-tirai><img src="<?= url('assets/foto/sawah-banten.jpg') ?>" alt="Sawah di dataran Banten" loading="lazy"></div>
                         <div class="mm-langkah__teks">
                             <h3 class="mm-langkah__judul"><i class="mm-langkah__titik"></i>Sawah yang dihidupkan lagi</h3>
                             <p>Sekitar <?= number_format($sawahHa, 0, ',', '.') ?> hektare sawah, sebagian tadah hujan. Lewat pompanisasi, <?= number_format($lahanTidur, 0, ',', '.') ?> hektare lahan tidur kembali ditanami sejak 2024.</p>
@@ -157,7 +204,7 @@ $baris2 = array_reverse($galeriMuat);
                 </li>
                 <li class="mm-langkah__item" data-fokus="nagrek" style="--c: #E0A526">
                     <article class="mm-langkah__kartu">
-                        <div class="mm-langkah__foto mm-foto" data-tirai><img src="<?= url('assets/foto/jagung.jpg') ?>" alt="Tanaman jagung" loading="lazy"><span class="mm-langkah__tag">Foto ilustrasi</span></div>
+                        <div class="mm-langkah__foto mm-foto" data-tirai><img src="<?= url('assets/foto/jagung.jpg') ?>" alt="Tanaman jagung" loading="lazy"></div>
                         <div class="mm-langkah__teks">
                             <h3 class="mm-langkah__judul"><i class="mm-langkah__titik"></i>Jagung dari Kampung Nagrek</h3>
                             <p>BUMDes Cipta Mulya Bersih menanam jagung hibrida. Panen 2026 sekitar <?= number_format($jagungKg, 0, ',', '.') ?> kg pipil, dibeli Bulog Rp6.400 per kilogram.</p>
@@ -167,7 +214,7 @@ $baris2 = array_reverse($galeriMuat);
                 </li>
                 <li class="mm-langkah__item" data-fokus="waduk" style="--c: #2B8A96">
                     <article class="mm-langkah__kartu">
-                        <div class="mm-langkah__foto mm-foto" data-tirai><img src="<?= url('assets/foto/waduk.jpg') ?>" alt="Waduk" loading="lazy"><span class="mm-langkah__tag">Foto ilustrasi, bukan waduk aslinya</span></div>
+                        <div class="mm-langkah__foto mm-foto" data-tirai><img src="<?= url('assets/foto/waduk.jpg') ?>" alt="Waduk" loading="lazy"></div>
                         <div class="mm-langkah__teks">
                             <h3 class="mm-langkah__judul"><i class="mm-langkah__titik"></i>Waduk Kampung Bebulak</h3>
                             <p>Salah satu sumber air bagi lahan sekitar. Desember 2025, warga dan pemerintah desa membangun tanggul penahan sepanjang 38 meter dari patungan sendiri.</p>
@@ -191,7 +238,7 @@ $baris2 = array_reverse($galeriMuat);
         <div class="mm-kisah__peta">
             <figure class="mm-peta" data-peta>
                 <div class="mm-peta__bingkai">
-                    <?php $petaAwal = false; require APP_ROOT . '/app/views/partials/peta-desa.php'; ?>
+                    <?php require APP_ROOT . '/app/views/partials/peta-desa.php'; ?>
                     <span class="mm-peta__tanda">Sketsa ilustrasi, tidak berskala</span>
                     <button type="button" class="mm-peta__semua" data-fokus-semua>Lihat seluruh desa</button>
                     <div class="mm-peta__pin-wadah">
@@ -247,7 +294,6 @@ $baris2 = array_reverse($galeriMuat);
                     <div class="mm-kartu__teks">
                         <h3><?= e($k['judul']) ?></h3>
                         <p><?= e($k['keterangan']) ?></p>
-                        <small class="mm-kartu__kredit"><?= e($k['kredit']) ?></small>
                     </div>
                 </a>
                 <?php endforeach; ?>
@@ -270,7 +316,6 @@ $baris2 = array_reverse($galeriMuat);
         <?php if ($utama !== null): ?>
         <a class="mm-utama" href="<?= url('/kabar/' . $utama['slug']) ?>">
             <div class="mm-foto" data-tirai><img src="<?= media($utama['gambar']) ?>" alt="" data-parallax="-.06"></div>
-            <?php if ($utama['gambar_kredit'] !== ''): ?><span class="mm-utama__kredit"><?= e($utama['gambar_kredit']) ?></span><?php endif; ?>
             <div class="mm-utama__kartu" data-naik>
                 <div class="mm-meta"><b><?= e($utama['kategori']) ?></b><span><?= tanggal_id($utama['terbit_at']) ?></span></div>
                 <h3><?= e($utama['judul']) ?></h3>
@@ -282,7 +327,7 @@ $baris2 = array_reverse($galeriMuat);
 
         <div class="mm-kabar__baris">
             <?php foreach ($lain as $i => $b): ?>
-            <a class="mm-kecil" href="<?= url('/kabar/' . $b['slug']) ?>" data-naik style="--d: <?= $i ?>" title="<?= e($b['gambar_kredit']) ?>">
+            <a class="mm-kecil" href="<?= url('/kabar/' . $b['slug']) ?>" data-naik style="--d: <?= $i ?>">
                 <div class="mm-foto" data-tirai><img src="<?= media($b['gambar']) ?>" alt="" loading="lazy"></div>
                 <div class="mm-meta"><b><?= e($b['kategori']) ?></b><span><?= tanggal_id($b['terbit_at']) ?></span></div>
                 <h3><?= e($b['judul']) ?></h3>
@@ -338,7 +383,6 @@ $baris2 = array_reverse($galeriMuat);
         </div>
         <?php endforeach; ?>
     </div>
-    <p class="mm-wadah mm-p" style="margin-top: 1rem; font-size: .85rem">Sebagian besar foto adalah foto suasana, bukan dokumentasi peristiwa di desa. Kredit dan keterangan tiap foto ada di halaman galeri.</p>
 </section>
 <?php endif; ?>
 

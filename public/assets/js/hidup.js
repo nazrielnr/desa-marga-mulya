@@ -300,7 +300,7 @@
   }
 
   /* ------------------------------------------------------------ Kuntul si maskot */
-  var kRoot, kBub, kTeks, kTimer, kJalan, kDiam = false, kIdx = 0, kSudah = {};
+  var kRoot, kBub, kTeks, kTimer, kIdx = -1;
   function kuntulBilang(teks, ms) {
     if (!kRoot) return;
     kTeks.textContent = teks; kBub.hidden = false;
@@ -311,48 +311,25 @@
     if (!kRoot) return;
     var tot = Math.max(1, document.documentElement.scrollHeight - vh), p = clamp(y / tot, 0, 1);
     document.querySelector('[data-pematang]').style.setProperty('--prog', p.toFixed(4));
-    if (Math.abs(y - lastY) > 1) {
-      arah = y > lastY ? 'kanan' : 'kiri';
-      kRoot.setAttribute('data-arah', arah);
-      kRoot.classList.add('is-jalan');
-      clearTimeout(kJalan); kJalan = setTimeout(function () { kRoot.classList.remove('is-jalan'); }, 160);
-    }
-    kRoot.setAttribute('data-sisi', p > 0.5 ? 'kanan' : 'kiri');
   }
   function initKuntul() {
     kRoot = $('[data-kuntul]'); if (!kRoot) return;
     kBub = $('[data-kuntul-gelembung]'); kTeks = $('[data-kuntul-teks]', kBub);
     var fakta = window.HD_FAKTA || [];
 
-    // Balon sapaan Buku (Burung Kuntul) langsung muncul otomatis di awal buka website tanpa perlu diklik
-    var sapaanAwal = fakta[0] || 'Halo! Aku Buku (Burung Kuntul), maskot desa Marga Mulya! Senang bertemu denganmu.';
-    setTimeout(function () {
-      kuntulBilang(sapaanAwal, 10000);
-    }, 400);
+    // Pastikan balon selalu tersembunyi sampai maskot diklik
+    kBub.hidden = true;
+    kRoot.setAttribute('data-sisi', 'kanan');
 
     $('[data-kuntul-klik]').addEventListener('click', function (e) {
-      if (fakta.length) { kIdx = (kIdx + 1) % fakta.length; kuntulBilang(fakta[kIdx], 7000); }
+      if (fakta.length) {
+        kIdx = (kIdx + 1) % fakta.length;
+        kuntulBilang(fakta[kIdx], 7000);
+      }
       var r = e.currentTarget.getBoundingClientRect(); konfeti(r.left + 30, r.top, ['🌾', '⭐'], 5);
     });
     $('[data-kuntul-tutup]').addEventListener('click', function () {
-      kBub.hidden = true; kDiam = true;
-      try { localStorage.setItem('hd_kuntul', 'diam'); } catch (e) {}
-      toast('Buku istirahat sebentar. Klik Buku kalau mau dengar cerita.');
-    });
-    if (!hemat && 'IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (list) {
-        list.forEach(function (en) {
-          var t = en.target.getAttribute('data-kuntul');
-          if (en.isIntersecting && t && !kSudah[t] && !kDiam) { kSudah[t] = 1; kuntulBilang(t); }
-        });
-      }, { threshold: 0.45 });
-      $$('[data-kuntul]:not(.hd-kuntul)').forEach(function (e) { io.observe(e); });
-    }
-    // Benda yang bisa diajak bicara
-    document.addEventListener('click', function (e) {
-      var el = e.target.closest && e.target.closest('[data-bilang]'); if (!el) return;
-      kuntulBilang(el.getAttribute('data-bilang'), 5200);
-      konfeti(e.clientX, e.clientY, ['✨', '🌾', '⭐'], 6);
+      kBub.hidden = true;
     });
   }
 

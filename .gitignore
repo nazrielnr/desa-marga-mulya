@@ -10,3 +10,6 @@ public/uploads/*
 .DS_Store
 .vercel
 node_modules
+
+public/assets/video/*.mp4
+desa-marga-mulya-main/

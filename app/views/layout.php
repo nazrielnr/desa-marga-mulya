@@ -44,7 +44,6 @@ $luasHa = (float) str_replace(',', '.', $luasKm2Teks) * 100;
 $lapangan = $luasHa > 0 ? (int) round($luasHa / 0.714) : 0;
 $lahanTidur = (int) statistik_satu('pertanian', 'Lahan tidur dibuka');
 $faktaKuntul = array_values(array_filter([
-    'Halo! Aku Buku (Burung Kuntul), maskot desa Marga Mulya! Senang bertemu denganmu. Klik aku kalau mau dengar cerita tentang desa kita!',
     pengaturan('tahun_berdiri') !== '' ? 'Marga Mulya berdiri sebagai desa mandiri sejak tahun ' . pengaturan('tahun_berdiri') . ', pemekaran dari Desa Ketapang.' : '',
     pengaturan('jumlah_rw') !== '' ? 'Desa kita punya ' . pengaturan('jumlah_rw') . ' RW dan ' . pengaturan('jumlah_rt') . ' RT yang rukun dan guyub.' : '',
     pengaturan('ketinggian') !== '' ? 'Ketinggian tanah desa kita hanya sekitar ' . pengaturan('ketinggian') . ' meter di atas permukaan laut. Datar dan subur sekali untuk sawah padi!' : '',
@@ -119,7 +118,7 @@ foreach ($cariAgenda as $a) {
     <meta property="og:image" content="<?= e($gambarMeta) ?>">
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#0F3822">
-    <link rel="icon" href="<?= url('assets/img/tanda.svg') ?>" type="image/svg+xml">
+    <link rel="icon" href="<?= url('assets/img/tanda.svg') ?>?v=2" type="image/svg+xml">
 
     <!-- Deteksi preferensi animasi -->
     <script>
@@ -186,7 +185,8 @@ foreach ($cariAgenda as $a) {
     <!-- Custom Style Sheet (Modern Studio + Desa Hidup Maskot) -->
     <link rel="stylesheet" href="<?= url('assets/css/situs.css') ?>?v=<?= APP_VERSION ?>">
     <link rel="stylesheet" href="<?= url('assets/css/hidup.css') ?>?v=<?= APP_VERSION ?>">
-    <link rel="stylesheet" href="<?= url('assets/css/tampilan.css') ?>?v=<?= APP_VERSION ?>-2">
+    <link rel="stylesheet" href="<?= url('assets/css/tampilan.css') ?>?v=<?= APP_VERSION ?>-<?= (int) @filemtime(APP_ROOT . '/public/assets/css/tampilan.css') ?>">
+     <link rel="stylesheet" href="<?= url('assets/css/halaman.css') ?>?v=<?= APP_VERSION ?>">
 </head>
 <body class="bg-white text-[#0F1914] selection:bg-forest-800 selection:text-white min-h-screen flex flex-col hal-<?= e(basename($view ?? 'beranda')) ?>">
 
@@ -208,20 +208,6 @@ foreach ($cariAgenda as $a) {
 
     <!-- Modern Minimalist Footer -->
     <?php require APP_ROOT . '/app/views/partials/footer.php'; ?>
-
-    <!-- ==================== MASKOT KUNTUL + PEMATANG PENUNJUK GULIR ==================== -->
-    <div class="hd-pematang" data-pematang>
-        <div class="hd-pematang__garis" aria-hidden="true"><i data-pematang-isi></i></div>
-        <div class="hd-kuntul" data-kuntul data-arah="kanan">
-            <div class="hd-kuntul__gelembung" data-kuntul-gelembung hidden>
-                <p data-kuntul-teks></p>
-                <button type="button" class="hd-kuntul__tutup" data-kuntul-tutup aria-label="Tutup celotehan">&times;</button>
-            </div>
-            <button type="button" class="hd-kuntul__tombol" data-kuntul-klik aria-label="Maskot Buku (Burung Kuntul). Klik untuk membaca cerita desa">
-                <?= hd_kuntul() ?>
-            </button>
-        </div>
-    </div>
 
     <!-- ==================== SEARCH MODAL ==================== -->
     <div id="search-modal" class="fixed inset-0 z-[80] hidden items-start justify-center bg-black/50 backdrop-blur-md pt-20 px-4" role="dialog" aria-modal="true">
@@ -363,8 +349,8 @@ foreach ($cariAgenda as $a) {
     </div>
 
     <!-- ==================== TOAST FEEDBACK ==================== -->
-    <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 translate-y-12 opacity-0 pointer-events-none z-[90] bg-forest-900 text-white px-6 py-2.5 rounded-full shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 border border-forest-700/50">
-        <span id="toast-message"></span>
+    <div id="toast" style="background-color: #14301F; color: #FFFFFF;" class="fixed bottom-20 left-1/2 -translate-x-1/2 translate-y-12 opacity-0 pointer-events-none z-[90] px-6 py-2.5 rounded-full shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 border border-white/15">
+        <span id="toast-message" style="color: #FFFFFF;"></span>
     </div>
 
     <!-- Data global untuk pencarian dan celotehan Kuntul -->
@@ -373,7 +359,8 @@ foreach ($cariAgenda as $a) {
         window.DESA_SEARCH_INDEX = <?= json_encode($indeksCari, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;
         window.HD_FAKTA = <?= json_encode($faktaKuntul, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;
     </script>
-    <script src="<?= url('assets/js/situs.js') ?>?v=<?= APP_VERSION ?>-3" defer></script>
+    <script src="<?= url('assets/js/situs.js') ?>?v=<?= APP_VERSION ?>-<?= (int) @filemtime(APP_ROOT . '/public/assets/js/situs.js') ?>" defer></script>
     <script src="<?= url('assets/js/hidup.js') ?>?v=<?= APP_VERSION ?>" defer></script>
+    <script src="<?= url('assets/js/halaman.js') ?>?v=<?= APP_VERSION ?>" defer></script>
 </body>
 </html>

@@ -13,7 +13,7 @@ $tautan = [
     '/informasi' => ['label' => 'Data Desa', 'desc' => 'Statistik terbuka beserta sumbernya'],
     '/layanan'   => ['label' => 'Layanan Warga', 'desc' => 'Syarat dan alur pengurusan surat'],
     '/kabar'     => ['label' => 'Kabar Desa', 'desc' => 'Berita, kegiatan, dan pengumuman'],
-    '/potensi'   => ['label' => 'Potensi & UMKM', 'desc' => 'Hasil tani dan usaha warga'],
+    '/potensi'   => ['label' => 'UMKM', 'desc' => 'Direktori usaha dan hasil warga'],
     '/galeri'    => ['label' => 'Galeri', 'desc' => 'Foto desa dan sekitarnya'],
     '/kontak'    => ['label' => 'Kontak', 'desc' => 'Kirim pesan ke kantor desa'],
 ];
@@ -24,7 +24,7 @@ $ringkas = [
     '/informasi' => 'Data Desa',
     '/layanan'   => 'Layanan',
     '/kabar'     => 'Kabar',
-    '/potensi'   => 'Potensi',
+    '/potensi'   => 'UMKM',
     '/galeri'    => 'Galeri',
 ];
 

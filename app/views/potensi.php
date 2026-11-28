@@ -1,140 +1,228 @@
 <?php
 /** @var array $potensi, $umkm */
-$kategoriUmkm = array_values(array_unique(array_column($umkm, 'kategori')));
+
+// ---------- Direktori usaha ----------
+$jenisDari = static function (string $kategori): string {
+    $n = mb_strtolower($kategori);
+    foreach (['tani' => ['tani', 'pertanian', 'bumi', 'ternak', 'ikan', 'perikanan', 'beras', 'jagung'],
+              'makanan' => ['makan', 'kuliner', 'olahan', 'kue', 'warung'],
+              'kerajinan' => ['kerajinan', 'anyam', 'kriya', 'fashion', 'jahit', 'konveksi'],
+              'minuman' => ['minum', 'kopi', 'teh', 'jamu'],
+              'jasa' => ['jasa', 'bengkel', 'servis']] as $jenis => $kata) {
+        foreach ($kata as $k) {
+            if (str_contains($n, $k)) {
+                return $jenis;
+            }
+        }
+    }
+    return 'umum';
+};
+$warnaJenis = ['tani' => '#E7F1CF', 'makanan' => '#FBE2CC', 'kerajinan' => '#F1E3C7', 'minuman' => '#FBEFC8', 'jasa' => '#DCE6EC', 'umum' => '#E1EED6'];
+$palet = ['#E5774A', '#2B8A96', '#E0A526', '#6E9A3C', '#C25B7A', '#5C7380'];
+$namaBaris = static function (string $nama): array {
+    $b = explode("\n", wordwrap($nama, 17, "\n", true));
+    $atas = $b[0] ?? '';
+    $bawah = $b[1] ?? '';
+    if (count($b) > 2) {
+        $bawah = rtrim($bawah) . '...';
+    }
+    return [$atas, $bawah];
+};
+
+$nomorDesa = preg_replace('/[^0-9]/', '', (string) pengaturan('whatsapp', ''));
+$daftarUmkm = [];
+foreach ($umkm as $i => $u) {
+    $nomor = preg_replace('/[^0-9]/', '', trim((string) ($u['kontak'] !== '' ? $u['kontak'] : $nomorDesa)));
+    if (str_starts_with($nomor, '0')) {
+        $nomor = '62' . substr($nomor, 1);
+    }
+    $teks = 'Halo ' . $u['nama'] . ', saya melihat usaha Anda di situs Desa Marga Mulya.';
+    $punya = $nomor !== '';
+    $jenis = $jenisDari((string) $u['kategori']);
+    $daftarUmkm[] = [
+        'id'        => $i + 1,
+        'nama'      => $u['nama'],
+        'pemilik'   => $u['pemilik'],
+        'kategori'  => $u['kategori'],
+        'kunci'     => mb_strtolower($u['kategori']),
+        'jenis'     => $jenis,
+        'warna'     => $warnaJenis[$jenis],
+        'deskripsi' => $u['deskripsi'],
+        'harga'     => $u['harga'],
+        'alamat'    => $u['alamat'],
+        'gambar'    => (string) $u['gambar'],
+        'unggulan'  => (int) $u['unggulan'],
+        'url'       => $punya ? 'https://wa.me/' . $nomor . '?text=' . urlencode($teks) : url('/kontak'),
+        'luar'      => $punya,
+        'aksi'      => $punya ? 'Hubungi lewat WhatsApp' : 'Tanya lewat kontak desa',
+    ];
+}
+$kategoriUmkm = array_values(array_unique(array_filter(array_column($umkm, 'kategori'))));
+$kategoriKunci = array_map('mb_strtolower', $kategoriUmkm);
+$jumlahUsaha = count($daftarUmkm);
+
+// Lapak di pasar: satu lapak per usaha (maksimal 8), sisanya lapak kosong sebagai ajakan mendaftar.
+$slot = [];
+foreach (array_slice($daftarUmkm, 0, 8) as $i => $u) {
+    $slot[] = [
+        'id'     => $u['id'],
+        'jenis'  => $u['jenis'],
+        'warna'  => $palet[$i % 6],
+        'tautan' => '#usaha-' . $u['id'],
+        'label'  => $u['nama'] . ', ' . $u['kategori'],
+        'baris'  => $namaBaris($u['nama']),
+    ];
+}
+$terisi = count($slot);
+for ($k = $terisi; $k < max(5, $terisi + 2); $k++) {
+    $slot[] = [
+        'id'     => 0,
+        'jenis'  => 'kosong',
+        'warna'  => '#9AA9B0',
+        'tautan' => url('/kontak'),
+        'label'  => 'Lapak kosong. Hubungi kantor desa untuk menampilkan usahamu',
+        'baris'  => ['Lapak kosong', 'Buka lapakmu'],
+    ];
+}
+$jumlahLapak = count($slot);
+$lebarDunia = $jumlahLapak * 470 + 700;
 ?>
 
-<div class="w-full px-4 sm:px-8 py-8 sm:py-16">
-    <div class="max-w-[1360px] mx-auto flex flex-col gap-14 sm:gap-20">
+<div class="pt">
 
-        <!-- ==================== HEADER HALAMAN ==================== -->
-        <header class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-white/10">
-            <div class="max-w-3xl flex flex-col gap-4">
-                <div class="badge-pill border-emerald-500/30 text-emerald-300 w-fit">
-                    Pemberdayaan Ekonomi Desa
-                </div>
-                <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-                    Komoditas Pangan & <span class="text-gradient-emerald">UMKM Marga Mulya.</span>
-                </h1>
-                <p class="text-base sm:text-lg text-gray-300 leading-relaxed">
-                    Menghubungkan hasil jerih payah petani, petambak, dan perajin lokal dengan pasar yang lebih luas. Didukung BUMDes Cipta Mulya Bersih dan kemitraan strategis penyerapan panen.
-                </p>
+    <!-- ==================== USAHA WARGA (LANGSUNG DI ATAS, TAMPIL BANYAK) ==================== -->
+    <section class="mm-wadah us pt-4 sm:pt-8" id="usaha" aria-labelledby="judul-usaha">
+        <?php require APP_ROOT . '/app/views/partials/usaha-art.php'; ?>
+
+        <div class="us-kepala">
+            <div style="flex: 1 1 560px; max-width: 100%;">
+                <p class="dt-kecil" data-naik>Usaha warga</p>
+                <h1 class="dt-judul" id="judul-usaha" data-split>Usaha Warga Desa.</h1>
+                <p class="dt-pengantar text-base sm:text-lg" style="max-width: min(100%, 72ch);" data-naik>Mengeksplor lebih dalam usaha lokal Desa Marga Mulya yang belum banyak dikenal, agar produk warga makin mudah ditemukan dan langsung terhubung dengan pembeli.</p>
             </div>
-
-            <div class="shrink-0 flex lg:flex-col items-start lg:items-end gap-2 glass-panel p-5 rounded-3xl border border-white/10">
-                <div class="font-display text-3xl sm:text-4xl font-extrabold text-white">
-                    <?= count($potensi) ?> <span class="text-sm font-semibold text-emerald-400">Komoditas Inti</span>
-                </div>
-                <div class="text-xs text-gray-400">
-                    <?= count($umkm) ?> Unit Usaha Warga Terdaftar
-                </div>
-            </div>
-        </header>
-
-        <!-- ==================== 1. KOMODITAS & SUMBER DAYA UNGGULAN ==================== -->
-        <section class="reveal flex flex-col gap-8" aria-labelledby="judul-potensi">
-            <div>
-                <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Sektor Primer</span>
-                <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1" id="judul-potensi">
-                    Komoditas Utama Desa
-                </h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <?php foreach ($potensi as $p): ?>
-                    <article class="glass-panel glass-panel-hover rounded-3xl p-6 sm:p-8 border border-white/10 flex flex-col sm:flex-row gap-6 items-start group">
-                        <div class="w-full sm:w-48 aspect-[4/3] sm:aspect-square rounded-2xl overflow-hidden bg-dark-surface shrink-0 relative">
-                            <img
-                                src="<?= e(media($p['gambar'])) ?>"
-                                alt="<?= e($p['nama']) ?>"
-                                loading="lazy"
-                                class="w-full h-full object-cover photo-zoom-cinematic"
-                                onerror="this.src='<?= url('assets/img/tanpa-gambar.svg') ?>'"
-                            >
-                            <span class="absolute top-3 left-3 badge-pill bg-black/60 border-white/20 text-white text-[10px]">
-                                <?= e($p['kategori']) ?>
-                            </span>
-                        </div>
-                        <div class="flex-1 min-w-0 flex flex-col justify-between h-full gap-3">
-                            <div>
-                                <h3 class="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-emerald-400 transition-colors">
-                                    <?= e($p['nama']) ?>
-                                </h3>
-                                <div class="font-display text-2xl font-extrabold text-emerald-400 my-1">
-                                    <?= e($p['angka']) ?> <span class="text-xs font-normal text-gray-400"><?= e($p['satuan']) ?></span>
-                                </div>
-                                <p class="text-xs sm:text-sm leading-relaxed text-gray-300 mt-2 line-clamp-3">
-                                    <?= e($p['deskripsi']) ?>
-                                </p>
-                            </div>
-                        </div>
-                    </article>
+            <?php if (count($kategoriUmkm) > 1): ?>
+            <div class="pt-filter" role="group" aria-label="Saring usaha menurut kategori" data-naik>
+                <button type="button" class="mm-chip is-aktif min-h-[44px] text-sm sm:text-base" data-filter="semua">Semua</button>
+                <?php foreach ($kategoriUmkm as $i => $kat): ?>
+                <button type="button" class="mm-chip min-h-[44px] text-sm sm:text-base" data-filter="<?= e($kategoriKunci[$i]) ?>"><?= e($kat) ?></button>
                 <?php endforeach; ?>
             </div>
-        </section>
+            <?php endif; ?>
+        </div>
 
-        <!-- ==================== 2. DIREKTORI UMKM WARGA DESA ==================== -->
-        <section class="reveal flex flex-col gap-8 pt-10 border-t border-white/10" aria-labelledby="judul-umkm">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <?php if ($jumlahUsaha > 0): ?>
+        <div class="mb-6" data-naik>
+            <label for="umkm-cari" class="sr-only">Cari usaha warga</label>
+            <input
+                type="search"
+                id="umkm-cari"
+                placeholder="Ketik nama usaha, produk, atau pemilik..."
+                class="w-full min-h-[50px] px-5 py-3 rounded-2xl bg-[#FBFDF7] border-2 border-[#14301F]/20 text-[#14301F] text-base font-medium placeholder:text-[#4F6356] focus:outline-none focus:border-[#2E7D4F]"
+            >
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" data-filter-daftar>
+            <?php foreach ($daftarUmkm as $i => $u): ?>
+            <article
+                class="rounded-3xl border border-[#14301F]/12 overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1 shadow-sm"
+                id="usaha-<?= $u['id'] ?>"
+                data-usaha
+                data-kategori="<?= e($u['kunci']) ?>"
+                data-cari="<?= e(mb_strtolower($u['nama'] . ' ' . $u['pemilik'] . ' ' . $u['kategori'] . ' ' . $u['deskripsi'] . ' ' . $u['alamat'])) ?>"
+                data-naik
+                style="--d: <?= $i % 3 ?>; background: <?= e($u['warna']) ?>;"
+            >
                 <div>
-                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Wirausaha Komunitas</span>
-                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1" id="judul-umkm">
-                        Direktori UMKM & Usaha Mikro Warga
-                    </h2>
-                    <p class="text-xs sm:text-sm text-gray-400 mt-1">
-                        Dukung usaha tetangga dan belanja produk olahan asli Desa Marga Mulya.
-                    </p>
+                    <div class="aspect-[16/10] bg-white/55 relative overflow-hidden flex items-center justify-center">
+                        <?php if ($u['gambar'] !== ''): ?>
+                        <img src="<?= e(media($u['gambar'])) ?>" alt="<?= e($u['nama']) ?>" class="w-full h-full object-cover" loading="lazy" onerror="this.style.display='none'">
+                        <?php else: ?>
+                        <svg class="w-28 h-28" viewBox="0 0 240 240" aria-hidden="true"><use href="#ua-<?= e($u['jenis']) ?>"/></svg>
+                        <?php endif; ?>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#14301F] text-xs sm:text-sm font-semibold" style="color: #FFFFFF !important;">
+                            <?= e($u['kategori']) ?>
+                        </span>
+                    </div>
+
+                    <div class="p-5 sm:p-6 flex flex-col gap-1.5">
+                        <h2 class="mm-serif text-[1.4rem] sm:text-[1.55rem] text-[#14301F] leading-snug"><?= e($u['nama']) ?></h2>
+                        <p class="text-[15px] font-semibold text-[#1E5635]"><?= e($u['pemilik']) ?><?= $u['alamat'] !== '' ? ' · ' . e($u['alamat']) : '' ?></p>
+                        <?php if ($u['harga'] !== ''): ?><p class="text-base font-bold text-[#14301F] mt-0.5"><?= e($u['harga']) ?></p><?php endif; ?>
+                        <p class="text-[15px] text-[#22362A] leading-relaxed mt-1"><?= e($u['deskripsi']) ?></p>
+                    </div>
+                </div>
+
+                <div class="p-5 pt-0">
+                    <a class="mm-btn mm-btn--gelap w-full min-h-[48px] justify-center text-base" href="<?= e($u['url']) ?>"<?= $u['luar'] ? ' target="_blank" rel="noopener noreferrer"' : '' ?> data-magnet>
+                        <?= e($u['aksi']) ?>
+                        <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                </div>
+            </article>
+            <?php endforeach; ?>
+        </div>
+        <p id="umkm-kosong" class="hidden mt-5 p-4 rounded-2xl bg-[#FFF8E6] border border-[#E0A526]/40 text-[#14301F] text-base font-medium text-center">
+            Usaha yang Anda cari tidak ditemukan. Coba kata kunci lain atau pilih <strong>Semua</strong>.
+        </p>
+        <?php else: ?>
+        <p class="mm-p text-base">Belum ada usaha yang terdaftar.</p>
+        <?php endif; ?>
+    </section>
+
+    <!-- ==================== PASAR DESA (ANIMASI TETAP ADA DI BAWAH) ==================== -->
+    <section class="lp" id="pasar" data-pasar style="--w: <?= $lebarDunia ?>px" aria-label="Animasi pasar desa">
+        <div class="lp__stick">
+            <div class="lp__kaca">
+                <div class="lp__gulir" data-lp-gulir>
+                    <?php require APP_ROOT . '/app/views/partials/pasar-desa.php'; ?>
+                </div>
+                <div class="lp__atas">
+                    <h2 class="lp__judul" data-split>Lapak-lapak usaha warga</h2>
+                    <p class="lp__ket">Gulir untuk berjalan menyusuri pasar. Ketuk sebuah lapak untuk melihat usahanya.</p>
+                </div>
+                <div class="lp__bawah" aria-hidden="true">
+                    <span class="lp__hitung"><b data-lp-hitung>0</b> dari <?= $jumlahLapak ?> lapak dibuka</span>
+                    <span class="lp__bar"><i data-lp-bar></i></span>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <!-- Grid UMKM Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                <?php foreach ($umkm as $u): ?>
-                    <article class="glass-panel glass-panel-hover rounded-3xl p-6 sm:p-7 border border-white/10 flex flex-col justify-between gap-6 group">
-                        <div class="flex flex-col gap-3">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="badge-pill border-white/15 text-gray-300 text-[10px]">
-                                    <?= e($u['kategori']) ?>
-                                </span>
-                                <?php if ($u['unggulan']): ?>
-                                    <span class="px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-300 border border-gold-500/30 text-[10px] font-bold uppercase tracking-wider">
-                                        Unggulan
-                                    </span>
-                                <?php endif; ?>
-                            </div>
-
-                            <h3 class="font-display text-lg sm:text-xl font-bold text-white group-hover:text-emerald-400 transition-colors mt-1">
-                                <?= e($u['nama']) ?>
-                            </h3>
-
-                            <div class="text-xs text-emerald-400 font-medium">
-                                Pengelola: <?= e($u['pemilik']) ?>
-                            </div>
-
-                            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed line-clamp-3">
-                                <?= e($u['deskripsi']) ?>
-                            </p>
-                        </div>
-
-                        <div class="pt-4 border-t border-white/10 flex items-center justify-between">
-                            <div class="text-xs text-gray-400 font-display">
-                                <?= e($u['harga'] ?: 'Harga Terjangkau') ?>
-                            </div>
-                            <?php if ($u['kontak']): ?>
-                                <a
-                                    href="https://wa.me/<?= e(preg_replace('/[^0-9]/', '', $u['kontak'])) ?>"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-600/30 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/40 text-xs font-semibold transition-all"
-                                >
-                                    <span>Pesan via WA</span>
-                                    <span>&rarr;</span>
-                                </a>
-                            <?php endif; ?>
-                        </div>
-                    </article>
-                <?php endforeach; ?>
+    <!-- ==================== AJAKAN MENDAFTAR ==================== -->
+    <section class="us-ajak" aria-labelledby="judul-ajak">
+        <div class="us-ajak__kotak">
+            <div class="us-ajak__jalan" aria-hidden="true">
+                <div class="us-ajak__lajur"><span>Hasil tani</span><span>Olahan</span><span>Kerajinan</span><span>Minuman</span><span>Jasa</span><span>Kuliner</span><span>Hasil tani</span><span>Olahan</span><span>Kerajinan</span><span>Minuman</span><span>Jasa</span><span>Kuliner</span></div>
             </div>
-        </section>
+            <div class="us-ajak__isi">
+                <h2 class="dt-h2" id="judul-ajak" data-split>Punya usaha di Marga Mulya?</h2>
+                <p class="mm-p" data-naik>Kirim pesan ke petugas desa untuk menanyakan cara menampilkan usahamu di halaman ini. Lapak kosong di pasar tadi menunggumu.</p>
+                <div class="us-ajak__aksi" data-naik>
+                    <button type="button" class="mm-btn mm-btn--terang min-h-[48px] text-base" onclick="openContactModal()" data-magnet>Tulis pesan ke petugas</button>
+                    <a class="mm-btn mm-btn--kaca min-h-[48px] text-base" href="<?= url('/kontak') ?>" data-magnet>Halaman kontak</a>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var inputCari = document.getElementById('umkm-cari');
+    var cards = Array.prototype.slice.call(document.querySelectorAll('[data-usaha]'));
+    var kosong = document.getElementById('umkm-kosong');
+    if (!inputCari || !cards.length) return;
+
+    inputCari.addEventListener('input', function () {
+        var q = inputCari.value.trim().toLowerCase();
+        var tampil = 0;
+        cards.forEach(function (c) {
+            var cocok = !q || (c.getAttribute('data-cari') || '').indexOf(q) !== -1;
+            c.style.display = cocok ? '' : 'none';
+            if (cocok) tampil++;
+        });
+        if (kosong) kosong.classList.toggle('hidden', tampil > 0);
+    });
+});
+</script>

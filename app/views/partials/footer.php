@@ -17,7 +17,7 @@ $koordinat  = pengaturan('koordinat', '-6.0345, 106.5258');
         <div class="hd-kaki__grid">
             <div>
                 <a href="<?= url('/') ?>" class="hd-kaki__merek">
-                    <?= hd_kuntul('hd-kaki__kuntul') ?>
+                    <svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#F4B836"/><path d="M16 27V11" stroke="#1F3B2D" stroke-width="2.4" stroke-linecap="round"/><path d="M16 11c-4 0-5-3-5-6 4 0 5 3 5 6zM16 11c4 0 5-3 5-6-4 0-5 3-5 6zM16 18c-4 0-5-3-5-6 4 0 5 3 5 6zM16 18c4 0 5-3 5-6-4 0-5 3-5 6z" fill="#2F7A48"/></svg>
                     <span><b>Marga Mulya</b><small>Kecamatan <?= e($kecamatan) ?>, <?= e($kabupaten) ?></small></span>
                 </a>
                 <p>Situs resmi Pemerintah <?= e($namaDesa) ?>. Tempat mencari kabar, data, dan layanan untuk warga desa.</p>

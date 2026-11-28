@@ -54,9 +54,9 @@ switch (true) {
             'potensi'  => semua_potensi(),
             'kabar'    => semua_berita(8),
             'agenda'   => agenda_mendatang(4),
-            'galeri'   => array_slice(semua_galeri(), 0, 10),
+            'galeri'   => array_slice(semua_galeri(), 0, 4),
             'kartu'    => semua_kartu(),
-        ], 200, ['deskripsi' => 'Situs resmi Desa Marga Mulya, Kecamatan Mauk, Kabupaten Tangerang, Banten. Data desa, layanan surat, kabar, dan potensi warga.']);
+        ], 200, ['deskripsi' => 'Situs resmi Desa Marga Mulya, Kecamatan Marga Sekampung, Lampung Timur. Data desa, layanan surat, kabar, dan potensi warga.']);
         break;
 
     case $jalur === '/profil':

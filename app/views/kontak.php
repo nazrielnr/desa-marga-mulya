@@ -1,154 +1,256 @@
 <?php
 /** @var string|null $galat */
 /** @var array $lama */
-$terkirim = isset($_GET['terkirim']) && $_GET['terkirim'] === '1';
+$terkirim   = isset($_GET['terkirim']) && $_GET['terkirim'] === '1';
+$alamat     = pengaturan('alamat', 'Jl. Raya Tanjung Kait, Kampung Bebulak');
+$kecamatan  = pengaturan('kecamatan', 'Mauk');
+$kabupaten  = pengaturan('kabupaten', 'Tangerang');
+$kodePos    = pengaturan('kode_pos', '15530');
+$jamLayanan = pengaturan('jam_layanan', 'Senin–Jumat, jam kerja');
+$email      = pengaturan('email', '');
+$whatsapp   = pengaturan('whatsapp', '');
+$koordinat  = pengaturan('koordinat', '-6.0345, 106.5258');
 ?>
 
-<div class="w-full px-4 sm:px-8 py-8 sm:py-16">
-    <div class="max-w-[1360px] mx-auto flex flex-col gap-12 sm:gap-20">
+<style>
+body.hal-kontak {
+  background: var(--mm-kabut);
+  color: var(--mm-ink);
+}
+.ktk-wrap {
+  padding-bottom: clamp(4rem, 8vw, 6.5rem);
+}
+.ktk-label {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .35rem .85rem;
+  border-radius: 999px;
+  background: rgba(46, 125, 79, .1);
+  color: var(--mm-padi-gelap);
+  font: 600 .78rem/1 var(--mm-sans);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.ktk-kartu {
+  background: var(--mm-kertas);
+  border: 1px solid var(--mm-garis);
+  border-radius: 28px;
+  padding: clamp(1.35rem, 3vw, 2.2rem);
+  transition: transform .4s var(--mm-ease), box-shadow .4s var(--mm-ease), border-color .3s;
+}
+.ktk-kartu:hover {
+  border-color: rgba(20, 48, 31, .24);
+  box-shadow: 0 22px 44px -26px rgba(20, 48, 31, .24);
+}
+.ktk-kartu--gelap {
+  background: var(--mm-ink);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, .12);
+}
+.ktk-kartu--gelap .ktk-putih { color: #FFFFFF !important; }
+.ktk-kartu--gelap .ktk-redup { color: rgba(255, 255, 255, .78) !important; }
+.ktk-input {
+  width: 100%;
+  background: var(--mm-kabut);
+  border: 1px solid rgba(20, 48, 31, .16);
+  border-radius: 16px;
+  padding: .85rem 1.1rem;
+  font-size: .92rem;
+  color: var(--mm-ink);
+  transition: border-color .25s, background-color .25s, box-shadow .25s;
+}
+.ktk-input:focus {
+  outline: none;
+  background: #FFFFFF;
+  border-color: var(--mm-padi);
+  box-shadow: 0 0 0 3px rgba(46, 125, 79, .12);
+}
+.ktk-topik-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: .42rem .9rem;
+  border-radius: 999px;
+  background: var(--mm-kabut);
+  border: 1px solid rgba(20, 48, 31, .16);
+  color: var(--mm-ink2);
+  font: 600 .78rem/1 var(--mm-sans);
+  cursor: pointer;
+  transition: all .22s var(--mm-ease);
+}
+.ktk-topik-chip:hover,
+.ktk-topik-chip.is-aktif {
+  background: var(--mm-ink);
+  border-color: var(--mm-ink);
+  color: #FFFFFF !important;
+}
+</style>
 
-        <!-- ==================== HEADER HALAMAN ==================== -->
-        <header class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-white/10">
-            <div class="max-w-3xl flex flex-col gap-4">
-                <div class="badge-pill border-emerald-500/30 text-emerald-300 w-fit">
-                    Kanal Pengaduan & Aspirasi Warga
-                </div>
-                <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-                    Hubungi & Sampaikan <span class="text-gradient-emerald">Aspirasi Anda.</span>
+<div class="ktk-wrap px-4 sm:px-8 pt-4 sm:pt-8">
+    <div class="mm-wadah flex flex-col gap-12 sm:gap-16">
+
+        <!-- ==================== 1. HEADER EDITORIAL KONTAK ==================== -->
+        <header class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pb-8 border-b border-[#14301F]/12">
+            <div class="lg:col-span-8 flex flex-col gap-4">
+                <span class="ktk-label w-fit" data-naik>
+                    <span class="w-2 h-2 rounded-full bg-[#2E7D4F]"></span>
+                    Kanal Aspirasi, Kerja Sama &amp; Layanan
+                </span>
+
+                <h1 class="mm-serif text-[clamp(2.2rem,5vw,4rem)] leading-[1.06] text-[#14301F]" data-split>
+                    Hubungi Pemerintah Desa Marga Mulya.
                 </h1>
-                <p class="text-base sm:text-lg text-gray-300 leading-relaxed">
-                    Kami membuka ruang seluas-luasnya bagi masyarakat untuk menyampaikan usulan pembangunan, pertanyaan persyaratan surat, serta laporan sarana prasarana desa.
+
+                <p class="mm-p mm-scrub text-[1.05rem] sm:text-[1.12rem]" data-scrub>
+                    Sampaikan pertanyaan seputar layanan surat, usulan pembangunan, pendaftaran UMKM warga, maupun penjajakan kerja sama langsung ke sekretariat desa.
                 </p>
             </div>
 
-            <div class="shrink-0 flex lg:flex-col items-start lg:items-end gap-2 glass-panel p-5 rounded-3xl border border-white/10">
-                <div class="font-display text-xl sm:text-2xl font-bold text-white">
-                    Jam Pelayanan Kantor
-                </div>
-                <div class="text-xs text-emerald-400 font-semibold">
-                    <?= e(pengaturan('jam_layanan')) ?>
+            <div class="lg:col-span-4" data-naik style="--d: 1">
+                <div class="ktk-kartu ktk-kartu--gelap flex flex-col gap-3">
+                    <span class="inline-block w-fit px-3 py-1 rounded-full bg-[#F2B544] text-[#14301F] text-[11px] font-bold uppercase tracking-wider">
+                        Jam Pelayanan
+                    </span>
+                    <div class="mm-serif ktk-putih text-[1.45rem] leading-snug">
+                        <?= e($jamLayanan) ?>
+                    </div>
+                    <p class="text-[12.5px] ktk-redup pt-2 border-t border-white/15">
+                        Kantor Desa Marga Mulya · Kec. <?= e($kecamatan) ?>, Kab. <?= e($kabupaten) ?>
+                    </p>
                 </div>
             </div>
         </header>
 
-        <!-- ==================== DUA KOLOM: KONTAK & FORMULIR ==================== -->
-        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <!-- ==================== 2. DUA KOLOM: INFO KANTOR & FORMULIR ==================== -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
-            <!-- Left: Kontak Informasi & Fasilitas Balai Desa -->
-            <div class="lg:col-span-5 flex flex-col gap-6">
-                <div>
-                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Informasi Lokasi</span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
-                        Kantor Kepala Desa
-                    </h2>
-                </div>
-
-                <div class="flex flex-col gap-4">
-                    <div class="glass-panel rounded-2xl p-5 border border-white/10 flex items-start gap-4">
-                        <span class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center shrink-0 mt-0.5">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        </span>
-                        <div>
-                            <span class="text-xs text-gray-400 block font-medium">Alamat Kantor</span>
-                            <span class="font-display text-sm sm:text-base font-semibold text-white block mt-0.5 leading-snug">
-                                <?= e(pengaturan('alamat')) ?><br>
-                                Kec. <?= e(pengaturan('kecamatan')) ?>, Kab. <?= e(pengaturan('kabupaten')) ?> <?= e(pengaturan('kode_pos')) ?>
-                            </span>
-                        </div>
+            <!-- Kolom Kiri: Info & Foto Kantor Desa -->
+            <div class="lg:col-span-5 flex flex-col gap-5">
+                <div class="ktk-kartu !p-0 overflow-hidden" data-naik>
+                    <div class="mm-foto aspect-[16/10]" data-tirai>
+                        <img
+                            src="<?= url('assets/foto/kantor-desa-marga-mulya.jpg') ?>"
+                            alt="Kantor Desa Marga Mulya"
+                            onerror="this.src='<?= url('assets/img/og.svg') ?>'"
+                        >
                     </div>
-
-                    <div class="glass-panel rounded-2xl p-5 border border-white/10 flex items-start gap-4">
-                        <span class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center shrink-0 mt-0.5">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        </span>
+                    <div class="p-6 flex flex-col gap-4">
                         <div>
-                            <span class="text-xs text-gray-400 block font-medium">Waktu Operasional Pelayanan</span>
-                            <span class="font-display text-sm sm:text-base font-semibold text-white block mt-0.5">
-                                <?= e(pengaturan('jam_layanan')) ?>
-                            </span>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-[#2E7D4F]">Kantor Kepala Desa</span>
+                            <h2 class="mm-serif text-[1.4rem] text-[#14301F] mt-0.5">Balai Desa Marga Mulya</h2>
                         </div>
-                    </div>
 
-                    <?php if (pengaturan('email') !== ''): ?>
-                        <div class="glass-panel rounded-2xl p-5 border border-white/10 flex items-start gap-4">
-                            <span class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center shrink-0 mt-0.5">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                            </span>
-                            <div>
-                                <span class="text-xs text-gray-400 block font-medium">Surel Resmi</span>
-                                <a href="mailto:<?= e(pengaturan('email')) ?>" class="font-display text-sm sm:text-base font-semibold text-emerald-400 hover:underline block mt-0.5">
-                                    <?= e(pengaturan('email')) ?>
-                                </a>
+                        <div class="flex flex-col gap-3 text-[13.5px] text-[#3E5446]">
+                            <div class="flex items-start gap-3">
+                                <span class="w-8 h-8 rounded-xl bg-[#F2F6EA] text-[#14301F] flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>
+                                </span>
+                                <span><?= e($alamat) ?>, Kec. <?= e($kecamatan) ?>, Kab. <?= e($kabupaten) ?> <?= e($kodePos) ?></span>
                             </div>
-                        </div>
-                    <?php endif; ?>
-                </div>
 
-                <!-- Foto Gedung Balai Desa -->
-                <div class="rounded-3xl overflow-hidden glass-panel border border-white/10 relative h-60">
-                    <img 
-                        src="<?= url('assets/foto/kantor-desa-marga-mulya.jpg') ?>" 
-                        alt="Kantor Desa Marga Mulya" 
-                        class="w-full h-full object-cover"
-                        onerror="this.src='<?= url('assets/img/og.svg') ?>'"
-                    >
-                    <div class="absolute inset-0 bg-gradient-to-t from-dark-surface via-transparent to-transparent"></div>
-                    <span class="absolute bottom-4 left-4 text-xs font-semibold text-white bg-black/60 px-3 py-1 rounded-full backdrop-blur-md border border-white/20">
-                        Dokumentasi Resmi Kantor Desa
-                    </span>
+                            <?php if ($email !== ''): ?>
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-xl bg-[#F2F6EA] text-[#14301F] flex items-center justify-center shrink-0">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                    </span>
+                                    <a href="mailto:<?= e($email) ?>" class="font-semibold text-[#2E7D4F] hover:underline"><?= e($email) ?></a>
+                                </div>
+                            <?php endif; ?>
+                        </div>
+
+                        <div class="pt-3 border-t border-[#14301F]/10 flex flex-wrap gap-2.5">
+                            <a
+                                href="https://www.google.com/maps/search/?api=1&query=<?= urlencode($koordinat) ?>"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="mm-btn mm-btn--garis !min-h-[40px] !py-1.5 !px-4 !text-[12.5px]"
+                                data-magnet
+                            >
+                                Buka Google Maps &nearr;
+                            </a>
+                            <?php if ($whatsapp !== ''): ?>
+                                <a
+                                    href="https://wa.me/<?= e(preg_replace('/[^0-9]/', '', $whatsapp)) ?>"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="mm-btn mm-btn--gelap !min-h-[40px] !py-1.5 !px-4 !text-[12.5px]"
+                                    data-magnet
+                                >
+                                    WhatsApp Desa &nearr;
+                                </a>
+                            <?php endif; ?>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Right: Formulir Aspirasi & Aduan Warga -->
-            <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-10 border border-white/10 shadow-2xl relative">
+            <!-- Kolom Kanan: Formulir Aspirasi & Kerja Sama -->
+            <div class="lg:col-span-7 ktk-kartu" data-naik style="--d: 1">
+                <div class="mb-6">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-[#2E7D4F]">Formulir Resmi</span>
+                    <h2 class="mm-serif text-[1.6rem] sm:text-[1.9rem] text-[#14301F] mt-0.5">Kirim Pesan ke Kantor Desa</h2>
+                </div>
+
                 <?php if ($terkirim): ?>
-                    <div class="p-6 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-sm mb-6 flex items-start gap-3">
-                        <svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <div class="p-5 rounded-2xl bg-[#2E7D4F]/10 border border-[#2E7D4F]/30 text-[#14301F] text-[13.5px] mb-6 flex items-start gap-3">
+                        <svg class="w-5 h-5 text-[#2E7D4F] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                         <div>
-                            <strong class="font-bold block text-white">Pesan Anda Berhasil Terkirim!</strong>
-                            Terima kasih telah berpartisipasi membangun Desa Marga Mulya. Aspirasi Anda telah dicatat oleh sekretariat desa untuk ditindaklanjuti.
+                            <strong class="font-bold block">Pesan Anda Berhasil Terkirim!</strong>
+                            Terima kasih telah menghubungi Pemerintah Desa Marga Mulya. Pesan Anda telah dicatat untuk ditindaklanjuti.
                         </div>
                     </div>
                 <?php endif; ?>
 
                 <?php if ($galat): ?>
-                    <div class="p-4 rounded-2xl bg-red-500/20 border border-red-500/40 text-red-300 text-sm mb-6">
+                    <div class="p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-800 text-[13.5px] mb-6">
                         <?= e($galat) ?>
                     </div>
                 <?php endif; ?>
 
-                <form action="<?= url('/kontak/kirim') ?>" method="post" class="flex flex-col gap-5">
+                <!-- Pilihan Topik Cepat -->
+                <div class="mb-5">
+                    <span class="block text-[11.5px] font-semibold uppercase tracking-wider text-[#66796D] mb-2">Pilih Topik Cepat (Opsional):</span>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" class="ktk-topik-chip" data-topik="Pertanyaan Syarat Layanan Surat">Layanan Surat</button>
+                        <button type="button" class="ktk-topik-chip" data-topik="Pendaftaran & Promosi UMKM Warga">Daftar UMKM</button>
+                        <button type="button" class="ktk-topik-chip" data-topik="Penjajakan Kerja Sama & Kemitraan Desa">Kerja Sama</button>
+                        <button type="button" class="ktk-topik-chip" data-topik="Usulan & Aspirasi Pembangunan Desa">Aspirasi Warga</button>
+                    </div>
+                </div>
+
+                <form action="<?= url('/kontak/kirim') ?>" method="post" class="flex flex-col gap-4">
                     <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
                     <div style="position:absolute;left:-9999px;opacity:0"><input type="text" name="jebakan" tabindex="-1" autocomplete="off"></div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Nama Lengkap Pemohon / Warga</label>
-                        <input type="text" name="nama" required value="<?= e($lama['nama'] ?? '') ?>" class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3 text-sm text-white focus:outline-none focus:border-emerald-500 transition-colors">
+                        <label for="ktk-nama" class="block text-[12px] font-semibold text-[#3E5446] uppercase tracking-wider mb-1.5">Nama Lengkap</label>
+                        <input id="ktk-nama" type="text" name="nama" required value="<?= e($lama['nama'] ?? '') ?>" placeholder="Nama Anda atau Instansi" class="ktk-input">
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Nomor Telepon / WhatsApp</label>
-                            <input type="tel" name="telepon" value="<?= e($lama['telepon'] ?? '') ?>" placeholder="08xxxxxxxxxx" class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3 text-sm text-white focus:outline-none focus:border-emerald-500 transition-colors">
+                            <label for="ktk-telp" class="block text-[12px] font-semibold text-[#3E5446] uppercase tracking-wider mb-1.5">Nomor Telepon / WhatsApp</label>
+                            <input id="ktk-telp" type="tel" name="telepon" value="<?= e($lama['telepon'] ?? '') ?>" placeholder="08xxxxxxxxxx" class="ktk-input">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Alamat Surel (Opsional)</label>
-                            <input type="email" name="email" value="<?= e($lama['email'] ?? '') ?>" placeholder="nama@email.com" class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3 text-sm text-white focus:outline-none focus:border-emerald-500 transition-colors">
+                            <label for="ktk-email" class="block text-[12px] font-semibold text-[#3E5446] uppercase tracking-wider mb-1.5">Alamat Surel (Opsional)</label>
+                            <input id="ktk-email" type="email" name="email" value="<?= e($lama['email'] ?? '') ?>" placeholder="nama@email.com" class="ktk-input">
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Perihal / Kategori Aspirasi</label>
-                        <input type="text" name="subjek" required value="<?= e($lama['subjek'] ?? '') ?>" placeholder="Contoh: Usulan Perbaikan Gorong-gorong RW 02" class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3 text-sm text-white focus:outline-none focus:border-emerald-500 transition-colors">
+                        <label for="ktk-subjek" class="block text-[12px] font-semibold text-[#3E5446] uppercase tracking-wider mb-1.5">Perihal / Subjek</label>
+                        <input id="ktk-subjek" type="text" name="subjek" required value="<?= e($lama['subjek'] ?? '') ?>" placeholder="Contoh: Pendaftaran UMKM Warga / Kerja Sama" class="ktk-input">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Rincian Pesan atau Laporan</label>
-                        <textarea name="isi" rows="5" required placeholder="Tuliskan keterangan lengkap, lokasi, atau pertanyaan Anda..." class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3 text-sm text-white focus:outline-none focus:border-emerald-500 transition-colors resize-none"><?= e($lama['isi'] ?? '') ?></textarea>
+                        <label for="ktk-isi" class="block text-[12px] font-semibold text-[#3E5446] uppercase tracking-wider mb-1.5">Rincian Pesan</label>
+                        <textarea id="ktk-isi" name="isi" rows="4" required placeholder="Tuliskan pertanyaan, detail produk UMKM, atau maksud kerja sama Anda..." class="ktk-input resize-none"><?= e($lama['isi'] ?? '') ?></textarea>
                     </div>
 
-                    <button type="submit" class="bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white rounded-full py-4 text-sm font-bold tracking-wide transition-all shadow-xl hover:shadow-emerald-600/30 cursor-pointer mt-2">
-                        Kirim Pesan Resmi ke Kantor Desa &rarr;
+                    <button type="submit" class="mm-btn mm-btn--gelap w-full sm:w-fit mt-2" data-magnet>
+                        Kirim Pesan Resmi
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
                     </button>
                 </form>
             </div>
@@ -157,3 +259,20 @@ $terkirim = isset($_GET['terkirim']) && $_GET['terkirim'] === '1';
 
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var chips = document.querySelectorAll('.ktk-topik-chip');
+    var inputSubjek = document.getElementById('ktk-subjek');
+    if (!chips.length || !inputSubjek) return;
+
+    chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+            chips.forEach(function (c) { c.classList.remove('is-aktif'); });
+            chip.classList.add('is-aktif');
+            inputSubjek.value = chip.getAttribute('data-topik') || '';
+            inputSubjek.focus();
+        });
+    });
+});
+</script>

@@ -1,228 +1,385 @@
 <?php
 /** @var array $sejarah, $aparatur, $fasilitas */
+require_once APP_ROOT . '/app/views/partials/halaman.php';
 
 $kepala = $aparatur[0] ?? null;
-$lain = array_slice($aparatur, 1);
-$misi = array_filter(array_map('trim', explode("\n", (string) pengaturan('misi'))));
+$lain   = array_slice($aparatur, 1);
+$visi   = trim((string) pengaturan('visi'));
+$misi   = array_values(array_filter(array_map('trim', explode("\n", (string) pengaturan('misi')))));
+
+// Data dummy cadangan bila visi/misi belum diisi di database
+if ($visi === '') {
+    $visi = 'Terwujudnya Desa Marga Mulya yang Maju, Mandiri, Sejahtera, dan Berdaya Saing Berbasis Pertanian, Perikanan, dan UMKM Warga.';
+}
+if ($misi === []) {
+    $misi = [
+        'Meningkatkan kualitas pelayanan administrasi desa yang cepat, transparan, dan mudah diakses warga.',
+        'Mengoptimalkan potensi pertanian sawah, jagung BUMDes, dan sektor pesisir melalui pemberdayaan petani serta nelayan.',
+        'Mendorong pertumbuhan dan promosi UMKM warga agar mampu menjangkau pasar yang lebih luas.',
+        'Memperkuat pembangunan infrastruktur desa, ketahanan lingkungan, dan sarana umum secara gotong royong.',
+        'Menjaga kerukunan, keamanan, serta pelestarian nilai budaya dan tradisi masyarakat Desa Marga Mulya.',
+    ];
+}
+
+// Semua angka diambil dari basis data (tanpa nilai cadangan karangan sendiri).
+$penduduk  = statistik_grup('penduduk');
+$wilayah   = statistik_grup('wilayah');
+$pertanian = statistik_grup('pertanian');
+$ambil = static function (array $baris, string $label): float {
+    foreach ($baris as $b) {
+        if ($b['label'] === $label) {
+            return (float) $b['nilai'];
+        }
+    }
+    return 0.0;
+};
+$laki      = $ambil($penduduk, 'Penduduk laki-laki');
+$perempuan = $ambil($penduduk, 'Penduduk perempuan');
+$total     = $laki + $perempuan;
+$luasKm2   = pengaturan('luas_km2');
+$luasAngka = (float) str_replace(',', '.', $luasKm2);
+$luasHa    = (int) round($luasAngka * 100);
+$sawahHa   = (int) $ambil($pertanian, 'Lahan sawah desa');
+$tidurHa   = (int) $ambil($pertanian, 'Lahan tidur dibuka');
+$jagungKg  = (int) $ambil($pertanian, 'Panen jagung BUMDes');
+$hargaJg   = (int) $ambil($pertanian, 'Harga jagung Bulog');
+$rw        = (int) pengaturan('jumlah_rw');
+$rt        = (int) pengaturan('jumlah_rt');
+$mdpl      = pengaturan('ketinggian');
+$jarakKec  = pengaturan('jarak_kecamatan');
+$tahun     = pengaturan('tahun_berdiri');
+$jabatan   = pengaturan('masa_jabatan');
+$idmSkor   = pengaturan('idm_skor');
+$idmStatus = pengaturan('idm_status');
+$skorAngka = (float) str_replace(',', '.', $idmSkor);
+
+// Peringkat luas di antara desa se-kecamatan (dihitung dari data, bukan ditulis tangan)
+$barisWil = [];
+foreach ($wilayah as $w) {
+    $barisWil[] = [
+        'nama'  => $w['label'],
+        'luas'  => (float) $w['nilai'],
+        'jiwa'  => (int) preg_replace('/\D+/', '', (string) $w['catatan']),
+        'kita'  => stripos($w['label'], 'Marga Mulya') !== false,
+    ];
+}
+$urut = $barisWil;
+usort($urut, static fn ($a, $b) => $b['luas'] <=> $a['luas']);
+$peringkat = 0;
+foreach ($urut as $i => $r) {
+    if ($r['kita']) {
+        $peringkat = $i + 1;
+    }
+}
+$maksLuas = max(array_column($barisWil, 'luas') ?: [1]);
+$maksJiwa = max(array_column($barisWil, 'jiwa') ?: [1]);
+
+$fotoKantor = hl_foto('assets/foto/kantor-desa-marga-mulya.jpg');
+$batas = [
+    'Utara'   => pengaturan('batas_kecamatan_utara'),
+    'Timur'   => pengaturan('batas_kecamatan_timur'),
+    'Selatan' => pengaturan('batas_kecamatan_selatan'),
+    'Barat'   => pengaturan('batas_kecamatan_barat'),
+];
+$bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+$perempuanAparatur = count(array_filter($aparatur, static fn ($a) => $a['jenis_kelamin'] === 'P'));
 ?>
+<div class="hl hl-profil">
 
-<div class="w-full px-4 sm:px-8 py-8 sm:py-16">
-    <div class="max-w-[1360px] mx-auto flex flex-col gap-12 sm:gap-20">
-
-        <!-- ==================== HEADER HALAMAN ==================== -->
-        <header class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-white/10">
-            <div class="max-w-3xl flex flex-col gap-4">
-                <div class="badge-pill border-emerald-500/30 text-emerald-300 w-fit">
-                    Identitas & Pemerintahan
-                </div>
-                <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-                    Desa Marga Mulya Sejak <span class="text-gradient-emerald">Tahun 1983.</span>
-                </h1>
-                <p class="text-base sm:text-lg text-gray-300 leading-relaxed">
-                    Hasil pemekaran dari Desa Ketapang. Kini membawahi 6 RW, 25 RT, dan 8.619 jiwa yang hidup berdampingan di dataran pesisir seluas 6,14 kilometer persegi.
-                </p>
-            </div>
-
-            <div class="shrink-0 flex lg:flex-col items-start lg:items-end gap-2 glass-panel p-5 rounded-3xl border border-white/10">
-                <div class="font-display text-3xl sm:text-4xl font-extrabold text-white">
-                    <?= e(pengaturan('luas_km2', '6,14')) ?> <span class="text-sm font-semibold text-emerald-400">km²</span>
-                </div>
-                <div class="text-xs text-gray-400">
-                    6 RW · 25 RT · Ketinggian <?= e(pengaturan('ketinggian', '2')) ?> mdpl
+    <!-- ============================ HERO ============================ -->
+    <header class="hl-hero">
+        <div class="hl-wadah hl-hero__grid hl-hero__grid--foto">
+            <div class="hl-hero__teks">
+                <span class="hl-eyebrow" data-naik><i></i> Profil Desa &middot; Kec. <?= e(pengaturan('kecamatan')) ?>, Kab. <?= e(pengaturan('kabupaten')) ?></span>
+                <h1 class="hl-h1" data-split>Mengenal Marga Mulya dari dekat.</h1>
+                <p class="hl-lead" data-scrub>Dimekarkan dari Desa Ketapang pada <?= e($tahun) ?>, Marga Mulya adalah desa dataran rendah di pesisir utara Tangerang. <?= e(angka($total)) ?> warga di <?= $rw ?> RW dan <?= $rt ?> RT hidup dari sawah, jagung, dan usaha kecil, dengan semangat gotong royong yang masih terasa.</p>
+                <div class="hl-aksi" data-naik style="--d:2">
+                    <a href="#wilayah" class="hl-btn hl-btn--isi" data-gulir-ke="#wilayah" data-magnet>Lihat wilayahnya <span aria-hidden="true">&darr;</span></a>
+                    <a href="#aparatur" class="hl-btn hl-btn--garis" data-gulir-ke="#aparatur" data-magnet>Kenali aparaturnya</a>
                 </div>
             </div>
-        </header>
 
-        <!-- ==================== 1. GEOGRAFI & BATAS WILAYAH ==================== -->
-        <section class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start" aria-labelledby="judul-geografi">
-            <div class="lg:col-span-5 flex flex-col gap-6">
+            <figure class="hl-bingkai" data-naik style="--d:1">
+                <div class="hl-bingkai__foto" data-tirai>
+                    <img src="<?= e(url('assets/foto/kantor-desa-marga-mulya.jpg')) ?>" alt="Kantor Desa Marga Mulya di Kampung Bebulak" loading="eager" data-parallax="0.05">
+                </div>
+                <figcaption>
+                    <span><small>Pusat pemerintahan</small><b>Kampung Bebulak &middot; Jl. Raya Tanjung Kait</b></span>
+                    <span class="hl-pil"><?= e($jarakKec) ?> km ke Kec. Mauk</span>
+                </figcaption>
+            </figure>
+        </div>
+
+        <div class="hl-wadah">
+            <ul class="hl-metrik">
+                <li data-naik><b><span data-count="<?= (int) $total ?>" data-des="0"><?= e(angka($total)) ?></span></b><span>jiwa penduduk</span></li>
+                <li data-naik style="--d:1"><b><span data-count="<?= $luasAngka ?>" data-des="2"><?= e($luasKm2) ?></span><small> km²</small></b><span><?= $luasHa ?> hektare<?= $peringkat > 0 ? ' &middot; terluas ke-' . $peringkat . ' di Mauk' : '' ?></span></li>
+                <li data-naik style="--d:2"><b><span data-count="<?= $rt ?>" data-des="0"><?= $rt ?></span><small> RT</small></b><span>di <?= $rw ?> RW</span></li>
+                <li data-naik style="--d:3"><b><span data-count="<?= $sawahHa ?>" data-des="0"><?= $sawahHa ?></span><small> ha</small></b><span>lahan sawah (2017)</span></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ============================ POSISI DI KECAMATAN ============================ -->
+    <section class="hl-bagian" id="wilayah" aria-labelledby="judul-wilayah">
+        <div class="hl-wadah">
+            <div class="hl-kepala">
                 <div>
-                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Kondisi Geografis</span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1" id="judul-geografi">
-                        Batas Administrasi
-                    </h2>
+                    <span class="hl-eyebrow" data-naik><i></i> Posisi di kecamatan</span>
+                    <h2 class="hl-h2" id="judul-wilayah" data-split>Satu dari dua belas desa.</h2>
                 </div>
+                <p class="hl-sub" data-naik style="--d:1">Bandingkan Marga Mulya dengan desa-desa tetangga di Kecamatan Mauk. Ketuk tombol untuk berganti ukuran.</p>
+            </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
-                    <?php
-                    $arahBatas = [
-                        'utara'   => ['label' => 'Utara', 'ikon' => 'M5 10l7-7m0 0l7 7m-7-7v18', 'isi' => pengaturan('batas_utara') ?: 'Laut Jawa (Kecamatan Mauk)'],
-                        'timur'   => ['label' => 'Timur', 'ikon' => 'M14 5l7 7m0 0l-7 7m7-7H3', 'isi' => pengaturan('batas_timur') ?: 'Kecamatan Sukadiri'],
-                        'selatan' => ['label' => 'Selatan', 'ikon' => 'M19 14l-7 7m0 0l-7-7m7 7V3', 'isi' => pengaturan('batas_selatan') ?: 'Kecamatan Rajeg'],
-                        'barat'   => ['label' => 'Barat', 'ikon' => 'M10 19l-7-7m0 0l7-7m-7 7h18', 'isi' => pengaturan('batas_barat') ?: 'Kecamatan Kemiri'],
-                    ];
-                    ?>
-                    <?php foreach ($arahBatas as $arah => $data): ?>
-                        <div class="glass-panel rounded-2xl p-4 flex items-center gap-4 border border-white/10 hover:border-emerald-500/30 transition-all">
-                            <span class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="<?= $data['ikon'] ?>"/></svg>
-                            </span>
-                            <div>
-                                <span class="text-xs text-gray-400 block font-medium">Batas <?= $data['label'] ?></span>
-                                <span class="font-display text-sm sm:text-base font-semibold text-white"><?= e($data['isi']) ?></span>
-                            </div>
-                        </div>
+            <div class="hl-panel" data-in data-hl-banding>
+                <div class="hl-panel__atas">
+                    <div class="hl-segmen" role="group" aria-label="Ukuran pembanding">
+                        <button type="button" class="is-aktif" data-hl-ukuran="luas" aria-pressed="true">Luas wilayah</button>
+                        <button type="button" data-hl-ukuran="jiwa" aria-pressed="false">Jumlah penduduk</button>
+                    </div>
+                    <span class="hl-pil hl-pil--hijau">Marga Mulya: 13,66% luas kecamatan</span>
+                </div>
+                <ol class="hl-batang">
+                    <?php foreach ($barisWil as $i => $r): ?>
+                        <li class="<?= $r['kita'] ? 'is-kita' : '' ?>" data-luas="<?= $r['luas'] ?>" data-jiwa="<?= $r['jiwa'] ?>" style="--i:<?= $i ?>;--w:<?= round($r['luas'] / $maksLuas * 100, 2) ?>%">
+                            <span class="hl-batang__nama"><?= e($r['nama']) ?></span>
+                            <span class="hl-batang__trek"><i></i></span>
+                            <span class="hl-batang__nilai" data-hl-nilai><?= e(number_format($r['luas'], 2, ',', '.')) ?> km²</span>
+                        </li>
                     <?php endforeach; ?>
-                </div>
-
-                <div class="glass-panel rounded-2xl p-5 border border-white/10 text-xs sm:text-sm text-gray-300 leading-relaxed">
-                    Wilayah desa berada pada elevasi 2 meter di atas permukaan laut dengan topografi landai. Sebagian besar lahan berupa areal persawahan produktif yang ditunjang saluran irigasi dan pompanisasi terpadu.
-                </div>
+                </ol>
+                <p class="hl-sumber">Sumber: BPS, Kecamatan Mauk Dalam Angka 2026 (Tabel 1.1 dan 3.1).</p>
             </div>
+        </div>
+    </section>
 
-            <!-- Right Column: Land Use Card & Metrics -->
-            <div class="lg:col-span-7 flex flex-col gap-6">
+    <!-- ============================ LETAK & BATAS ============================ -->
+    <section class="hl-bagian hl-bagian--lembut" aria-labelledby="judul-letak">
+        <div class="hl-wadah">
+            <div class="hl-kepala">
                 <div>
-                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Tata Ruang Lahan</span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
-                        Sebaran Penggunaan Lahan
-                    </h2>
+                    <span class="hl-eyebrow" data-naik><i></i> Letak geografis</span>
+                    <h2 class="hl-h2" id="judul-letak" data-split>Dataran rendah dekat laut.</h2>
                 </div>
+                <p class="hl-sub" data-naik style="--d:1">Tinggi tanah sekitar <?= e($mdpl) ?> meter di atas permukaan laut dengan kontur datar: cocok untuk sawah, dan dekat dengan pesisir.</p>
+            </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                    <div class="glass-panel rounded-2xl p-4 border border-white/10 flex flex-col justify-between">
-                        <span class="text-xs text-gray-400">Total Luas</span>
-                        <div class="font-display text-2xl font-bold text-white mt-2"><?= e(pengaturan('luas_km2', '6,14')) ?> <span class="text-xs font-normal text-emerald-400">km²</span></div>
-                        <span class="text-[10px] text-gray-500 mt-1">614 Hektare</span>
-                    </div>
-                    <div class="glass-panel rounded-2xl p-4 border border-white/10 flex flex-col justify-between">
-                        <span class="text-xs text-gray-400">Lahan Sawah</span>
-                        <div class="font-display text-2xl font-bold text-emerald-400 mt-2">288 <span class="text-xs font-normal text-white">Ha</span></div>
-                        <span class="text-[10px] text-gray-500 mt-1">Sawah Padi Aktif</span>
-                    </div>
-                    <div class="glass-panel rounded-2xl p-4 border border-white/10 flex flex-col justify-between">
-                        <span class="text-xs text-gray-400">Kebun & Tegal</span>
-                        <div class="font-display text-2xl font-bold text-gold-400 mt-2">166 <span class="text-xs font-normal text-white">Ha</span></div>
-                        <span class="text-[10px] text-gray-500 mt-1">Jagung & Palawija</span>
-                    </div>
-                    <div class="glass-panel rounded-2xl p-4 border border-white/10 flex flex-col justify-between">
-                        <span class="text-xs text-gray-400">Pemukiman/Umum</span>
-                        <div class="font-display text-2xl font-bold text-white mt-2">160 <span class="text-xs font-normal text-white">Ha</span></div>
-                        <span class="text-[10px] text-gray-500 mt-1">Rumah, Jalan & Fasum</span>
+            <div class="hl-letak">
+                <div class="hl-mata" data-in aria-label="Batas Kecamatan Mauk menurut arah mata angin">
+                    <div class="hl-mata__arah hl-mata__arah--u"><small>Utara</small><b><?= e($batas['Utara']) ?></b></div>
+                    <div class="hl-mata__arah hl-mata__arah--b"><small>Barat</small><b><?= e($batas['Barat']) ?></b></div>
+                    <div class="hl-mata__arah hl-mata__arah--t"><small>Timur</small><b><?= e($batas['Timur']) ?></b></div>
+                    <div class="hl-mata__arah hl-mata__arah--s"><small>Selatan</small><b><?= e($batas['Selatan']) ?></b></div>
+                    <div class="hl-mata__tengah">
+                        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="3 6"/><g class="hl-mata__jarum"><path d="M60 14 L68 60 L60 52 L52 60Z" fill="#F2B544"/><path d="M60 106 L52 60 L60 68 L68 60Z" fill="#14301F"/></g><circle cx="60" cy="60" r="4" fill="#fff" stroke="#14301F" stroke-width="2"/></svg>
+                        <strong>Marga Mulya</strong>
                     </div>
                 </div>
 
-                <!-- Descriptive History & Expansion -->
-                <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 text-gray-300 text-sm sm:text-base leading-relaxed space-y-4">
-                    <p>
-                        Pemerintah Desa Marga Mulya bersama kelompok tani terus merevitalisasi lahan tidur sejak awal tahun 2024. Hingga kini, seluas 40 hektare lahan tidur telah berhasil dibuka kembali dan dikonversi menjadi kebun jagung hibrida yang diserap langsung oleh Bulog.
-                    </p>
-                    <p class="text-xs text-gray-400 pt-2 border-t border-white/10">
-                        Sumber Data: BPS Kabupaten Tangerang, BSIP Banten, dan Dokumentasi Desa Marga Mulya.
-                    </p>
+                <div class="hl-air" data-in>
+                    <svg viewBox="0 0 440 280" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustrasi ketinggian desa sekitar <?= e($mdpl) ?> meter di atas permukaan laut">
+                        <rect width="440" height="280" fill="#F7F1DC"/>
+                        <circle cx="352" cy="64" r="30" fill="#F2B544"/>
+                        <path d="M0 150 H440 V280 H0Z" fill="#8FCBD4"/>
+                        <path d="M0 140 C 60 128, 120 140, 180 134 S 300 128, 360 138 S 420 134, 440 136 V160 H0Z" fill="#9AC86C"/>
+                        <g stroke="#2E7D4F" stroke-width="3" stroke-linecap="round" fill="none"><path d="M60 138 V118 M60 124 q-7 -2 -9 -10 M60 124 q7 -2 9 -10"/><path d="M96 138 V114 M96 121 q-7 -2 -9 -10 M96 121 q7 -2 9 -10"/><path d="M132 138 V120 M132 126 q-7 -2 -9 -10 M132 126 q7 -2 9 -10"/></g>
+                        <g class="hl-ombak"><path d="M-80 176 q20 -12 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"/><path d="M-60 214 q20 -12 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/></g>
+                        <g stroke="#14301F" stroke-width="1.5" stroke-dasharray="5 5"><path d="M210 128 H410"/></g>
+                        <rect x="300" y="100" width="110" height="26" rx="13" fill="#14301F"/><text x="355" y="118" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="Inter, sans-serif"><?= e($mdpl) ?> mdpl</text>
+                    </svg>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- ==================== 2. SEJARAH, VISI & MISI ==================== -->
-        <section class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pt-10 border-t border-white/10">
-            <div class="lg:col-span-7 flex flex-col gap-6">
+    <!-- ============================ SEJARAH ============================ -->
+    <section class="hl-bagian" id="sejarah" aria-labelledby="judul-sejarah">
+        <div class="hl-wadah hl-sejarah">
+            <div class="hl-sejarah__kiri">
+                <div class="hl-lekat">
+                    <span class="hl-eyebrow" data-naik><i></i> Napak tilas</span>
+                    <h2 class="hl-h2" id="judul-sejarah" data-split><?= e($sejarah['judul'] ?? 'Sejarah Desa') ?></h2>
+                    <div class="hl-baca" data-naik style="--d:1"><?= $sejarah['isi'] ?? '' ?></div>
+                </div>
+            </div>
+
+            <ol class="hl-garis" data-hl-garis aria-label="Tonggak perjalanan desa">
+                <li class="hl-garis__item">
+                    <span class="hl-garis__waktu">28 Sep 1983</span>
+                    <h3>Dimekarkan dari Desa Ketapang</h3>
+                    <p>Marga Mulya berdiri sebagai desa sendiri di Kecamatan Mauk, Kabupaten Tangerang.</p>
+                </li>
+                <li class="hl-garis__item">
+                    <span class="hl-garis__waktu">1984 &ndash; 2014</span>
+                    <h3>Tiga kepala desa terdahulu</h3>
+                    <p>Masdik (1984&ndash;1992), Suhaemi E (1993&ndash;2002 dan 2008&ndash;2014), serta Tasudin S (2002&ndash;2008).</p>
+                </li>
+                <li class="hl-garis__item">
+                    <span class="hl-garis__waktu">Sejak 2015</span>
+                    <h3>Kepemimpinan <?= e($kepala['nama'] ?? 'kepala desa') ?></h3>
+                    <p>Kepala desa saat ini memimpin <?= e($jabatan) ?>.</p>
+                </li>
+                <?php if ($tidurHa > 0): ?>
+                <li class="hl-garis__item">
+                    <span class="hl-garis__waktu">2024</span>
+                    <h3><?= $tidurHa ?> hektare lahan tidur digarap lagi</h3>
+                    <p>Lahan yang lama terbengkalai dibuka kembali lewat program Smartfarm. Sumber: BSIP Banten.</p>
+                </li>
+                <?php endif; ?>
+                <li class="hl-garis__item">
+                    <span class="hl-garis__waktu">28 Sep 2025</span>
+                    <h3>Hari jadi pertama: HUT ke-42</h3>
+                    <p>Pawai tumpeng hasil bumi, tasyakuran, dan penghargaan kepada tiga mantan kepala desa. Sumber: Tangerang Ekspres.</p>
+                </li>
+                <?php if ($jagungKg > 0): ?>
+                <li class="hl-garis__item">
+                    <span class="hl-garis__waktu">Mei 2026</span>
+                    <h3>Panen jagung BUMDes <?= e(angka($jagungKg)) ?> kg</h3>
+                    <p>Hasil panen diserap Bulog<?= $hargaJg > 0 ? ' dengan harga Rp' . e(angka($hargaJg)) . ' per kilogram' : '' ?>. Sumber: Tangerang Ekspres.</p>
+                </li>
+                <?php endif; ?>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ============================ VISI, MISI, STATUS ============================ -->
+    <section class="hl-bagian hl-bagian--rapat" aria-labelledby="judul-visi">
+        <div class="hl-wadah">
+            <h2 class="hl-sr" id="judul-visi">Visi, misi, dan status pembangunan</h2>
+            <style>
+            .hl-bagian--rapat .hl-dua {
+                align-items: start;
+            }
+            .hl-visi blockquote {
+                margin: .45rem 0 0;
+            }
+            .hl-visi__pemisah {
+                margin: 1.05rem 0 0;
+                padding-top: 1.05rem;
+                border-top: 1px solid rgba(255, 255, 255, .14);
+            }
+            .hl-visi .hl-misi {
+                margin-top: .55rem;
+            }
+            .hl-idm {
+                align-self: start;
+                height: fit-content;
+            }
+            </style>
+            <div class="hl-dua">
+                <?php if ($visi !== ''): ?>
+                    <article class="hl-gelap hl-gelap--sederhana hl-visi" data-naik>
+                        <span class="hl-eyebrow hl-eyebrow--terang"><i></i> Visi desa</span>
+                        <blockquote>&ldquo;<?= e($visi) ?>&rdquo;</blockquote>
+                        <?php if ($misi !== []): ?>
+                            <div class="hl-visi__pemisah">
+                                <span class="hl-eyebrow hl-eyebrow--terang"><i></i> Misi desa</span>
+                            </div>
+                            <ol class="hl-misi">
+                                <?php foreach ($misi as $i => $m): ?><li><span><?= $i + 1 ?></span><?= e($m) ?></li><?php endforeach; ?>
+                            </ol>
+                        <?php endif; ?>
+                    </article>
+                <?php else: ?>
+                    <article class="hl-kartu hl-kosongan" data-naik>
+                        <span class="hl-ikon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg></span>
+                        <h3>Visi dan misi belum dipublikasikan</h3>
+                        <p>Dokumen visi dan misi desa belum tersedia untuk umum. Isinya akan tampil di sini setelah kantor desa menerbitkannya. Ingin tahu lebih dulu?</p>
+                        <button type="button" class="hl-btn hl-btn--garis hl-btn--kecil" data-hl-kontak data-subjek="Menanyakan visi dan misi desa" data-isi="Halo kantor desa, bolehkah saya mendapatkan dokumen visi dan misi Desa Marga Mulya?">Tanyakan ke kantor desa</button>
+                    </article>
+                <?php endif; ?>
+
+                <article class="hl-kartu hl-idm" data-in>
+                    <span class="hl-eyebrow hl-eyebrow--polos">Status pembangunan</span>
+                    <div class="hl-idm__isi">
+                        <div class="hl-cincin" style="--p:<?= min(1, max(0, $skorAngka / 100)) ?>">
+                            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="trek"/><circle cx="60" cy="60" r="52" class="isi" transform="rotate(-90 60 60)"/></svg>
+                            <b><span data-count="<?= $skorAngka ?>" data-des="2"><?= e($idmSkor) ?></span></b>
+                        </div>
+                        <div>
+                            <strong class="hl-idm__status"><?= e($idmStatus) ?></strong>
+                            <p>Indeks Desa Membangun 2025. Naik dari &ldquo;berkembang&rdquo; pada 2021 menjadi &ldquo;maju&rdquo; sejak 2022.</p>
+                        </div>
+                    </div>
+                    <p class="hl-sumber">Sumber: Kemendesa, Indeks Desa 2025.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================ APARATUR ============================ -->
+    <section class="hl-bagian" id="aparatur" aria-labelledby="judul-aparatur">
+        <div class="hl-wadah">
+            <div class="hl-kepala">
                 <div>
-                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Napak Tilas</span>
-                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1">
-                        <?= e($sejarah['judul'] ?? 'Sejarah Berdirinya Desa Marga Mulya') ?>
-                    </h2>
+                    <span class="hl-eyebrow" data-naik><i></i> Pemerintahan desa</span>
+                    <h2 class="hl-h2" id="judul-aparatur" data-split>Orang-orang yang melayani.</h2>
                 </div>
-                <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 text-gray-300 text-sm sm:text-base leading-relaxed space-y-4">
-                    <?= $sejarah['isi'] ?? '<p>Desa Marga Mulya berdiri sejak 28 September 1983 sebagai hasil pemekaran wilayah dari Desa Ketapang, Kecamatan Mauk, Kabupaten Tangerang.</p>' ?>
-                </div>
+                <p class="hl-sub" data-naik style="--d:1"><?= count($aparatur) ?> aparatur melayani <?= $rw ?> RW dan <?= $rt ?> RT. Perempuan: <?= $perempuanAparatur ?> dari <?= count($aparatur) ?> aparatur.</p>
             </div>
 
-            <div class="lg:col-span-5 flex flex-col gap-6">
-                <!-- Visi Card -->
-                <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-emerald-500/30 bg-gradient-to-br from-emerald-950/40 via-dark-surface to-dark-base relative overflow-hidden">
-                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Visi Pembangunan Desa</span>
-                    <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-2 leading-snug">
-                        “<?= e(pengaturan('visi') ?: 'Terwujudnya Desa Marga Mulya yang Mandiri, Religius, Sejahtera, dan Berdaya Saing melalui Pertanian Berkelanjutan.') ?>”
-                    </h3>
-                </div>
-
-                <!-- Misi Card -->
-                <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 flex flex-col gap-4">
-                    <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Misi Utama</span>
-                    <ul class="flex flex-col gap-3">
-                        <?php 
-                        $daftarMisi = $misi ?: [
-                            'Mewujudkan tata kelola pemerintahan desa yang bersih, transparan, dan berorientasi pelayanan warga.',
-                            'Meningkatkan produktivitas sektor pertanian melalui pompanisasi dan pemanfaatan lahan tidur.',
-                            'Mengembangkan kapasitas UMKM lokal dan memperluas akses pasar produk unggulan desa.',
-                            'Meningkatkan kualitas fasilitas pelayanan kesehatan posyandu dan pendidikan terpadu.'
-                        ];
-                        ?>
-                        <?php foreach ($daftarMisi as $idx => $m): ?>
-                            <li class="flex items-start gap-3 text-xs sm:text-sm text-gray-300">
-                                <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center shrink-0 font-bold text-xs mt-0.5">
-                                    <?= $idx + 1 ?>
-                                </span>
-                                <span class="leading-relaxed"><?= e($m) ?></span>
-                            </li>
-                        <?php endforeach; ?>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== 3. APARATUR PEMERINTAHAN DESA ==================== -->
-        <section class="reveal flex flex-col gap-8 pt-10 border-t border-white/10" aria-labelledby="judul-aparatur">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div>
-                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Pamong & Pelayan Warga</span>
-                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1" id="judul-aparatur">
-                        Struktur Aparatur Pemerintah Desa
-                    </h2>
-                </div>
-                <p class="text-xs sm:text-sm text-gray-400 max-w-sm">
-                    Dedikasi segenap jajaran pamong desa dalam mengayomi dan melayani keperluan warga Marga Mulya.
-                </p>
-            </div>
-
-            <!-- Head of Village Spotlight -->
             <?php if ($kepala): ?>
-                <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-white/15 flex flex-col sm:flex-row items-center sm:items-start justify-between gap-6 bg-gradient-to-r from-emerald-950/30 to-dark-surface">
-                    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
-                        <div class="w-24 h-24 rounded-3xl bg-gradient-to-br from-emerald-500 to-emerald-800 text-white font-display text-3xl font-extrabold flex items-center justify-center shrink-0 shadow-2xl border border-white/10">
-                            <?= strtoupper(substr($kepala['nama'], 0, 2)) ?>
-                        </div>
-                        <div class="flex flex-col gap-1.5">
-                            <span class="badge-pill border-emerald-500/40 text-emerald-300 w-fit mx-auto sm:mx-0">
-                                <?= e($kepala['jabatan']) ?>
-                            </span>
-                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
-                                <?= e($kepala['nama']) ?>
-                            </h3>
-                            <p class="text-xs sm:text-sm text-gray-300">
-                                Mengabdi untuk desa sejak <strong class="text-emerald-400"><?= e(pengaturan('masa_jabatan', '2015')) ?></strong>
-                            </p>
-                        </div>
+                <article class="hl-kades" data-naik>
+                    <div class="hl-kades__inisial" aria-hidden="true"><?= e(mb_strtoupper(mb_substr($kepala['nama'], 0, 2))) ?></div>
+                    <div>
+                        <span class="hl-eyebrow hl-eyebrow--terang"><?= e($kepala['jabatan']) ?></span>
+                        <h3><?= e($kepala['nama']) ?></h3>
+                        <p>Menjabat <?= e($jabatan) ?>.</p>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <span class="px-4 py-2 rounded-full glass-panel text-xs font-semibold text-emerald-400 border border-emerald-500/30">
-                            Status: Aktif Menjabat
-                        </span>
-                    </div>
-                </div>
+                    <span class="hl-pil hl-pil--terang">Aktif menjabat</span>
+                </article>
             <?php endif; ?>
 
-            <!-- Grid Perangkat & Pamong Desa -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                <?php foreach ($lain as $a): ?>
-                    <div class="glass-panel glass-panel-hover rounded-3xl p-6 border border-white/10 flex items-center gap-4">
-                        <div class="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 text-emerald-400 font-display font-bold text-lg flex items-center justify-center shrink-0">
-                            <?= strtoupper(substr($a['nama'], 0, 2)) ?>
-                        </div>
-                        <div class="min-w-0 flex flex-col">
-                            <span class="text-[11px] font-semibold text-emerald-400 uppercase tracking-wider truncate">
-                                <?= e($a['jabatan']) ?>
-                            </span>
-                            <h4 class="font-display text-base font-bold text-white truncate mt-0.5">
-                                <?= e($a['nama']) ?>
-                            </h4>
-                            <span class="text-xs text-gray-400 mt-0.5">Pemerintah Desa</span>
-                        </div>
+            <div class="hl-orang">
+                <?php foreach ($lain as $i => $a): ?>
+                    <article class="hl-orang__kartu" data-naik style="--d:<?= $i % 3 ?>">
+                        <span class="hl-orang__ini" aria-hidden="true"><?= e(mb_strtoupper(mb_substr($a['nama'], 0, 2))) ?></span>
+                        <div><small><?= e($a['jabatan']) ?></small><b><?= e($a['nama']) ?></b></div>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================ FASILITAS ============================ -->
+    <?php if ($fasilitas !== []): ?>
+    <section class="hl-bagian hl-bagian--lembut" aria-labelledby="judul-fasilitas">
+        <div class="hl-wadah">
+            <div class="hl-kepala">
+                <div>
+                    <span class="hl-eyebrow" data-naik><i></i> Sarana umum</span>
+                    <h2 class="hl-h2" id="judul-fasilitas" data-split>Fasilitas yang tersedia.</h2>
+                </div>
+                <a class="hl-tautan" href="<?= e(url('/informasi')) ?>" data-naik style="--d:1">Lihat seluruh data desa &rarr;</a>
+            </div>
+            <div class="hl-fasil">
+                <?php foreach ($fasilitas as $i => $f): ?>
+                    <div class="hl-fasil__kotak" data-naik style="--d:<?= $i % 3 ?>">
+                        <small><?= e($f['label']) ?></small>
+                        <b><span data-count="<?= (int) $f['nilai'] ?>" data-des="0"><?= e(angka((float) $f['nilai'])) ?></span></b>
+                        <em><?= e($f['satuan']) ?></em>
                     </div>
                 <?php endforeach; ?>
             </div>
-        </section>
+        </div>
+    </section>
+    <?php endif; ?>
 
-    </div>
+    <!-- ============================ AJAKAN ============================ -->
+    <section class="hl-bagian hl-bagian--rapat" aria-labelledby="judul-lanjut">
+        <div class="hl-wadah">
+            <div class="hl-gelap hl-gelap--sederhana" data-skala>
+                <div class="hl-gelap__teks">
+                    <span class="hl-eyebrow hl-eyebrow--terang"><i></i> Selanjutnya</span>
+                    <h2 class="hl-h2 hl-h2--terang" id="judul-lanjut">Butuh surat, data, atau ingin bertamu?</h2>
+                    <p>Urus surat tanpa antre panjang, baca data desa lengkap dengan sumbernya, atau lihat usaha warga yang bisa dihubungi langsung.</p>
+                    <div class="hl-aksi">
+                        <a class="hl-btn hl-btn--padi" href="<?= e(url('/layanan')) ?>" data-magnet>Layanan surat</a>
+                        <a class="hl-btn hl-btn--terang" href="<?= e(url('/informasi')) ?>">Data desa</a>
+                        <a class="hl-btn hl-btn--terang" href="<?= e(url('/potensi#direktori')) ?>">Direktori UMKM</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 </div>

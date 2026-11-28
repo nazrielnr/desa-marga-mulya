@@ -2,41 +2,105 @@
 /** @var array $berita, $lainnya */
 ?>
 
-<div class="w-full px-4 sm:px-8 py-8 sm:py-16">
-    <div class="max-w-[1360px] mx-auto flex flex-col gap-10">
+<style>
+body.hal-kabar-detail {
+  background: var(--mm-kabut);
+  color: var(--mm-ink);
+}
+body.hal-kabar-detail #utama {
+  padding-top: 4.75rem !important;
+}
+.kdt-wrap {
+  padding-bottom: clamp(4rem, 8vw, 6.5rem);
+}
+.kdt-isi {
+  color: #14301F;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+}
+.kdt-isi p,
+.kdt-isi li,
+.kdt-isi blockquote,
+.kdt-isi h2,
+.kdt-isi h3,
+.kdt-isi h4,
+.kdt-isi strong,
+.kdt-isi span {
+  color: #14301F;
+}
+.kdt-isi p {
+  margin-bottom: 1.25rem;
+}
+.kdt-isi h2,
+.kdt-isi h3 {
+  font-family: var(--mm-serif);
+  margin-top: 1.75rem;
+  margin-bottom: .75rem;
+}
+.kdt-isi ul,
+.kdt-isi ol {
+  padding-left: 1.35rem;
+  margin-bottom: 1.25rem;
+}
+.kdt-isi ul { list-style: disc; }
+.kdt-isi ol { list-style: decimal; }
+.kdt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .55rem 1.05rem;
+  border-radius: 999px;
+  background: var(--mm-kertas);
+  border: 1px solid rgba(20, 48, 31, .2);
+  color: #14301F;
+  font: 600 .82rem/1 var(--mm-sans);
+  cursor: pointer;
+  transition: all .25s var(--mm-ease);
+}
+.kdt-btn:hover {
+  background: var(--mm-ink);
+  border-color: var(--mm-ink);
+  color: #fff;
+}
+.kdt-btn .fill-ink { fill: currentColor; }
+.kdt-btn .fill-none { fill: none; }
+</style>
+
+<div class="kdt-wrap px-4 sm:px-8 pt-4 sm:pt-6">
+    <div class="max-w-4xl mx-auto flex flex-col gap-8">
 
         <!-- ==================== BREADCRUMB & HEADER ==================== -->
-        <article class="reveal max-w-4xl mx-auto w-full flex flex-col gap-8">
-            <nav class="flex items-center gap-2 text-xs text-gray-400" aria-label="Remah roti">
-                <a href="<?= url('/kabar') ?>" class="hover:text-white transition-colors">Kabar Desa</a>
+        <article class="flex flex-col gap-7">
+            <nav class="flex flex-wrap items-center gap-2 text-[13px] text-[#66796D]" aria-label="Remah roti" data-naik>
+                <a href="<?= url('/kabar') ?>" class="text-[#3E5446] hover:text-[#14301F] font-medium transition-colors">Kabar Desa</a>
                 <span>/</span>
-                <span class="text-emerald-400 font-semibold"><?= e($berita['kategori']) ?></span>
+                <span class="text-[#2E7D4F] font-semibold"><?= e($berita['kategori']) ?></span>
             </nav>
 
             <header class="flex flex-col gap-4">
-                <div class="flex items-center gap-2 text-xs text-emerald-400 font-semibold uppercase tracking-wider">
+                <div class="flex flex-wrap items-center gap-2 text-[12.5px] text-[#2E7D4F] font-semibold uppercase tracking-wider" data-naik>
                     <span><?= e(tanggal_id($berita['terbit_at'], true)) ?></span>
                     <span>&middot;</span>
                     <span>Oleh <?= e($berita['penulis']) ?></span>
                 </div>
 
-                <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                <h1 class="mm-serif text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.08] text-[#14301F]" data-split>
                     <?= e($berita['judul']) ?>
                 </h1>
 
-                <p class="text-base sm:text-lg leading-relaxed text-gray-300 font-normal">
+                <p class="text-[1.05rem] sm:text-[1.15rem] leading-relaxed text-[#3E5446]" data-naik style="--d: 1">
                     <?= e($berita['ringkasan']) ?>
                 </p>
 
                 <!-- Action Bar -->
-                <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-[#14301F]/12" data-naik style="--d: 2">
                     <button
                         type="button"
                         data-bookmark-btn="<?= e($berita['slug']) ?>"
                         onclick="toggleBookmark('<?= e($berita['slug']) ?>', event)"
-                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-white/15 text-xs font-semibold text-white hover:bg-white/10 transition-colors cursor-pointer"
+                        class="kdt-btn"
                     >
-                        <svg class="w-4 h-4 fill-none text-current" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 fill-none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
                         </svg>
                         <span>Simpan Artikel</span>
@@ -44,7 +108,7 @@
                     <button
                         type="button"
                         onclick="copyArticleLink()"
-                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-white/15 text-xs font-semibold text-white hover:bg-white/10 transition-colors cursor-pointer"
+                        class="kdt-btn"
                     >
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
@@ -56,8 +120,8 @@
 
             <!-- Hero Image -->
             <?php if ($berita['gambar'] !== ''): ?>
-                <figure class="w-full my-4 flex flex-col gap-2">
-                    <div class="w-full aspect-[16/9] rounded-3xl overflow-hidden glass-panel border border-white/10">
+                <figure class="w-full my-1" data-naik>
+                    <div class="mm-foto w-full aspect-[16/9] rounded-[28px] overflow-hidden border border-[#14301F]/12 bg-[#E6ECE0]" data-tirai>
                         <img
                             src="<?= e(media($berita['gambar'])) ?>"
                             alt="<?= e($berita['judul']) ?>"
@@ -65,25 +129,22 @@
                             onerror="this.src='<?= url('assets/img/og.svg') ?>'"
                         >
                     </div>
-                    <?php if (($berita['gambar_kredit'] ?? '') !== ''): ?>
-                        <figcaption class="text-xs text-gray-500 text-center"><?= e($berita['gambar_kredit']) ?></figcaption>
-                    <?php endif; ?>
                 </figure>
             <?php endif; ?>
 
             <!-- Article Body Content -->
-            <div class="text-base sm:text-lg leading-[1.8] text-gray-200 space-y-6 pt-6 border-t border-white/10">
+            <div class="rounded-[28px] bg-[#FBFCF7] border border-[#14301F]/12 p-6 sm:p-10 kdt-isi" data-naik>
                 <?= $berita['isi'] ?>
             </div>
 
             <!-- Footer Return Link -->
-            <div class="pt-10 border-t border-white/10 flex items-center justify-between">
+            <div class="pt-4 border-t border-[#14301F]/12 flex items-center justify-between">
                 <a
                     href="<?= url('/kabar') ?>"
-                    class="inline-flex items-center gap-2 text-sm font-semibold text-emerald-400 hover:text-emerald-300"
+                    class="mm-btn mm-btn--garis !min-h-[42px] !py-2 !px-5 !text-[13.5px]"
+                    data-magnet
                 >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-                    <span>Kembali ke Kabar Desa</span>
+                    &larr; Kembali ke Kabar Desa
                 </a>
             </div>
         </article>

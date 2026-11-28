@@ -1,8 +1,13 @@
 <?php
 /** @var array $statistik, $agenda */
 
+/*
+ * Halaman Data Desa.
+ * Semua angka dibaca dari tabel statistik dan pengaturan. Tidak ada angka yang ditulis tangan
+ * di halaman ini, dan tidak ada nilai cadangan karangan: kalau sebuah grup kosong, bagiannya disembunyikan.
+ */
 $grup = static fn (string $kunci): array => $statistik[$kunci] ?? [];
-$jumlah = static fn (string $kunci): float => total_nilai($statistik[$kunci] ?? []);
+
 $ambil = static function (string $kunci, string $label) use ($statistik): float {
     foreach ($statistik[$kunci] ?? [] as $b) {
         if ($b['label'] === $label) {
@@ -12,12 +17,89 @@ $ambil = static function (string $kunci, string $label) use ($statistik): float 
     return 0.0;
 };
 
-$laki = $ambil('penduduk', 'Penduduk laki-laki') ?: 4366.0;
-$perempuan = $ambil('penduduk', 'Penduduk perempuan') ?: 4253.0;
-$totalPenduduk = $laki + $perempuan;
-$totalPekerjaan = $jumlah('pekerjaan') ?: 3920.0;
-$totalPendidikan = $jumlah('pendidikan') ?: 6450.0;
-$totalAgama = $jumlah('ibadah') ?: 18.0;
+/** Jumlah desimal yang perlu ditampilkan untuk sebuah nilai. */
+$des = static function ($v): int {
+    $v = (float) $v;
+    if ($v == floor($v)) {
+        return 0;
+    }
+    return round($v, 1) == $v ? 1 : 2;
+};
+$fmt = static function ($v) use ($des): string {
+    return angka((float) $v, $des($v));
+};
+$sumberGrup = static function (string $kunci) use ($statistik): string {
+    return implode('; ', sumber_unik($statistik[$kunci] ?? []));
+};
+
+// Penduduk dan wilayah
+$laki      = $ambil('penduduk', 'Penduduk laki-laki');
+$perempuan = $ambil('penduduk', 'Penduduk perempuan');
+$total     = $laki + $perempuan;
+$luas      = $ambil('wilayah', 'Marga Mulya');
+$sawah     = $ambil('pertanian', 'Lahan sawah desa');
+$tidur     = $ambil('pertanian', 'Lahan tidur dibuka');
+$jumlahRt  = (int) pengaturan('jumlah_rt', '0');
+$jumlahRw  = (int) pengaturan('jumlah_rw', '0');
+
+// Satu titik mewakili 100 jiwa
+$titikL = (int) round($laki / 100);
+$titikP = (int) round($perempuan / 100);
+$deretL = $titikL > 0 ? range(1, $titikL) : [];
+$deretP = $titikP > 0 ? range(1, $titikP) : [];
+
+// Peringkat luas wilayah di antara desa-desa Kecamatan Mauk
+$wil = $grup('wilayah');
+usort($wil, static fn ($a, $b) => (float) $b['nilai'] <=> (float) $a['nilai']);
+$maksLuas = 1.0;
+$peringkat = 0;
+foreach ($wil as $i => $w) {
+    $maksLuas = max($maksLuas, (float) $w['nilai']);
+    if ($w['label'] === 'Marga Mulya') {
+        $peringkat = $i + 1;
+    }
+}
+
+// Batang
+$umur = $grup('umur');
+$maksUmur = 1.0;
+foreach ($umur as $u) {
+    $maksUmur = max($maksUmur, (float) $u['nilai']);
+}
+$pend = $grup('pendidikan');
+$maksPend = 1.0;
+foreach ($pend as $u) {
+    $maksPend = max($maksPend, (float) $u['nilai']);
+}
+$eko = $grup('ekonomi');
+$maksEko = 1.0;
+foreach ($eko as $u) {
+    $maksEko = max($maksEko, (float) $u['nilai']);
+}
+
+// Mosaik sawah: satu petak mewakili 5 hektare
+$petakTotal = (int) ceil($sawah / 5);
+$petakTidur = (int) round($tidur / 5);
+
+// Stunting
+$stunting = $ambil('kesehatan', 'Prevalensi stunting');
+$khusus = ['Keluarga berisiko stunting', 'Balita stunting', 'Prevalensi stunting'];
+$kesDesa = array_values(array_filter($grup('kesehatan'), static fn ($b) => !in_array($b['label'], $khusus, true)));
+$kesStunting = array_values(array_filter($grup('kesehatan'), static fn ($b) => in_array($b['label'], $khusus, true) && $b['label'] !== 'Prevalensi stunting'));
+$keliling = 2 * M_PI * 54;
+$geserCincin = round($keliling * (1 - min(100, $stunting) / 100), 1);
+
+$bln = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+$agendaTampil = [];
+foreach (array_slice($agenda ?? [], 0, 6) as $a) {
+    $ts = strtotime($a['tanggal']);
+    $agendaTampil[] = [
+        'hari'  => date('j', $ts),
+        'bulan' => $bln[(int) date('n', $ts) - 1],
+        'judul' => $a['judul'],
+        'info'  => implode(', ', array_filter([$a['waktu'], $a['lokasi']])),
+    ];
+}
 
 $semuaBaris = [];
 foreach ($statistik as $kumpulan) {
@@ -27,459 +109,338 @@ foreach ($statistik as $kumpulan) {
 }
 $daftarSumber = sumber_unik($semuaBaris);
 
-$bagian = [
-    'kependudukan' => 'Kependudukan',
-    'pekerjaan'    => 'Angkatan Kerja',
-    'pendidikan'   => 'Pendidikan',
-    'agama'        => 'Agama & Ibadah',
-    'kesehatan'    => 'Kesehatan',
-    'pertanian'    => 'Pertanian & Ternak',
-    'ekonomi'      => 'Ekonomi & UMKM',
-    'infrastruktur'=> 'Infrastruktur',
-    'agenda'       => 'Agenda Kegiatan',
+$indeks = [
+    'penduduk'      => 'Penduduk',
+    'umur'          => 'Umur',
+    'pendidikan'    => 'Pendidikan',
+    'kesehatan'     => 'Kesehatan',
+    'sarana'        => 'Ibadah dan sarana',
+    'pertanian'     => 'Pertanian',
+    'ekonomi'       => 'Ekonomi',
+    'infrastruktur' => 'Infrastruktur',
+    'agenda'        => 'Agenda',
+    'sumber'        => 'Sumber data',
 ];
 ?>
 
-<div class="w-full px-4 sm:px-8 py-8 sm:py-16">
-    <div class="max-w-[1360px] mx-auto flex flex-col gap-12 sm:gap-16">
+<div class="dt">
 
-        <!-- ==================== HEADER HALAMAN ==================== -->
-        <header class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-white/10">
-            <div class="max-w-3xl flex flex-col gap-4">
-                <div class="badge-pill border-emerald-500/30 text-emerald-300 w-fit">
-                    Transparansi & Statistik Terbuka
+    <!-- ==================== KEPALA ==================== -->
+    <header class="mm-wadah dt-kepala">
+        <p class="dt-kecil" data-naik>Data Terbuka Desa</p>
+        <h1 class="dt-judul" data-split>Data Desa Marga Mulya.</h1>
+        <p class="dt-pengantar mm-scrub" data-scrub>Ringkasan statistik kependudukan, wilayah, pendidikan, kesehatan, pertanian, ekonomi, dan infrastruktur desa.</p>
+
+        <ul class="dt-ringkas">
+            <li data-naik style="--d: 0"><strong><span data-count="<?= (int) $total ?>" data-des="0"><?= e(angka($total)) ?></span></strong><span>warga</span></li>
+            <li data-naik style="--d: 1"><strong><span data-count="<?= $luas ?>" data-des="2"><?= e($fmt($luas)) ?></span><small>km²</small></strong><span>luas wilayah</span></li>
+            <li data-naik style="--d: 2"><strong><span data-count="<?= (int) $sawah ?>" data-des="0"><?= e(angka($sawah)) ?></span><small>ha</small></strong><span>lahan sawah</span></li>
+            <li data-naik style="--d: 3"><strong><span data-count="<?= $jumlahRt ?>" data-des="0"><?= $jumlahRt ?></span><small>RT</small></strong><span>dalam <?= $jumlahRw ?> RW</span></li>
+        </ul>
+    </header>
+
+    <div class="mm-wadah dt-badan">
+
+        <!-- ==================== INDEKS (menempel, ikut digulir) ==================== -->
+        <aside class="dt-indeks" data-indeks aria-label="Daftar bagian">
+            <div class="dt-indeks__garis" aria-hidden="true"><i data-indeks-isi></i></div>
+            <ol>
+                <?php foreach ($indeks as $kunci => $label): ?>
+                <li><a href="#<?= e($kunci) ?>" data-gulir-ke="#<?= e($kunci) ?>" data-spy="<?= e($kunci) ?>"><?= e($label) ?></a></li>
+                <?php endforeach; ?>
+            </ol>
+        </aside>
+
+        <div class="dt-isi">
+
+            <!-- ==================== PENDUDUK ==================== -->
+            <?php if ($total > 0): ?>
+            <section class="dt-bagian" id="penduduk" data-bagian>
+                <header class="dt-bagian__kepala">
+                    <h2 class="dt-h2" data-split>Penduduk</h2>
+                    <p class="dt-lead"><?= e(angka($total)) ?> jiwa tinggal di Marga Mulya<?= $peringkat > 0 ? ', desa dengan wilayah terluas nomor ' . $peringkat . ' di Kecamatan Mauk' : '' ?>.</p>
+                </header>
+
+                <div class="dt-panel dt-panel--mint" data-naik>
+                    <div class="dt-titik" data-in aria-hidden="true">
+                        <?php foreach ($deretL as $i): ?><i class="l" style="--i: <?= $i ?>"></i><?php endforeach; ?>
+                        <?php foreach ($deretP as $i): ?><i class="p" style="--i: <?= $titikL + $i ?>"></i><?php endforeach; ?>
+                    </div>
+                    <div class="dt-panel__ket">
+                        <p class="dt-legenda"><i class="l"></i> Laki-laki <strong><?= e(angka($laki)) ?></strong></p>
+                        <p class="dt-legenda"><i class="p"></i> Perempuan <strong><?= e(angka($perempuan)) ?></strong></p>
+                        <p class="dt-kecil">Satu titik mewakili 100 jiwa.</p>
+                    </div>
                 </div>
-                <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-                    Statistik & Portal Data <span class="text-gradient-emerald">Desa Marga Mulya.</span>
-                </h1>
-                <p class="text-base sm:text-lg text-gray-300 leading-relaxed">
-                    Visualisasi data kependudukan, sarana pendidikan, fasilitas kesehatan, komoditas pertanian, dan infrastruktur desa bersumber resmi dari BPS Kabupaten Tangerang dan dinas terkait.
-                </p>
-            </div>
 
-            <div class="shrink-0 flex lg:flex-col items-start lg:items-end gap-2 glass-panel p-5 rounded-3xl border border-white/10">
-                <div class="font-display text-3xl sm:text-4xl font-extrabold text-white">
-                    9 <span class="text-sm font-semibold text-emerald-400">Pilar Sektor Data</span>
-                </div>
-                <div class="text-xs text-gray-400">
-                    Pembaruan Data Terkini: 2025/2026
-                </div>
-            </div>
-        </header>
-
-        <!-- ==================== SIDEBAR NAVIGASI & KONTEN PILAR ==================== -->
-        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-
-            <!-- Sticky Pillar Navigation (Pill Links) -->
-            <aside class="lg:col-span-3 sticky top-24 z-20">
-                <nav class="glass-panel border border-white/10 rounded-3xl p-3 flex flex-row lg:flex-col gap-1.5 overflow-x-auto no-scrollbar shadow-2xl" aria-label="Sektor data">
-                    <?php foreach ($bagian as $kunci => $label): ?>
-                        <a
-                            href="#<?= e($kunci) ?>"
-                            class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-gray-300 hover:text-white hover:bg-white/10"
-                        >
-                            <?= e($label) ?>
-                        </a>
+                <div class="dt-ubinan">
+                    <?php foreach ($grup('penduduk') as $i => $b): ?>
+                    <?php if ($i >= 2): ?>
+                    <div class="dt-ubin" data-naik style="--d: <?= $i - 2 ?>">
+                        <span class="dt-ubin__label"><?= e($b['label']) ?></span>
+                        <strong class="dt-ubin__nilai"><span data-count="<?= e($b['nilai']) ?>" data-des="<?= $des($b['nilai']) ?>"><?= e($fmt($b['nilai'])) ?></span> <small><?= e($b['satuan']) ?></small></strong>
+                    </div>
+                    <?php endif; ?>
                     <?php endforeach; ?>
-                </nav>
-            </aside>
+                </div>
 
-            <!-- Main Data Canvas Blocks -->
-            <div class="lg:col-span-9 flex flex-col gap-14 sm:gap-20">
+                <?php if (count($wil) > 0): ?>
+                <div class="dt-blok" data-naik>
+                    <h3 class="dt-h3">Luas wilayah 12 desa di Kecamatan Mauk</h3>
+                    <ul class="dt-baris" data-in>
+                        <?php foreach ($wil as $i => $w): ?>
+                        <li class="<?= $w['label'] === 'Marga Mulya' ? 'is-ini' : '' ?>" style="--i: <?= $i ?>">
+                            <span class="dt-baris__nama"><?= e($w['label']) ?></span>
+                            <span class="dt-baris__bar"><i style="width: <?= e(persen_css($w['nilai'], $maksLuas)) ?>%"></i></span>
+                            <span class="dt-baris__nilai"><?= e($fmt($w['nilai'])) ?> km²</span>
+                        </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+                <?php endif; ?>
 
-                <!-- 1. KEPENDUDUKAN -->
-                <section id="kependudukan" class="scroll-mt-28 flex flex-col gap-6" aria-labelledby="judul-kependudukan">
-                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-white/10">
-                        <div>
-                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Sektor 01</span>
-                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1" id="judul-kependudukan">
-                                Kependudukan & Demografi
-                            </h2>
-                        </div>
-                        <span class="font-display text-xl sm:text-2xl font-extrabold text-emerald-400">
-                            <?= e(angka($totalPenduduk)) ?> Jiwa
-                        </span>
-                    </div>
+                <p class="dt-sumber">Sumber: <?= e($sumberGrup('penduduk')) ?>; <?= e($sumberGrup('wilayah')) ?></p>
+            </section>
+            <?php endif; ?>
 
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-                        <!-- Chart.js Gender Doughnut Visualization -->
-                        <div class="lg:col-span-6 glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 flex flex-col justify-between">
-                            <h3 class="font-display text-base font-bold text-white mb-4">Komposisi Gender Warga</h3>
-                            <div class="relative w-full aspect-square max-h-[260px] mx-auto flex items-center justify-center">
-                                <canvas id="chartGender"></canvas>
-                            </div>
-                            <div class="flex items-center justify-around text-xs text-gray-300 mt-4 pt-4 border-t border-white/10">
-                                <div class="flex items-center gap-2">
-                                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-                                    <span>Laki-laki: <strong><?= e(angka($laki)) ?></strong> (50.6%)</span>
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    <span class="w-3 h-3 rounded-full bg-gold-400"></span>
-                                    <span>Perempuan: <strong><?= e(angka($perempuan)) ?></strong> (49.4%)</span>
-                                </div>
-                            </div>
-                        </div>
+            <!-- ==================== UMUR ==================== -->
+            <?php if (count($umur) > 0): ?>
+            <section class="dt-bagian" id="umur" data-bagian>
+                <header class="dt-bagian__kepala">
+                    <h2 class="dt-h2" data-split>Sebaran umur</h2>
+                    <p class="dt-lead">Ini data seluruh Kecamatan Mauk. Data umur tingkat desa belum tersedia.</p>
+                </header>
 
-                        <!-- Data Table -->
-                        <div class="lg:col-span-6 glass-panel rounded-3xl p-6 border border-white/10 flex flex-col justify-between">
-                            <h3 class="font-display text-base font-bold text-white mb-3">Rincian Wilayah Rukun</h3>
-                            <div class="space-y-3">
-                                <div class="flex items-center justify-between p-3 rounded-2xl bg-white/[0.03]">
-                                    <span class="text-xs sm:text-sm text-gray-300">Jumlah Kepala Keluarga (KK)</span>
-                                    <strong class="font-display text-sm sm:text-base text-white">2.557 KK</strong>
-                                </div>
-                                <div class="flex items-center justify-between p-3 rounded-2xl bg-white/[0.03]">
-                                    <span class="text-xs sm:text-sm text-gray-300">Rukun Warga (RW)</span>
-                                    <strong class="font-display text-sm sm:text-base text-white">6 Wilayah RW</strong>
-                                </div>
-                                <div class="flex items-center justify-between p-3 rounded-2xl bg-white/[0.03]">
-                                    <span class="text-xs sm:text-sm text-gray-300">Rukun Tetangga (RT)</span>
-                                    <strong class="font-display text-sm sm:text-base text-white">25 Wilayah RT</strong>
-                                </div>
-                                <div class="flex items-center justify-between p-3 rounded-2xl bg-white/[0.03]">
-                                    <span class="text-xs sm:text-sm text-gray-300">Kepadatan Penduduk</span>
-                                    <strong class="font-display text-sm sm:text-base text-emerald-400">1.403 jiwa/km²</strong>
-                                </div>
-                            </div>
-                            <p class="text-xs text-gray-400 mt-4 pt-3 border-t border-white/10">
-                                Sumber: Disdukcapil Kab. Tangerang & BPS Kecamatan Mauk Dalam Angka 2026.
-                            </p>
+                <div class="dt-panel dt-panel--pasir" data-naik>
+                    <div class="dt-kolom" data-in>
+                        <?php foreach ($umur as $i => $u): ?>
+                        <div class="dt-kolom__item" style="--i: <?= $i ?>" title="<?= e($u['label']) ?>: <?= e(angka($u['nilai'])) ?> jiwa">
+                            <span class="dt-kolom__nilai"><?= e(angka((float) $u['nilai'] / 1000, 1)) ?>rb</span>
+                            <span class="dt-kolom__batang"><i style="height: <?= e(persen_css($u['nilai'], $maksUmur)) ?>%"></i></span>
+                            <span class="dt-kolom__label"><?= e(str_replace([' tahun ke atas', ' tahun'], ['+', ''], $u['label'])) ?></span>
                         </div>
-                    </div>
-                </section>
-
-                <!-- 2. ANGKATAN KERJA & MATA PENCAHARIAN -->
-                <section id="pekerjaan" class="scroll-mt-28 flex flex-col gap-6 pt-10 border-t border-white/10" aria-labelledby="judul-pekerjaan">
-                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-white/10">
-                        <div>
-                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Sektor 02</span>
-                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1" id="judul-pekerjaan">
-                                Angkatan Kerja & Mata Pencaharian
-                            </h2>
-                        </div>
-                        <span class="font-display text-xl sm:text-2xl font-extrabold text-gold-400">
-                            Usia Produktif 18–56 Th
-                        </span>
-                    </div>
-
-                    <!-- Chart.js Mata Pencaharian Bar Chart -->
-                    <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-white/10">
-                        <h3 class="font-display text-base font-bold text-white mb-4">Distribusi Profesi & Pekerjaan Warga</h3>
-                        <div class="relative w-full h-[300px]">
-                            <canvas id="chartPekerjaan"></canvas>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 3. PENDIDIKAN -->
-                <section id="pendidikan" class="scroll-mt-28 flex flex-col gap-6 pt-10 border-t border-white/10" aria-labelledby="judul-pendidikan">
-                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-white/10">
-                        <div>
-                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Sektor 03</span>
-                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1" id="judul-pendidikan">
-                                Sarana Pendidikan & Jenjang Sekolah
-                            </h2>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                        <div class="glass-panel rounded-3xl p-6 border border-white/10 flex flex-col justify-between">
-                            <span class="text-xs text-gray-400 font-semibold uppercase">SD Negeri</span>
-                            <div class="font-display text-3xl font-extrabold text-white mt-2">2 Unit</div>
-                            <span class="text-xs text-emerald-400 mt-2">18 Tenaga Pendidik / Guru</span>
-                        </div>
-                        <div class="glass-panel rounded-3xl p-6 border border-white/10 flex flex-col justify-between">
-                            <span class="text-xs text-gray-400 font-semibold uppercase">Taman Kanak-Kanak / PAUD</span>
-                            <div class="font-display text-3xl font-extrabold text-white mt-2">1 Unit</div>
-                            <span class="text-xs text-gold-400 mt-2">Pendidikan Usia Dini</span>
-                        </div>
-                        <div class="glass-panel rounded-3xl p-6 border border-white/10 flex flex-col justify-between">
-                            <span class="text-xs text-gray-400 font-semibold uppercase">Pendidikan Non-Formal</span>
-                            <div class="font-display text-3xl font-extrabold text-white mt-2">2 Kelompok</div>
-                            <span class="text-xs text-gray-300 mt-2">Pelatihan Montir & Kursus Tani</span>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 4. AGAMA & SARANA IBADAH -->
-                <section id="agama" class="scroll-mt-28 flex flex-col gap-6 pt-10 border-t border-white/10" aria-labelledby="judul-agama">
-                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-white/10">
-                        <div>
-                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Sektor 04</span>
-                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1" id="judul-agama">
-                                Pemeluk Agama & Sarana Ibadah
-                            </h2>
-                        </div>
-                        <span class="font-display text-xl sm:text-2xl font-extrabold text-white">
-                            <?= e(angka($totalAgama)) ?> Fasilitas
-                        </span>
-                    </div>
-
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                        <div class="glass-panel rounded-2xl p-5 border border-white/10">
-                            <span class="text-xs text-gray-400">Masjid Jami'</span>
-                            <div class="font-display text-2xl font-bold text-white mt-1">4 Unit</div>
-                        </div>
-                        <div class="glass-panel rounded-2xl p-5 border border-white/10">
-                            <span class="text-xs text-gray-400">Mushola / Langgar</span>
-                            <div class="font-display text-2xl font-bold text-white mt-1">14 Unit</div>
-                        </div>
-                        <div class="glass-panel rounded-2xl p-5 border border-white/10">
-                            <span class="text-xs text-gray-400">Pemeluk Islam</span>
-                            <div class="font-display text-2xl font-bold text-emerald-400 mt-1">8.580 Jiwa</div>
-                        </div>
-                        <div class="glass-panel rounded-2xl p-5 border border-white/10">
-                            <span class="text-xs text-gray-400">Pemeluk Lainnya</span>
-                            <div class="font-display text-2xl font-bold text-gray-300 mt-1">39 Jiwa</div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 5. KESEHATAN & SANITASI -->
-                <section id="kesehatan" class="scroll-mt-28 flex flex-col gap-6 pt-10 border-t border-white/10" aria-labelledby="judul-kesehatan">
-                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-white/10">
-                        <div>
-                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Sektor 05</span>
-                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1" id="judul-kesehatan">
-                                Kesehatan, Posyandu & Sanitasi
-                            </h2>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                        <div class="glass-panel rounded-3xl p-6 border border-white/10">
-                            <span class="text-xs text-gray-400 uppercase font-semibold">Posyandu Balita & Lansia</span>
-                            <div class="font-display text-2xl font-bold text-white mt-2">6 Pos Pelayanan</div>
-                            <p class="text-xs text-gray-400 mt-2">1 Posyandu di tiap RW dengan jadwal rutin bulanan.</p>
-                        </div>
-                        <div class="glass-panel rounded-3xl p-6 border border-white/10">
-                            <span class="text-xs text-gray-400 uppercase font-semibold">Layanan Medis Keliling</span>
-                            <div class="font-display text-2xl font-bold text-emerald-400 mt-2">Puskesmas Mauk</div>
-                            <p class="text-xs text-gray-400 mt-2">Pemeriksaan dokter dan bidan desa terjadwal berkala.</p>
-                        </div>
-                        <div class="glass-panel rounded-3xl p-6 border border-white/10">
-                            <span class="text-xs text-gray-400 uppercase font-semibold">Akses Air Bersih & Jamban</span>
-                            <div class="font-display text-2xl font-bold text-white mt-2">98.4% Terlayani</div>
-                            <p class="text-xs text-gray-400 mt-2">Sanitasi sehat melalui program jambanisasi desa.</p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 6. PERTANIAN & PETERNAKAN -->
-                <section id="pertanian" class="scroll-mt-28 flex flex-col gap-6 pt-10 border-t border-white/10" aria-labelledby="judul-pertanian">
-                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-white/10">
-                        <div>
-                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Sektor 06</span>
-                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1" id="judul-pertanian">
-                                Pertanian, Tambak & Peternakan
-                            </h2>
-                        </div>
-                    </div>
-
-                    <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-white/10">
-                        <h3 class="font-display text-base font-bold text-white mb-4">Produksi Komoditas Tahunan (Ton)</h3>
-                        <div class="relative w-full h-[280px]">
-                            <canvas id="chartPertanian"></canvas>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 7. EKONOMI & UMKM -->
-                <section id="ekonomi" class="scroll-mt-28 flex flex-col gap-6 pt-10 border-t border-white/10" aria-labelledby="judul-ekonomi">
-                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-white/10">
-                        <div>
-                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Sektor 07</span>
-                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1" id="judul-ekonomi">
-                                Sarana Ekonomi & Pasar Warga
-                            </h2>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                        <div class="glass-panel rounded-2xl p-5 border border-white/10">
-                            <span class="text-xs text-gray-400">Warung & Toko Kelontong</span>
-                            <div class="font-display text-2xl font-bold text-white mt-1">48 Unit</div>
-                        </div>
-                        <div class="glass-panel rounded-2xl p-5 border border-white/10">
-                            <span class="text-xs text-gray-400">Usaha Mikro & Olahan</span>
-                            <div class="font-display text-2xl font-bold text-emerald-400 mt-1">12 Sentra</div>
-                        </div>
-                        <div class="glass-panel rounded-2xl p-5 border border-white/10">
-                            <span class="text-xs text-gray-400">Koperasi & Lembaga</span>
-                            <div class="font-display text-2xl font-bold text-white mt-1">1 BUMDes</div>
-                        </div>
-                        <div class="glass-panel rounded-2xl p-5 border border-white/10">
-                            <span class="text-xs text-gray-400">Penerima Listrik PLN</span>
-                            <div class="font-display text-2xl font-bold text-gold-400 mt-1">2.557 Rumah</div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 8. INFRASTRUKTUR & JALAN -->
-                <section id="infrastruktur" class="scroll-mt-28 flex flex-col gap-6 pt-10 border-t border-white/10" aria-labelledby="judul-infrastruktur">
-                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-white/10">
-                        <div>
-                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Sektor 08</span>
-                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1" id="judul-infrastruktur">
-                                Infrastruktur Jalan & Utilitas
-                            </h2>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                        <div class="glass-panel rounded-3xl p-6 border border-white/10">
-                            <span class="text-xs text-gray-400 uppercase font-semibold">Jalan Utama Desa</span>
-                            <div class="font-display text-2xl font-bold text-white mt-2">Aspal & Beton</div>
-                            <p class="text-xs text-gray-400 mt-2">Kondisi baik menghubungkan antar-RW dan jalur Mauk-Tanjung Kait.</p>
-                        </div>
-                        <div class="glass-panel rounded-3xl p-6 border border-white/10">
-                            <span class="text-xs text-gray-400 uppercase font-semibold">Penerangan Jalan Umum</span>
-                            <div class="font-display text-2xl font-bold text-emerald-400 mt-2">100% Terfasilitasi</div>
-                            <p class="text-xs text-gray-400 mt-2">Lampu penerangan jalan terpasang di ruas jalan strategis.</p>
-                        </div>
-                        <div class="glass-panel rounded-3xl p-6 border border-white/10">
-                            <span class="text-xs text-gray-400 uppercase font-semibold">Jaringan Irigasi</span>
-                            <div class="font-display text-2xl font-bold text-white mt-2">Saluran Pompa</div>
-                            <p class="text-xs text-gray-400 mt-2">Saluran tersier dan pompanisasi untuk sawah tadah hujan.</p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 9. AGENDA DESA -->
-                <section id="agenda" class="scroll-mt-28 flex flex-col gap-6 pt-10 border-t border-white/10" aria-labelledby="judul-agenda">
-                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-white/10">
-                        <div>
-                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Sektor 09</span>
-                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1" id="judul-agenda">
-                                Agenda Musyawarah & Kegiatan Rutin
-                            </h2>
-                        </div>
-                        <span class="text-xs text-gray-400"><?= count($agenda) ?> Agenda Mendatang</span>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <?php foreach ($agenda as $a): ?>
-                            <div class="glass-panel glass-panel-hover rounded-3xl p-6 border border-white/10 flex flex-col justify-between gap-4">
-                                <div class="flex flex-col gap-2">
-                                    <div class="flex items-center justify-between text-xs">
-                                        <span class="badge-pill border-emerald-500/30 text-emerald-300">
-                                            <?= e(tanggal_id($a['tanggal'])) ?>
-                                        </span>
-                                        <span class="text-gray-400 font-medium"><?= e($a['waktu']) ?></span>
-                                    </div>
-                                    <h3 class="font-display text-lg font-bold text-white mt-1"><?= e($a['judul']) ?></h3>
-                                    <p class="text-xs text-gray-300 leading-relaxed"><?= e($a['deskripsi']) ?></p>
-                                </div>
-                                <div class="flex items-center gap-2 text-xs text-emerald-400 pt-3 border-t border-white/10">
-                                    <span>📍 Lokasi: <?= e($a['lokasi']) ?></span>
-                                </div>
-                            </div>
                         <?php endforeach; ?>
                     </div>
-                </section>
+                    <p class="dt-kecil">Angka di atas batang dalam ribuan jiwa. Arahkan kursor ke batang untuk melihat angka lengkap.</p>
+                </div>
+                <p class="dt-sumber">Sumber: <?= e($sumberGrup('umur')) ?></p>
+            </section>
+            <?php endif; ?>
 
-            </div>
+            <!-- ==================== PENDIDIKAN ==================== -->
+            <?php if (count($pend) > 0): ?>
+            <section class="dt-bagian" id="pendidikan" data-bagian>
+                <header class="dt-bagian__kepala">
+                    <h2 class="dt-h2" data-split>Pendidikan</h2>
+                    <p class="dt-lead">Jumlah murid per jenjang di Kecamatan Mauk, dan dua sekolah yang ada di desa.</p>
+                </header>
+
+                <?php if (count($grup('sekolah')) > 0): ?>
+                <div class="dt-ubinan dt-ubinan--dua">
+                    <?php foreach ($grup('sekolah') as $i => $b): ?>
+                    <div class="dt-ubin dt-ubin--hijau" data-naik style="--d: <?= $i ?>">
+                        <span class="dt-ubin__label"><?= e($b['label']) ?> di desa</span>
+                        <strong class="dt-ubin__nilai"><span data-count="<?= e($b['nilai']) ?>" data-des="0"><?= e($fmt($b['nilai'])) ?></span> <small><?= e($b['satuan']) ?></small></strong>
+                        <span class="dt-ubin__cat"><?= e($b['catatan']) ?></span>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+                <?php endif; ?>
+
+                <div class="dt-blok" data-naik>
+                    <h3 class="dt-h3">Murid per jenjang, Kecamatan Mauk</h3>
+                    <ul class="dt-baris dt-baris--lebar" data-in>
+                        <?php foreach ($pend as $i => $u): ?>
+                        <li style="--i: <?= $i ?>">
+                            <span class="dt-baris__nama"><?= e($u['label']) ?><em><?= e($u['catatan']) ?></em></span>
+                            <span class="dt-baris__bar"><i style="width: <?= e(persen_css($u['nilai'], $maksPend)) ?>%"></i></span>
+                            <span class="dt-baris__nilai"><?= e(angka($u['nilai'])) ?></span>
+                        </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+                <p class="dt-sumber">Sumber: <?= e($sumberGrup('pendidikan')) ?>; <?= e($sumberGrup('sekolah')) ?></p>
+            </section>
+            <?php endif; ?>
+
+            <!-- ==================== KESEHATAN ==================== -->
+            <?php if (count($grup('kesehatan')) > 0): ?>
+            <section class="dt-bagian" id="kesehatan" data-bagian>
+                <header class="dt-bagian__kepala">
+                    <h2 class="dt-h2" data-split>Kesehatan</h2>
+                    <p class="dt-lead">Fasilitas dan tenaga kesehatan, serta kondisi stunting di desa.</p>
+                </header>
+
+                <?php if ($stunting > 0): ?>
+                <div class="dt-panel dt-panel--air dt-cincin-panel" data-naik data-in>
+                    <svg class="dt-cincin" viewBox="0 0 128 128" aria-hidden="true">
+                        <circle cx="64" cy="64" r="54" fill="none" stroke="rgba(20,48,31,.12)" stroke-width="12"/>
+                        <circle class="dt-cincin__isi" cx="64" cy="64" r="54" fill="none" stroke="#2B8A96" stroke-width="12" stroke-linecap="round" stroke-dasharray="<?= round($keliling, 1) ?>" style="--akhir: <?= $geserCincin ?>; --awal: <?= round($keliling, 1) ?>" transform="rotate(-90 64 64)"/>
+                    </svg>
+                    <div>
+                        <p class="dt-cincin__angka"><span data-count="<?= $stunting ?>" data-des="<?= $des($stunting) ?>"><?= e($fmt($stunting)) ?></span>%</p>
+                        <p class="dt-lead">Prevalensi stunting balita di desa.</p>
+                        <ul class="dt-daftar-kecil">
+                            <?php foreach ($kesStunting as $b): ?>
+                            <li><strong><?= e(angka($b['nilai'])) ?></strong> <?= e(mb_strtolower($b['label'])) ?> <span>(<?= e($b['satuan']) ?>)</span></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                </div>
+                <?php endif; ?>
+
+                <div class="dt-ubinan">
+                    <?php foreach ($kesDesa as $i => $b): ?>
+                    <div class="dt-ubin" data-naik style="--d: <?= $i % 3 ?>">
+                        <span class="dt-ubin__label"><?= e($b['label']) ?></span>
+                        <strong class="dt-ubin__nilai"><span data-count="<?= e($b['nilai']) ?>" data-des="<?= $des($b['nilai']) ?>"><?= e($fmt($b['nilai'])) ?></span> <small><?= e($b['satuan']) ?></small></strong>
+                        <span class="dt-ubin__cat"><?= e($b['catatan']) ?></span>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+                <p class="dt-sumber">Sumber: <?= e($sumberGrup('kesehatan')) ?></p>
+            </section>
+            <?php endif; ?>
+
+            <!-- ==================== IBADAH DAN SARANA ==================== -->
+            <?php if (count($grup('ibadah')) + count($grup('fasilitas')) > 0): ?>
+            <section class="dt-bagian" id="sarana" data-bagian>
+                <header class="dt-bagian__kepala">
+                    <h2 class="dt-h2" data-split>Ibadah dan sarana desa</h2>
+                    <p class="dt-lead">Tempat ibadah, gedung pemerintahan, dan sarana olahraga di tingkat desa.</p>
+                </header>
+                <div class="dt-ubinan">
+                    <?php foreach ($grup('ibadah') as $i => $b): ?>
+                    <div class="dt-ubin dt-ubin--hijau" data-naik style="--d: <?= $i ?>">
+                        <span class="dt-ubin__label"><?= e($b['label']) ?></span>
+                        <strong class="dt-ubin__nilai"><span data-count="<?= e($b['nilai']) ?>" data-des="0"><?= e($fmt($b['nilai'])) ?></span> <small><?= e($b['satuan']) ?></small></strong>
+                        <span class="dt-ubin__cat"><?= e($b['catatan']) ?></span>
+                    </div>
+                    <?php endforeach; ?>
+                    <?php foreach ($grup('fasilitas') as $i => $b): ?>
+                    <div class="dt-ubin" data-naik style="--d: <?= $i % 3 ?>">
+                        <span class="dt-ubin__label"><?= e($b['label']) ?></span>
+                        <strong class="dt-ubin__nilai"><span data-count="<?= e($b['nilai']) ?>" data-des="0"><?= e($fmt($b['nilai'])) ?></span> <small><?= e($b['satuan']) ?></small></strong>
+                        <span class="dt-ubin__cat"><?= e($b['sumber']) ?></span>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+                <p class="dt-sumber">Sumber: <?= e($sumberGrup('ibadah')) ?>; <?= e($sumberGrup('fasilitas')) ?></p>
+            </section>
+            <?php endif; ?>
+
+            <!-- ==================== PERTANIAN ==================== -->
+            <?php if (count($grup('pertanian')) > 0): ?>
+            <section class="dt-bagian" id="pertanian" data-bagian>
+                <header class="dt-bagian__kepala">
+                    <h2 class="dt-h2" data-split>Pertanian</h2>
+                    <p class="dt-lead">Setiap petak mewakili 5 hektare sawah. Petak emas adalah lahan tidur yang dibuka kembali sejak 2024.</p>
+                </header>
+
+                <?php if ($petakTotal > 0): ?>
+                <div class="dt-panel dt-panel--emas" data-naik>
+                    <div class="dt-mosaik" data-mosaik aria-label="<?= e(angka($sawah)) ?> hektare sawah, <?= e(angka($tidur)) ?> hektare di antaranya lahan tidur yang dibuka kembali">
+                        <?php foreach (range(1, $petakTotal) as $i): ?><i class="<?= $i > $petakTotal - $petakTidur ? 't' : '' ?>" style="--i: <?= $i ?>"></i><?php endforeach; ?>
+                    </div>
+                    <div class="dt-panel__ket">
+                        <p class="dt-legenda"><i class="s"></i> Lahan sawah desa <strong><?= e(angka($sawah)) ?> ha</strong></p>
+                        <p class="dt-legenda"><i class="t"></i> Lahan tidur dibuka <strong><?= e(angka($tidur)) ?> ha</strong></p>
+                        <p class="dt-kecil">Petak digambar dibulatkan ke kelipatan 5 hektare.</p>
+                    </div>
+                </div>
+                <?php endif; ?>
+
+                <div class="dt-ubinan">
+                    <?php foreach ($grup('pertanian') as $i => $b): ?>
+                    <div class="dt-ubin" data-naik style="--d: <?= $i % 3 ?>">
+                        <span class="dt-ubin__label"><?= e($b['label']) ?></span>
+                        <strong class="dt-ubin__nilai"><span data-count="<?= e($b['nilai']) ?>" data-des="<?= $des($b['nilai']) ?>"><?= e($fmt($b['nilai'])) ?></span> <small><?= e($b['satuan']) ?></small></strong>
+                        <span class="dt-ubin__cat"><?= e($b['catatan']) ?></span>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+                <p class="dt-sumber">Sumber: <?= e($sumberGrup('pertanian')) ?></p>
+            </section>
+            <?php endif; ?>
+
+            <!-- ==================== EKONOMI ==================== -->
+            <?php if (count($eko) > 0): ?>
+            <section class="dt-bagian" id="ekonomi" data-bagian>
+                <header class="dt-bagian__kepala">
+                    <h2 class="dt-h2" data-split>Ekonomi</h2>
+                    <p class="dt-lead">Pasar, toko, dan koperasi. Data ini di tingkat Kecamatan Mauk.</p>
+                </header>
+                <div class="dt-blok" data-naik>
+                    <ul class="dt-baris dt-baris--lebar" data-in>
+                        <?php foreach ($eko as $i => $u): ?>
+                        <li style="--i: <?= $i ?>">
+                            <span class="dt-baris__nama"><?= e($u['label']) ?></span>
+                            <span class="dt-baris__bar"><i style="width: <?= e(persen_css($u['nilai'], $maksEko)) ?>%"></i></span>
+                            <span class="dt-baris__nilai"><?= e(angka($u['nilai'])) ?> <?= e($u['satuan']) ?></span>
+                        </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+                <p class="dt-sumber">Sumber: <?= e($sumberGrup('ekonomi')) ?></p>
+            </section>
+            <?php endif; ?>
+
+            <!-- ==================== INFRASTRUKTUR ==================== -->
+            <?php if (count($grup('infrastruktur')) > 0): ?>
+            <section class="dt-bagian" id="infrastruktur" data-bagian>
+                <header class="dt-bagian__kepala">
+                    <h2 class="dt-h2" data-split>Infrastruktur</h2>
+                    <p class="dt-lead">Cakupan layanan dasar di 12 desa Kecamatan Mauk, dan jalan usaha tani di desa.</p>
+                </header>
+                <div class="dt-ubinan">
+                    <?php foreach ($grup('infrastruktur') as $i => $b): ?>
+                    <div class="dt-ubin" data-naik style="--d: <?= $i % 3 ?>">
+                        <span class="dt-ubin__label"><?= e($b['label']) ?></span>
+                        <strong class="dt-ubin__nilai"><span data-count="<?= e($b['nilai']) ?>" data-des="<?= $des($b['nilai']) ?>"><?= e($fmt($b['nilai'])) ?></span> <small><?= e($b['satuan']) ?></small></strong>
+                        <?php if ($b['satuan'] === 'dari 12 desa'): ?>
+                        <span class="dt-dua-belas" data-in aria-hidden="true"><?php foreach (range(1, 12) as $k): ?><i class="<?= $k <= (int) $b['nilai'] ? 'on' : '' ?>" style="--i: <?= $k ?>"></i><?php endforeach; ?></span>
+                        <?php endif; ?>
+                        <span class="dt-ubin__cat"><?= e($b['catatan']) ?></span>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+                <p class="dt-sumber">Sumber: <?= e($sumberGrup('infrastruktur')) ?></p>
+            </section>
+            <?php endif; ?>
+
+            <!-- ==================== AGENDA ==================== -->
+            <?php if (count($agendaTampil) > 0): ?>
+            <section class="dt-bagian" id="agenda" data-bagian>
+                <header class="dt-bagian__kepala">
+                    <h2 class="dt-h2" data-split>Agenda kegiatan</h2>
+                </header>
+                <ul class="mm-agenda__daftar">
+                    <?php foreach ($agendaTampil as $i => $a): ?>
+                    <li data-naik style="--d: <?= $i ?>">
+                        <div class="mm-tgl"><b><?= $a['hari'] ?></b><span><?= $a['bulan'] ?></span></div>
+                        <div>
+                            <h3><?= e($a['judul']) ?></h3>
+                            <p><?= e($a['info']) ?></p>
+                        </div>
+                    </li>
+                    <?php endforeach; ?>
+                </ul>
+            </section>
+            <?php endif; ?>
+
+            <!-- ==================== SUMBER ==================== -->
+            <section class="dt-bagian" id="sumber" data-bagian>
+                <header class="dt-bagian__kepala">
+                    <h2 class="dt-h2" data-split>Sumber data</h2>
+                    <p class="dt-lead">Daftar rujukan yang dipakai di halaman ini. Kalau ada angka yang perlu diperbarui, kabari kami lewat halaman kontak.</p>
+                </header>
+                <ul class="dt-rujukan">
+                    <?php foreach ($daftarSumber as $s): ?>
+                    <li data-naik><?= e($s) ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            </section>
+
         </div>
-
     </div>
 </div>
-
-<!-- ==================== CHART.JS INTERACTIVE INITIALIZATION ==================== -->
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    // 1. Chart Gender (Doughnut)
-    const ctxGender = document.getElementById('chartGender');
-    if (ctxGender) {
-        new Chart(ctxGender, {
-            type: 'doughnut',
-            data: {
-                labels: ['Laki-laki', 'Perempuan'],
-                datasets: [{
-                    data: [<?= (float) $laki ?>, <?= (float) $perempuan ?>],
-                    backgroundColor: ['#10B981', '#FBBF24'],
-                    borderColor: '#0E1411',
-                    borderWidth: 4,
-                    hoverOffset: 6
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: false }
-                },
-                cutout: '72%'
-            }
-        });
-    }
-
-    // 2. Chart Mata Pencaharian (Bar)
-    const ctxPekerjaan = document.getElementById('chartPekerjaan');
-    if (ctxPekerjaan) {
-        new Chart(ctxPekerjaan, {
-            type: 'bar',
-            data: {
-                labels: ['Petani / Pekebun', 'Buruh Tambak / Nelayan', 'Karyawan Swasta', 'Pedagang / Wiraswasta', 'PNS / Guru / Aparat'],
-                datasets: [{
-                    label: 'Estimasi Jumlah Jiwa',
-                    data: [1420, 850, 910, 520, 220],
-                    backgroundColor: '#10B981',
-                    borderRadius: 8,
-                    hoverBackgroundColor: '#34D399'
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: false }
-                },
-                scales: {
-                    x: {
-                        ticks: { color: '#9CA3AF', font: { family: 'Inter', size: 11 } },
-                        grid: { display: false }
-                    },
-                    y: {
-                        ticks: { color: '#9CA3AF', font: { family: 'Inter', size: 11 } },
-                        grid: { color: 'rgba(255, 255, 255, 0.05)' }
-                    }
-                }
-            }
-        });
-    }
-
-    // 3. Chart Pertanian & Produksi Komoditas
-    const ctxPertanian = document.getElementById('chartPertanian');
-    if (ctxPertanian) {
-        new Chart(ctxPertanian, {
-            type: 'bar',
-            data: {
-                labels: ['Padi Sawah (Ton)', 'Jagung Hibrida (Ton)', 'Ikan Bandeng Tambak (Ton)', 'Udang Windu (Ton)'],
-                datasets: [{
-                    label: 'Produksi Tahunan',
-                    data: [1680, 420, 180, 95],
-                    backgroundColor: ['#10B981', '#F59E0B', '#38BDF8', '#EC4899'],
-                    borderRadius: 8
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: false }
-                },
-                scales: {
-                    x: {
-                        ticks: { color: '#9CA3AF', font: { family: 'Inter', size: 11 } },
-                        grid: { display: false }
-                    },
-                    y: {
-                        ticks: { color: '#9CA3AF', font: { family: 'Inter', size: 11 } },
-                        grid: { color: 'rgba(255, 255, 255, 0.05)' }
-                    }
-                }
-            }
-        });
-    }
-});
-</script>
