@@ -66,7 +66,7 @@ if ($view !== 'dasbor' && $u) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title><?= e($judul) ?> | CMS <?= e($namaDesa) ?></title>
     <meta name="robots" content="noindex,nofollow">
-    <link rel="icon" href="<?= url('assets/img/tanda.svg') ?>?v=2" type="image/svg+xml">
+    <link rel="icon" href="<?= url('assets/foto/logo.jpg') ?>?v=2" type="image/jpeg">
 
     <!-- Tipografi sama dengan situs: Young Serif untuk judul, Inter untuk isi -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -140,8 +140,8 @@ if ($view !== 'dasbor' && $u) {
             <!-- Sidebar Brand Header -->
             <div class="h-16 px-6 border-b border-line flex items-center justify-between gap-3 shrink-0">
                 <a href="<?= url('/admin') ?>" class="flex items-center gap-3 group focus:outline-none">
-                    <span class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
-                        <svg viewBox="0 0 32 32" class="w-9 h-9" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#F4B836"/><path d="M16 27V11" stroke="#1F3B2D" stroke-width="2.4" stroke-linecap="round"/><path d="M16 11c-4 0-5-3-5-6 4 0 5 3 5 6zM16 11c4 0 5-3 5-6-4 0-5 3-5 6zM16 18c-4 0-5-3-5-6 4 0 5 3 5 6zM16 18c4 0 5-3 5-6-4 0-5 3-5 6z" fill="#2F7A48"/></svg>
+                    <span class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform bg-white border border-line p-0.5">
+                        <img src="<?= url('assets/foto/logo.jpg') ?>" alt="Logo Pemerintah Desa Marga Mulya" class="w-full h-full rounded-full object-contain">
                     </span>
                     <div class="flex flex-col">
                         <span class="font-display font-bold text-[17px] tracking-tight text-ink leading-tight group-hover:text-neutral-700 transition-colors">Marga Mulya</span>

@@ -5,6 +5,7 @@
 $jenisDari = static function (string $kategori): string {
     $n = mb_strtolower($kategori);
     foreach (['tani' => ['tani', 'pertanian', 'bumi', 'ternak', 'ikan', 'perikanan', 'beras', 'jagung'],
+              'wisata' => ['wisata', 'pantai', 'laut', 'bahari'],
               'makanan' => ['makan', 'kuliner', 'olahan', 'kue', 'warung'],
               'kerajinan' => ['kerajinan', 'anyam', 'kriya', 'fashion', 'jahit', 'konveksi'],
               'minuman' => ['minum', 'kopi', 'teh', 'jamu'],
@@ -17,7 +18,7 @@ $jenisDari = static function (string $kategori): string {
     }
     return 'umum';
 };
-$warnaJenis = ['tani' => '#E7F1CF', 'makanan' => '#FBE2CC', 'kerajinan' => '#F1E3C7', 'minuman' => '#FBEFC8', 'jasa' => '#DCE6EC', 'umum' => '#E1EED6'];
+$warnaJenis = ['tani' => '#E7F1CF', 'wisata' => '#DDF0F2', 'makanan' => '#FBE2CC', 'kerajinan' => '#F1E3C7', 'minuman' => '#FBEFC8', 'jasa' => '#DCE6EC', 'umum' => '#E1EED6'];
 $palet = ['#E5774A', '#2B8A96', '#E0A526', '#6E9A3C', '#C25B7A', '#5C7380'];
 $namaBaris = static function (string $nama): array {
     $b = explode("\n", wordwrap($nama, 17, "\n", true));

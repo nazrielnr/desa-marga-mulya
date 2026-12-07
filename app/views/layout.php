@@ -39,7 +39,7 @@ $gambarMeta = media($meta['gambar'] ?? 'assets/img/og.svg');
 $terkirim = isset($_GET['terkirim']) && $_GET['terkirim'] === '1';
 
 // Cerita edukatif dari maskot Kuntul persawahan Marga Mulya (mempertahankan ide asli)
-$luasKm2Teks = pengaturan('luas_km2', '6,14');
+$luasKm2Teks = pengaturan('luas_km2', '5,36');
 $luasHa = (float) str_replace(',', '.', $luasKm2Teks) * 100;
 $lapangan = $luasHa > 0 ? (int) round($luasHa / 0.714) : 0;
 $lahanTidur = (int) statistik_satu('pertanian', 'Lahan tidur dibuka');
@@ -118,7 +118,7 @@ foreach ($cariAgenda as $a) {
     <meta property="og:image" content="<?= e($gambarMeta) ?>">
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#0F3822">
-    <link rel="icon" href="<?= url('assets/img/tanda.svg') ?>?v=2" type="image/svg+xml">
+    <link rel="icon" href="<?= url('assets/foto/logo.jpg') ?>?v=2" type="image/jpeg">
 
     <!-- Deteksi preferensi animasi -->
     <script>

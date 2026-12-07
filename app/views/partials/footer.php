@@ -9,7 +9,7 @@ $telepon    = pengaturan('telepon');
 $whatsapp   = pengaturan('whatsapp');
 $email      = pengaturan('email');
 $jamLayanan = pengaturan('jam_layanan');
-$koordinat  = pengaturan('koordinat', '-6.0345, 106.5258');
+$koordinat  = pengaturan('koordinat', '-6.0364, 106.5317');
 ?>
 <footer class="hd-kaki">
     <svg class="hd-kaki__ombak" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 180 90, 360 0, 540 40 S 900 90, 1080 40 S 1320 10, 1440 40 V80 H0 Z" fill="#1F3B2D"/></svg>
@@ -17,7 +17,7 @@ $koordinat  = pengaturan('koordinat', '-6.0345, 106.5258');
         <div class="hd-kaki__grid">
             <div>
                 <a href="<?= url('/') ?>" class="hd-kaki__merek">
-                    <svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#F4B836"/><path d="M16 27V11" stroke="#1F3B2D" stroke-width="2.4" stroke-linecap="round"/><path d="M16 11c-4 0-5-3-5-6 4 0 5 3 5 6zM16 11c4 0 5-3 5-6-4 0-5 3-5 6zM16 18c-4 0-5-3-5-6 4 0 5 3 5 6zM16 18c4 0 5-3 5-6-4 0-5 3-5 6z" fill="#2F7A48"/></svg>
+                    <img src="<?= url('assets/foto/logo.jpg') ?>" alt="Logo Pemerintah Desa Marga Mulya" width="40" height="40" style="width: 40px; height: 40px; object-fit: contain; border-radius: 50%; background: #ffffff; padding: 2px; flex: none;">
                     <span><b>Marga Mulya</b><small>Kecamatan <?= e($kecamatan) ?>, <?= e($kabupaten) ?></small></span>
                 </a>
                 <p>Situs resmi Pemerintah <?= e($namaDesa) ?>. Tempat mencari kabar, data, dan layanan untuk warga desa.</p>

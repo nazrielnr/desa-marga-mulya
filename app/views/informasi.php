@@ -91,15 +91,24 @@ $geserCincin = round($keliling * (1 - min(100, $stunting) / 100), 1);
 
 $bln = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 $agendaTampil = [];
-foreach (array_slice($agenda ?? [], 0, 6) as $a) {
+foreach (array_slice($agenda ?? [], 0, 8) as $a) {
     $ts = strtotime($a['tanggal']);
     $agendaTampil[] = [
-        'hari'  => date('j', $ts),
-        'bulan' => $bln[(int) date('n', $ts) - 1],
-        'judul' => $a['judul'],
-        'info'  => implode(', ', array_filter([$a['waktu'], $a['lokasi']])),
+        'id'        => (int) ($a['id'] ?? 0),
+        'hari'      => date('j', $ts),
+        'bulan'     => $bln[(int) date('n', $ts) - 1],
+        'judul'     => $a['judul'],
+        'waktu'     => trim((string) ($a['waktu'] ?? '')),
+        'lokasi'    => trim((string) ($a['lokasi'] ?? '')),
+        'deskripsi' => (string) ($a['deskripsi'] ?? ''),
+        'gcal'      => agenda_google_calendar_url($a),
+        'gmaps'     => agenda_google_maps_url($a),
     ];
 }
+
+$pekerjaan = $grup('pekerjaan');
+$totalKerja = array_sum(array_map(static fn ($b) => (float) $b['nilai'], $pekerjaan)) ?: 1;
+$kerjaUtama = $pekerjaan[0] ?? null;
 
 $semuaBaris = [];
 foreach ($statistik as $kumpulan) {
@@ -111,6 +120,8 @@ $daftarSumber = sumber_unik($semuaBaris);
 
 $indeks = [
     'penduduk'      => 'Penduduk',
+    'pekerjaan'     => 'Mata pencaharian',
+    'agenda'        => 'Agenda',
     'umur'          => 'Umur',
     'pendidikan'    => 'Pendidikan',
     'kesehatan'     => 'Kesehatan',
@@ -118,7 +129,6 @@ $indeks = [
     'pertanian'     => 'Pertanian',
     'ekonomi'       => 'Ekonomi',
     'infrastruktur' => 'Infrastruktur',
-    'agenda'        => 'Agenda',
     'sumber'        => 'Sumber data',
 ];
 ?>
@@ -199,7 +209,89 @@ $indeks = [
                 </div>
                 <?php endif; ?>
 
+                <div class="mt-5 p-5 rounded-2xl bg-[#FBFDF7] border border-[#14301F]/12" data-naik>
+                    <p class="text-xs font-bold uppercase tracking-wider text-[#2E7D4F]">Apa artinya angka ini?</p>
+                    <p class="text-sm sm:text-base text-[#22362A] leading-relaxed mt-1.5">
+                        Dengan <strong><?= e(angka($total)) ?> jiwa</strong> di atas lahan <strong><?= e($fmt($luas)) ?> km²</strong>, kepadatan penduduk mencapai sekitar <strong>1.315 jiwa/km²</strong> dalam <?= $jumlahRw ?> RW dan <?= $jumlahRt ?> RT. Komposisi penduduk perempuan (<?= e(angka($perempuan)) ?> jiwa) sedikit lebih banyak dibanding laki-laki (<?= e(angka($laki)) ?> jiwa).
+                    </p>
+                </div>
+
                 <p class="dt-sumber">Sumber: <?= e($sumberGrup('penduduk')) ?>; <?= e($sumberGrup('wilayah')) ?></p>
+            </section>
+            <?php endif; ?>
+
+            <!-- ==================== MATA PENCAHARIAN / RATA-RATA PEKERJAAN ==================== -->
+            <?php if (count($pekerjaan) > 0): ?>
+            <section class="dt-bagian" id="pekerjaan" data-bagian>
+                <header class="dt-bagian__kepala">
+                    <h2 class="dt-h2" data-split>Mata pencaharian &amp; pekerjaan warga</h2>
+                    <p class="dt-lead">
+                        <?php if ($kerjaUtama): ?>
+                            Sebagian besar penduduk bermata pencaharian sebagai <strong><?= e(mb_strtolower($kerjaUtama['label'])) ?></strong> (<?= e(persen($kerjaUtama['nilai'], $totalKerja, 1)) ?>%), diikuti buruh pabrik/industri serta peternak dan petani.
+                        <?php else: ?>
+                            Sebaran mata pencaharian utama warga usia produktif di Desa Marga Mulya.
+                        <?php endif; ?>
+                    </p>
+                </header>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-[#FBFDF7] border border-[#14301F]/12 rounded-3xl p-5 sm:p-7" data-naik>
+                    <div class="lg:col-span-5 flex items-center justify-center">
+                        <div class="w-full max-w-[280px] aspect-square">
+                            <canvas id="chart-pekerjaan" aria-label="Grafik proporsi pekerjaan warga Desa Marga Mulya"></canvas>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 space-y-3">
+                        <h3 class="font-bold text-base text-[#14301F]">Rincian Sektor Pekerjaan</h3>
+                        <ul class="space-y-2.5">
+                            <?php foreach ($pekerjaan as $p): $persenP = (float) $p['nilai'] / $totalKerja * 100; ?>
+                            <li class="p-3 rounded-2xl bg-[#F2F6EA] border border-[#14301F]/10">
+                                <div class="flex items-center justify-between gap-2 text-sm font-semibold text-[#14301F]">
+                                    <span><?= e($p['label']) ?></span>
+                                    <span><?= e(angka($p['nilai'])) ?> jiwa (<?= e(number_format($persenP, 1, ',', '.')) ?>%)</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full bg-[#14301F]/10 mt-2 overflow-hidden">
+                                    <div class="h-full rounded-full bg-[#2E7D4F]" style="width: <?= round($persenP, 1) ?>%"></div>
+                                </div>
+                                <?php if ($p['catatan'] !== ''): ?>
+                                    <p class="text-xs text-[#66796D] mt-1"><?= e($p['catatan']) ?></p>
+                                <?php endif; ?>
+                            </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                </div>
+                <p class="dt-sumber">Sumber: <?= e($sumberGrup('pekerjaan')) ?></p>
+            </section>
+            <?php endif; ?>
+
+            <!-- ==================== AGENDA ==================== -->
+            <?php if (count($agendaTampil) > 0): ?>
+            <section class="dt-bagian" id="agenda" data-bagian>
+                <header class="dt-bagian__kepala">
+                    <h2 class="dt-h2" data-split>Agenda kegiatan</h2>
+                    <p class="dt-lead">Jadwal kegiatan warga dan pemerintahan desa lengkap dengan jam dan lokasi.</p>
+                </header>
+                <ul class="space-y-3">
+                    <?php foreach ($agendaTampil as $i => $a): ?>
+                    <li data-naik style="--d: <?= $i ?>" class="p-4 sm:p-5 rounded-2xl bg-white border border-[#111827]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-14 h-14 rounded-2xl bg-[#111827] text-white flex flex-col items-center justify-center shrink-0 leading-none">
+                                <b class="text-xl font-extrabold" style="color: #FFFFFF !important;"><?= $a['hari'] ?></b>
+                                <span class="text-[11px] font-bold uppercase mt-0.5" style="color: #FFFFFF !important;"><?= $a['bulan'] ?></span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-base leading-snug" style="color: #111827 !important;"><?= e($a['judul']) ?></h3>
+                                <?php if ($a['waktu'] !== ''): ?><p class="text-xs font-semibold mt-1" style="color: #111827 !important;">Jam: <?= e($a['waktu']) ?></p><?php endif; ?>
+                                <?php if ($a['lokasi'] !== ''): ?><p class="text-xs mt-0.5" style="color: #374151 !important;">Lokasi: <?= e($a['lokasi']) ?></p><?php endif; ?>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <a href="<?= e($a['gcal']) ?>" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-[#111827] hover:bg-[#374151] text-xs font-bold transition-colors" style="color: #FFFFFF !important;">+ Google Calendar</a>
+                            <a href="<?= e($a['gmaps']) ?>" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white border border-[#111827] hover:bg-[#F3F4F6] text-xs font-semibold transition-colors" style="color: #111827 !important;">Google Maps</a>
+                        </div>
+                    </li>
+                    <?php endforeach; ?>
+                </ul>
             </section>
             <?php endif; ?>
 
@@ -298,6 +390,11 @@ $indeks = [
                     </div>
                     <?php endforeach; ?>
                 </div>
+                <div class="mt-4 p-4 rounded-2xl bg-[#FBFDF7] border border-[#14301F]/12" data-naik>
+                    <p class="text-sm text-[#22362A] leading-relaxed">
+                        <strong class="text-[#14301F]">Catatan Kesehatan:</strong> Pelayanan kesehatan warga ditopang oleh 4 Posyandu aktif, Poliklinik desa, serta kunjungan rutin Puskesmas Keliling dari Puskesmas Mauk untuk pemantauan balita dan penurunan angka stunting.
+                    </p>
+                </div>
                 <p class="dt-sumber">Sumber: <?= e($sumberGrup('kesehatan')) ?></p>
             </section>
             <?php endif; ?>
@@ -359,6 +456,11 @@ $indeks = [
                     </div>
                     <?php endforeach; ?>
                 </div>
+                <div class="mt-4 p-4 rounded-2xl bg-[#FBFDF7] border border-[#14301F]/12" data-naik>
+                    <p class="text-sm text-[#22362A] leading-relaxed">
+                        <strong class="text-[#14301F]">Dari Lahan Tidur ke Produktif:</strong> Sebagian besar dari <?= e(angka($sawah)) ?> ha sawah desa merupakan lahan tadah hujan. Sejak 2024, <?= e(angka($tidur)) ?> ha lahan tidur berhasil dihidupkan kembali melalui pompanisasi bersama Smartfarm, sementara BUMDes Cipta Mulya Bersih memanen 1.930 kg jagung hibrida yang diserap Bulog.
+                    </p>
+                </div>
                 <p class="dt-sumber">Sumber: <?= e($sumberGrup('pertanian')) ?></p>
             </section>
             <?php endif; ?>
@@ -408,26 +510,6 @@ $indeks = [
             </section>
             <?php endif; ?>
 
-            <!-- ==================== AGENDA ==================== -->
-            <?php if (count($agendaTampil) > 0): ?>
-            <section class="dt-bagian" id="agenda" data-bagian>
-                <header class="dt-bagian__kepala">
-                    <h2 class="dt-h2" data-split>Agenda kegiatan</h2>
-                </header>
-                <ul class="mm-agenda__daftar">
-                    <?php foreach ($agendaTampil as $i => $a): ?>
-                    <li data-naik style="--d: <?= $i ?>">
-                        <div class="mm-tgl"><b><?= $a['hari'] ?></b><span><?= $a['bulan'] ?></span></div>
-                        <div>
-                            <h3><?= e($a['judul']) ?></h3>
-                            <p><?= e($a['info']) ?></p>
-                        </div>
-                    </li>
-                    <?php endforeach; ?>
-                </ul>
-            </section>
-            <?php endif; ?>
-
             <!-- ==================== SUMBER ==================== -->
             <section class="dt-bagian" id="sumber" data-bagian>
                 <header class="dt-bagian__kepala">
@@ -444,3 +526,39 @@ $indeks = [
         </div>
     </div>
 </div>
+
+<?php if (count($pekerjaan) > 0): ?>
+<script>
+(function () {
+    const canvas = document.getElementById('chart-pekerjaan');
+    if (!canvas || typeof Chart === 'undefined') return;
+    const labels = <?= json_encode(array_column($pekerjaan, 'label'), JSON_UNESCAPED_UNICODE) ?>;
+    const values = <?= json_encode(array_map(static fn ($p) => (float) $p['nilai'], $pekerjaan)) ?>;
+    new Chart(canvas, {
+        type: 'doughnut',
+        data: {
+            labels: labels,
+            datasets: [{
+                data: values,
+                backgroundColor: ['#14301F', '#2E7D4F', '#F2B544', '#2B8A96', '#6E9A3C', '#8FA096'],
+                borderWidth: 2,
+                borderColor: '#FBFDF7'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            cutout: '62%',
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        label: (ctx) => ` ${ctx.label}: ${Number(ctx.raw).toLocaleString('id-ID')} jiwa`
+                    }
+                }
+            }
+        }
+    });
+})();
+</script>
+<?php endif; ?>

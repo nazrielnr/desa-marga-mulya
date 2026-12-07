@@ -5,11 +5,11 @@ $terkirim   = isset($_GET['terkirim']) && $_GET['terkirim'] === '1';
 $alamat     = pengaturan('alamat', 'Jl. Raya Tanjung Kait, Kampung Bebulak');
 $kecamatan  = pengaturan('kecamatan', 'Mauk');
 $kabupaten  = pengaturan('kabupaten', 'Tangerang');
-$kodePos    = pengaturan('kode_pos', '15530');
+$kodePos    = pengaturan('kode_pos', '15532');
 $jamLayanan = pengaturan('jam_layanan', 'Senin–Jumat, jam kerja');
 $email      = pengaturan('email', '');
 $whatsapp   = pengaturan('whatsapp', '');
-$koordinat  = pengaturan('koordinat', '-6.0345, 106.5258');
+$koordinat  = pengaturan('koordinat', '-6.0364, 106.5317');
 ?>
 
 <style>

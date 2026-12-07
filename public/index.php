@@ -109,7 +109,8 @@ switch (true) {
             'sejarah'   => halaman_slug('sejarah'),
             'aparatur'  => semua_aparatur(),
             'fasilitas' => statistik_grup('fasilitas'),
-        ], 200, ['deskripsi' => 'Sejarah, visi dan misi, batas wilayah, serta susunan pemerintahan Desa Marga Mulya.']);
+            'agenda'    => agenda_mendatang(4),
+        ], 200, ['deskripsi' => 'Sejarah, visi dan misi, batas wilayah, peta fasilitas, serta susunan pemerintahan Desa Marga Mulya.']);
         break;
 
     case $jalur === '/informasi':

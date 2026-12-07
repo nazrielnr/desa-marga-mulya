@@ -32,7 +32,7 @@ $cocok = static function (string $jalur) use ($jalurAktif): bool {
     return $jalur === '/' ? $jalurAktif === '/' : str_starts_with($jalurAktif, $jalur);
 };
 
-$logoSvg = '<svg viewBox="0 0 32 32" class="mm-merek__logo" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#F4B836"/><path d="M16 27V11" stroke="#1F3B2D" stroke-width="2.4" stroke-linecap="round"/><path d="M16 11c-4 0-5-3-5-6 4 0 5 3 5 6zM16 11c4 0 5-3 5-6-4 0-5 3-5 6zM16 18c-4 0-5-3-5-6 4 0 5 3 5 6zM16 18c4 0 5-3 5-6-4 0-5 3-5 6z" fill="#2F7A48"/></svg>';
+$logoSvg = '<img src="' . e(url('assets/foto/logo.jpg')) . '" alt="Logo Pemerintah Desa Marga Mulya" class="mm-merek__logo" style="object-fit: contain; border-radius: 50%; background: #ffffff; padding: 2px;">';
 $menuWa = pengaturan('whatsapp', '');
 ?>
 <header class="mm-nav" id="site-header" data-nav>

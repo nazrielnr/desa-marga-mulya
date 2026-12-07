@@ -308,3 +308,41 @@ function foto_sumber_badge(?string $jalur, string $kreditDb = '', string $kelas 
 {
     return '';
 }
+
+/** Membuat tautan Tambah ke Google Calendar untuk satu item agenda. */
+function agenda_google_calendar_url(array $a): string
+{
+    $ts = strtotime((string) ($a['tanggal'] ?? 'now'));
+    $waktu = trim((string) ($a['waktu'] ?? ''));
+    $dates = date('Ymd', $ts) . '/' . date('Ymd', strtotime('+1 day', $ts));
+    if (preg_match('/(\d{1,2})[.:](\d{2})\s*[–\-]\s*(\d{1,2})[.:](\d{2})/', $waktu, $m)) {
+        $mulai = date('Ymd', $ts) . 'T' . sprintf('%02d%02d00', (int) $m[1], (int) $m[2]);
+        $selesai = date('Ymd', $ts) . 'T' . sprintf('%02d%02d00', (int) $m[3], (int) $m[4]);
+        $dates = $mulai . '/' . $selesai;
+    }
+
+    $lokasi = trim((string) ($a['lokasi'] ?? ''));
+    if ($lokasi !== '' && stripos($lokasi, 'Marga Mulya') === false) {
+        $lokasi .= ', Desa Marga Mulya, Kec. Mauk, Kab. Tangerang';
+    }
+    $detail = trim((string) ($a['deskripsi'] ?? ''));
+    if ($waktu !== '') {
+        $detail = 'Waktu: ' . $waktu . ($detail !== '' ? "\n" . $detail : '');
+    }
+    return 'https://calendar.google.com/calendar/render?' . http_build_query([
+        'action'   => 'TEMPLATE',
+        'text'     => (string) ($a['judul'] ?? 'Agenda Desa Marga Mulya'),
+        'dates'    => $dates,
+        'ctz'      => 'Asia/Jakarta',
+        'details'  => $detail,
+        'location' => $lokasi !== '' ? $lokasi : 'Desa Marga Mulya, Kec. Mauk, Kab. Tangerang',
+    ]);
+}
+
+/** Membuat tautan Google Maps untuk lokasi satu item agenda. */
+function agenda_google_maps_url(array $a): string
+{
+    $lokasi = trim((string) ($a['lokasi'] ?? ''));
+    $q = $lokasi !== '' ? $lokasi . ', Desa Marga Mulya, Mauk, Kabupaten Tangerang' : pengaturan('koordinat', '-6.0364, 106.5317');
+    return 'https://www.google.com/maps/search/?api=1&query=' . urlencode($q);
+}
