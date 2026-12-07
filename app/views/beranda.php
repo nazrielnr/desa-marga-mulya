@@ -362,9 +362,15 @@ $baris2 = array_reverse($galeriMuat);
             </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <style>
+        .mm-ba-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: start; }
+        @media (min-width: 1024px) { .mm-ba-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+        .mm-ba-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+        @media (min-width: 640px) { .mm-ba-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        </style>
+        <div class="mm-ba-grid">
             <!-- Sorotan Budaya -->
-            <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="mm-ba-cards">
                 <article class="rounded-3xl overflow-hidden bg-white/8 border border-white/15 flex flex-col">
                     <div class="aspect-[16/10] overflow-hidden relative">
                         <img src="<?= url('assets/foto/pawai-hut42-marga-mulya.jpg') ?>" alt="Pawai Tumpeng &amp; Sedekah Bumi Desa Marga Mulya" class="w-full h-full object-cover" loading="lazy">
@@ -388,7 +394,7 @@ $baris2 = array_reverse($galeriMuat);
             </div>
 
             <!-- Agenda Terdekat + Google Calendar & Google Maps (Hitam-Putih Kontras Tinggi) -->
-            <div class="lg:col-span-6 rounded-3xl bg-white text-[#111827] border border-white/20 p-5 sm:p-6 shadow-lg">
+            <div class="rounded-3xl bg-white text-[#111827] border border-white/20 p-5 sm:p-6 shadow-lg min-w-0">
                 <div class="pb-4 border-b border-[#111827]/15 mb-4">
                     <h3 class="mm-serif text-2xl" style="color: #111827 !important;">Agenda Terdekat</h3>
                 </div>

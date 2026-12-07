@@ -359,6 +359,74 @@ body.hal-profil {
 .bw-agenda a.bw-btn-putih:hover {
   background: #F3F4F6 !important;
 }
+.pr-peta-bar {
+  background-color: #14301F;
+  color: #FFFFFF !important;
+  padding: .9rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.pr-peta-bar span {
+  color: #FFFFFF !important;
+}
+.pr-peta-bar button {
+  color: #FFFFFF !important;
+  background-color: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .25);
+  padding: .4rem .8rem;
+  border-radius: 8px;
+  font-size: .75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pr-peta-bar button:hover {
+  background-color: rgba(255, 255, 255, .28);
+}
+.pr-peta-bar button#peta-reset {
+  background-color: #F2B544 !important;
+  color: #14301F !important;
+  border-color: #F2B544 !important;
+}
+.pr-peta-bawah {
+  padding: 1.25rem 1.5rem;
+  background-color: #F2F6EA;
+  border-top: 1px solid rgba(20, 48, 31, .12);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .pr-peta-bawah {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+.pr-agenda-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .85rem;
+}
+@media (min-width: 768px) {
+  .pr-agenda-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.pr-budaya-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+@media (min-width: 768px) {
+  .pr-budaya-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 </style>
 
 <div class="hl hl-profil">
@@ -539,15 +607,15 @@ body.hal-profil {
 
                 <div class="pr-peta-kotak">
                     <!-- Toolbar Peta -->
-                    <div class="px-5 py-3.5 bg-[#14301F] text-white flex flex-wrap items-center justify-between gap-3">
+                    <div class="pr-peta-bar">
                         <div class="flex items-center gap-2 text-sm font-semibold">
-                            <span class="w-2.5 h-2.5 rounded-full bg-[#F2B544]"></span>
+                            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: #F2B544;"></span>
                             <span>Peta Interaktif Desa Marga Mulya (6°02'11"S 106°31'54"E)</span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <button type="button" id="peta-zoom-in" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold cursor-pointer">+ Zoom In</button>
-                            <button type="button" id="peta-zoom-out" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold cursor-pointer">- Zoom Out</button>
-                            <button type="button" id="peta-reset" class="px-3 py-1.5 rounded-lg bg-[#F2B544] text-[#14301F] hover:bg-white text-xs font-bold cursor-pointer">Reset Peta</button>
+                            <button type="button" id="peta-zoom-in">+ Zoom In</button>
+                            <button type="button" id="peta-zoom-out">- Zoom Out</button>
+                            <button type="button" id="peta-reset">Reset Peta</button>
                         </div>
                     </div>
 
@@ -555,8 +623,8 @@ body.hal-profil {
                     <div id="profil-leaflet-map" aria-label="Peta interaktif Desa Marga Mulya yang dapat diperbesar dan diperkecil"></div>
 
                     <!-- Panel Sinkronisasi: Daftar Titik + Foto Fasilitas (muncul saat diklik) -->
-                    <div class="p-5 sm:p-6 bg-[#F2F6EA] border-t border-[#14301F]/12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                        <div class="lg:col-span-6 space-y-2 max-h-[380px] overflow-y-auto pr-1">
+                    <div class="pr-peta-bawah">
+                        <div class="space-y-2 max-h-[380px] overflow-y-auto pr-1 min-w-0">
                             <p class="text-xs font-bold uppercase tracking-wider text-[#66796D] mb-2">Pilih Titik Lokasi (<?= count($titikPeta) ?> titik)</p>
                             <?php foreach ($titikPeta as $t): ?>
                             <button type="button" class="pr-fasil-btn" data-peta-titik="<?= e($t['id']) ?>">
@@ -567,7 +635,7 @@ body.hal-profil {
                             <?php endforeach; ?>
                         </div>
 
-                        <div class="lg:col-span-6" id="peta-foto-panel">
+                        <div class="min-w-0" id="peta-foto-panel">
                             <div id="peta-foto-kosong" class="rounded-2xl border-2 border-dashed border-[#14301F]/20 bg-white/80 p-8 text-center flex flex-col items-center justify-center min-h-[260px]">
                                 <svg class="w-10 h-10 text-[#2E7D4F] mb-3" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                                 <p class="font-bold text-[#14301F] text-base">Ketuk titik di peta atau daftar lokasi</p>
@@ -624,7 +692,7 @@ body.hal-profil {
                         <h3 class="mm-serif text-2xl">Agenda Budaya &amp; Kegiatan Mendatang</h3>
                         <a href="<?= e(url('/informasi#agenda')) ?>" class="text-xs font-bold underline" style="color: #111827 !important;">Lihat semua agenda &rarr;</a>
                     </div>
-                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <ul class="pr-agenda-grid">
                         <?php foreach ($agendaBudaya as $a): ?>
                         <li class="p-4 rounded-2xl bg-[#F9FAFB] border border-[#111827]/15 flex flex-col justify-between gap-3">
                             <div class="flex items-start gap-3">
@@ -648,7 +716,7 @@ body.hal-profil {
                 </div>
                 <?php endif; ?>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="pr-budaya-grid">
                     <article class="rounded-3xl bg-[#FBFDF7] border border-[#14301F]/12 overflow-hidden flex flex-col">
                         <div class="aspect-[16/10] overflow-hidden relative bg-[#DCE5D5]">
                             <img src="<?= e(url('assets/foto/pawai-hut42-marga-mulya.jpg')) ?>" alt="Pawai HUT ke-42 dan Sedekah Bumi Desa Marga Mulya" class="w-full h-full object-cover" loading="lazy">
