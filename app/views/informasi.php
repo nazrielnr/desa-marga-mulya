@@ -120,7 +120,6 @@ $daftarSumber = sumber_unik($semuaBaris);
 
 $indeks = [
     'penduduk'      => 'Penduduk',
-    'pekerjaan'     => 'Mata pencaharian',
     'agenda'        => 'Agenda',
     'umur'          => 'Umur',
     'pendidikan'    => 'Pendidikan',
@@ -220,50 +219,6 @@ $indeks = [
             </section>
             <?php endif; ?>
 
-            <!-- ==================== MATA PENCAHARIAN / RATA-RATA PEKERJAAN ==================== -->
-            <?php if (count($pekerjaan) > 0): ?>
-            <section class="dt-bagian" id="pekerjaan" data-bagian>
-                <header class="dt-bagian__kepala">
-                    <h2 class="dt-h2" data-split>Mata pencaharian &amp; pekerjaan warga</h2>
-                    <p class="dt-lead">
-                        <?php if ($kerjaUtama): ?>
-                            Sebagian besar penduduk bermata pencaharian sebagai <strong><?= e(mb_strtolower($kerjaUtama['label'])) ?></strong> (<?= e(persen($kerjaUtama['nilai'], $totalKerja, 1)) ?>%), diikuti buruh pabrik/industri serta peternak dan petani.
-                        <?php else: ?>
-                            Sebaran mata pencaharian utama warga usia produktif di Desa Marga Mulya.
-                        <?php endif; ?>
-                    </p>
-                </header>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-[#FBFDF7] border border-[#14301F]/12 rounded-3xl p-5 sm:p-7" data-naik>
-                    <div class="lg:col-span-5 flex items-center justify-center">
-                        <div class="w-full max-w-[280px] aspect-square">
-                            <canvas id="chart-pekerjaan" aria-label="Grafik proporsi pekerjaan warga Desa Marga Mulya"></canvas>
-                        </div>
-                    </div>
-                    <div class="lg:col-span-7 space-y-3">
-                        <h3 class="font-bold text-base text-[#14301F]">Rincian Sektor Pekerjaan</h3>
-                        <ul class="space-y-2.5">
-                            <?php foreach ($pekerjaan as $p): $persenP = (float) $p['nilai'] / $totalKerja * 100; ?>
-                            <li class="p-3 rounded-2xl bg-[#F2F6EA] border border-[#14301F]/10">
-                                <div class="flex items-center justify-between gap-2 text-sm font-semibold text-[#14301F]">
-                                    <span><?= e($p['label']) ?></span>
-                                    <span><?= e(angka($p['nilai'])) ?> jiwa (<?= e(number_format($persenP, 1, ',', '.')) ?>%)</span>
-                                </div>
-                                <div class="w-full h-2 rounded-full bg-[#14301F]/10 mt-2 overflow-hidden">
-                                    <div class="h-full rounded-full bg-[#2E7D4F]" style="width: <?= round($persenP, 1) ?>%"></div>
-                                </div>
-                                <?php if ($p['catatan'] !== ''): ?>
-                                    <p class="text-xs text-[#66796D] mt-1"><?= e($p['catatan']) ?></p>
-                                <?php endif; ?>
-                            </li>
-                            <?php endforeach; ?>
-                        </ul>
-                    </div>
-                </div>
-                <p class="dt-sumber">Sumber: <?= e($sumberGrup('pekerjaan')) ?></p>
-            </section>
-            <?php endif; ?>
-
             <!-- ==================== AGENDA ==================== -->
             <?php if (count($agendaTampil) > 0): ?>
             <section class="dt-bagian" id="agenda" data-bagian>
@@ -273,9 +228,9 @@ $indeks = [
                 </header>
                 <ul class="space-y-3">
                     <?php foreach ($agendaTampil as $i => $a): ?>
-                    <li data-naik style="--d: <?= $i ?>" class="p-4 sm:p-5 rounded-2xl bg-white border border-[#111827]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <li data-naik style="--d: <?= $i ?>; background-color: #FFFFFF; border: 1.5px solid rgba(17, 24, 39, 0.2);" class="p-4 sm:p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div class="flex items-start gap-3.5">
-                            <div class="w-14 h-14 rounded-2xl bg-[#111827] text-white flex flex-col items-center justify-center shrink-0 leading-none">
+                            <div class="w-14 h-14 rounded-2xl flex flex-col items-center justify-center shrink-0 leading-none" style="background-color: #111827; color: #FFFFFF;">
                                 <b class="text-xl font-extrabold" style="color: #FFFFFF !important;"><?= $a['hari'] ?></b>
                                 <span class="text-[11px] font-bold uppercase mt-0.5" style="color: #FFFFFF !important;"><?= $a['bulan'] ?></span>
                             </div>
@@ -286,8 +241,8 @@ $indeks = [
                             </div>
                         </div>
                         <div class="flex flex-wrap items-center gap-2 shrink-0">
-                            <a href="<?= e($a['gcal']) ?>" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-[#111827] hover:bg-[#374151] text-xs font-bold transition-colors" style="color: #FFFFFF !important;">+ Google Calendar</a>
-                            <a href="<?= e($a['gmaps']) ?>" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white border border-[#111827] hover:bg-[#F3F4F6] text-xs font-semibold transition-colors" style="color: #111827 !important;">Google Maps</a>
+                            <a href="<?= e($a['gcal']) ?>" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-colors" style="background-color: #111827; color: #FFFFFF !important;">+ Google Calendar</a>
+                            <a href="<?= e($a['gmaps']) ?>" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors" style="background-color: #FFFFFF; color: #111827 !important; border: 1.5px solid #111827;">Google Maps</a>
                         </div>
                     </li>
                     <?php endforeach; ?>
@@ -526,39 +481,3 @@ $indeks = [
         </div>
     </div>
 </div>
-
-<?php if (count($pekerjaan) > 0): ?>
-<script>
-(function () {
-    const canvas = document.getElementById('chart-pekerjaan');
-    if (!canvas || typeof Chart === 'undefined') return;
-    const labels = <?= json_encode(array_column($pekerjaan, 'label'), JSON_UNESCAPED_UNICODE) ?>;
-    const values = <?= json_encode(array_map(static fn ($p) => (float) $p['nilai'], $pekerjaan)) ?>;
-    new Chart(canvas, {
-        type: 'doughnut',
-        data: {
-            labels: labels,
-            datasets: [{
-                data: values,
-                backgroundColor: ['#14301F', '#2E7D4F', '#F2B544', '#2B8A96', '#6E9A3C', '#8FA096'],
-                borderWidth: 2,
-                borderColor: '#FBFDF7'
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: true,
-            cutout: '62%',
-            plugins: {
-                legend: { display: false },
-                tooltip: {
-                    callbacks: {
-                        label: (ctx) => ` ${ctx.label}: ${Number(ctx.raw).toLocaleString('id-ID')} jiwa`
-                    }
-                }
-            }
-        }
-    });
-})();
-</script>
-<?php endif; ?>

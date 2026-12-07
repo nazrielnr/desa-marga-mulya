@@ -397,7 +397,7 @@ $baris2 = array_reverse($galeriMuat);
                     <?php foreach ($agendaTampil as $a): ?>
                     <li class="p-4 rounded-2xl bg-[#F9FAFB] border border-[#111827]/15 flex flex-col gap-3">
                         <div class="flex items-start gap-3.5 min-w-0">
-                            <div class="w-14 h-14 rounded-2xl bg-[#111827] text-white flex flex-col items-center justify-center shrink-0 leading-none">
+                            <div class="w-14 h-14 rounded-2xl flex flex-col items-center justify-center shrink-0 leading-none" style="background-color: #111827; color: #FFFFFF;">
                                 <b class="text-xl font-extrabold" style="color: #FFFFFF !important;"><?= e($a['hari']) ?></b>
                                 <span class="text-[11px] font-bold uppercase mt-0.5" style="color: #FFFFFF !important;"><?= e($a['bulan']) ?></span>
                             </div>
@@ -415,11 +415,11 @@ $baris2 = array_reverse($galeriMuat);
                             </div>
                         </div>
                         <div class="flex flex-wrap items-center gap-2 sm:pl-[4.35rem]">
-                            <a href="<?= e($a['gcal']) ?>" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#111827] hover:bg-[#374151] text-xs font-bold transition-colors" style="color: #FFFFFF !important;">
+                            <a href="<?= e($a['gcal']) ?>" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors" style="background-color: #111827; color: #FFFFFF !important;">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                                 Google Calendar
                             </a>
-                            <a href="<?= e($a['gmaps']) ?>" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-[#F3F4F6] border border-[#111827] text-xs font-semibold transition-colors" style="color: #111827 !important;">
+                            <a href="<?= e($a['gmaps']) ?>" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors" style="background-color: #FFFFFF; color: #111827 !important; border: 1.5px solid #111827;">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                                 Google Maps
                             </a>

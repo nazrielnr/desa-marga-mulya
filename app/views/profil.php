@@ -577,7 +577,7 @@ body.hal-profil {
                             <article id="peta-foto-isi" class="hidden rounded-2xl overflow-hidden bg-white border border-[#14301F]/15 shadow-sm">
                                 <div class="aspect-[16/10] bg-[#DCE5D5] relative overflow-hidden">
                                     <img id="peta-foto-img" src="" alt="" class="w-full h-full object-cover">
-                                    <span id="peta-foto-kat" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#14301F] text-xs font-bold" style="color: #FFFFFF !important;"></span>
+                                    <span id="peta-foto-kat" class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold" style="background-color: #14301F; color: #FFFFFF !important;"></span>
                                 </div>
                                 <div class="p-5">
                                     <h3 id="peta-foto-nama" class="mm-serif text-xl text-[#14301F]"></h3>
@@ -652,7 +652,7 @@ body.hal-profil {
                     <article class="rounded-3xl bg-[#FBFDF7] border border-[#14301F]/12 overflow-hidden flex flex-col">
                         <div class="aspect-[16/10] overflow-hidden relative bg-[#DCE5D5]">
                             <img src="<?= e(url('assets/foto/pawai-hut42-marga-mulya.jpg')) ?>" alt="Pawai HUT ke-42 dan Sedekah Bumi Desa Marga Mulya" class="w-full h-full object-cover" loading="lazy">
-                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#14301F] text-xs font-semibold" style="color: #FFFFFF !important;">Tradisi Tahunan</span>
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold" style="background-color: #14301F; color: #FFFFFF !important;">Tradisi Tahunan</span>
                         </div>
                         <div class="p-5 flex-1">
                             <h3 class="mm-serif text-xl text-[#14301F]">Sedekah Bumi &amp; Pawai Tumpeng</h3>
@@ -663,7 +663,7 @@ body.hal-profil {
                     <article class="rounded-3xl bg-[#FBFDF7] border border-[#14301F]/12 overflow-hidden flex flex-col">
                         <div class="aspect-[16/10] overflow-hidden relative bg-[#DCE5D5]">
                             <img src="<?= e(url('assets/foto/budaya2.webp')) ?>" alt="Pertunjukan Wayang Golek dan Seni Tradisi" class="w-full h-full object-cover" loading="lazy">
-                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#14301F] text-xs font-semibold" style="color: #FFFFFF !important;">Seni Pertunjukan</span>
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold" style="background-color: #14301F; color: #FFFFFF !important;">Seni Pertunjukan</span>
                         </div>
                         <div class="p-5 flex-1">
                             <h3 class="mm-serif text-xl text-[#14301F]">Wayang Golek &amp; Seni Rakyat</h3>
@@ -674,7 +674,7 @@ body.hal-profil {
                     <article class="rounded-3xl bg-[#FBFDF7] border border-[#14301F]/12 overflow-hidden flex flex-col">
                         <div class="aspect-[16/10] overflow-hidden relative bg-[#DCE5D5]">
                             <img src="<?= e(url('assets/foto/tanggul-bebulak-marga-mulya.jpg')) ?>" alt="Gotong Royong Warga Kampung Bebulak" class="w-full h-full object-cover" loading="lazy">
-                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#14301F] text-xs font-semibold" style="color: #FFFFFF !important;">Keguyuban Warga</span>
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold" style="background-color: #14301F; color: #FFFFFF !important;">Keguyuban Warga</span>
                         </div>
                         <div class="p-5 flex-1">
                             <h3 class="mm-serif text-xl text-[#14301F]">Gotong Royong &amp; Pengajian Akbar</h3>
