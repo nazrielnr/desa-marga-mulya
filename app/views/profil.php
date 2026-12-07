@@ -687,28 +687,28 @@ body.hal-profil {
                 </div>
 
                 <?php if (count($agendaBudaya) > 0): ?>
-                <div class="mb-8 bw-agenda p-6 sm:p-7">
-                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#111827]/15 mb-4">
-                        <h3 class="mm-serif text-2xl">Agenda Budaya &amp; Kegiatan Mendatang</h3>
-                        <a href="<?= e(url('/informasi#agenda')) ?>" class="text-xs font-bold underline" style="color: #111827 !important;">Lihat semua agenda &rarr;</a>
+                <div class="bw-agenda" style="margin-bottom: 2.25rem; padding: 1.5rem 1.75rem;">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(17,24,39,.15); margin-bottom: 1.1rem;">
+                        <h3 class="mm-serif text-2xl" style="margin: 0;">Agenda Budaya &amp; Kegiatan Mendatang</h3>
+                        <a href="<?= e(url('/informasi#agenda')) ?>" style="font-size: .8rem; font-weight: 700; text-decoration: underline; color: #111827 !important;">Lihat semua agenda &rarr;</a>
                     </div>
                     <ul class="pr-agenda-grid">
                         <?php foreach ($agendaBudaya as $a): ?>
-                        <li class="p-4 rounded-2xl bg-[#F9FAFB] border border-[#111827]/15 flex flex-col justify-between gap-3">
-                            <div class="flex items-start gap-3">
-                                <div class="w-12 h-12 rounded-xl bw-tgl flex flex-col items-center justify-center shrink-0 leading-none">
-                                    <b class="text-lg font-extrabold"><?= e($a['hari']) ?></b>
-                                    <span class="text-[10px] font-bold uppercase"><?= e($a['bulan']) ?></span>
+                        <li style="padding: 1.05rem; border-radius: 16px; background-color: #F9FAFB; border: 1px solid rgba(17,24,39,.15); display: flex; flex-direction: column; justify-content: space-between; gap: .85rem;">
+                            <div style="display: flex; align-items: flex-start; gap: .9rem;">
+                                <div class="bw-tgl" style="width: 54px; height: 54px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none; line-height: 1;">
+                                    <b style="font-size: 1.2rem; font-weight: 800;"><?= e($a['hari']) ?></b>
+                                    <span style="font-size: .68rem; font-weight: 700; text-transform: uppercase; margin-top: 3px;"><?= e($a['bulan']) ?></span>
                                 </div>
-                                <div>
-                                    <h4 class="font-bold text-sm leading-snug"><?= e($a['judul']) ?></h4>
-                                    <?php if ($a['waktu'] !== ''): ?><p class="text-xs font-semibold mt-1">Jam: <?= e($a['waktu']) ?></p><?php endif; ?>
-                                    <?php if ($a['lokasi'] !== ''): ?><p class="text-xs bw-muted mt-0.5">Lokasi: <?= e($a['lokasi']) ?></p><?php endif; ?>
+                                <div style="min-width: 0; flex: 1;">
+                                    <h4 style="margin: 0; font-weight: 700; font-size: .95rem; line-height: 1.35;"><?= e($a['judul']) ?></h4>
+                                    <?php if ($a['waktu'] !== ''): ?><p style="margin: .25rem 0 0; font-size: .78rem; font-weight: 600;">Jam: <?= e($a['waktu']) ?></p><?php endif; ?>
+                                    <?php if ($a['lokasi'] !== ''): ?><p class="bw-muted" style="margin: .15rem 0 0; font-size: .78rem; line-height: 1.4;">Lokasi: <?= e($a['lokasi']) ?></p><?php endif; ?>
                                 </div>
                             </div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <a href="<?= e($a['gcal']) ?>" target="_blank" rel="noopener noreferrer" class="bw-btn-hitam px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">+ Google Calendar</a>
-                                <a href="<?= e($a['gmaps']) ?>" target="_blank" rel="noopener noreferrer" class="bw-btn-putih px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Google Maps</a>
+                            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;">
+                                <a href="<?= e($a['gcal']) ?>" target="_blank" rel="noopener noreferrer" class="bw-btn-hitam" style="padding: .5rem .85rem; border-radius: 10px; font-size: .76rem; font-weight: 700; text-decoration: none;">+ Google Calendar</a>
+                                <a href="<?= e($a['gmaps']) ?>" target="_blank" rel="noopener noreferrer" class="bw-btn-putih" style="padding: .5rem .85rem; border-radius: 10px; font-size: .76rem; font-weight: 600; text-decoration: none;">Google Maps</a>
                             </div>
                         </li>
                         <?php endforeach; ?>

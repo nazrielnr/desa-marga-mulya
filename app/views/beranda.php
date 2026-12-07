@@ -341,103 +341,24 @@ $baris2 = array_reverse($galeriMuat);
             <?php endforeach; ?>
         </div>
 
-    </div>
-</section>
-
-<!-- ==================== 4b. KEBUDAYAAN & AGENDA DESA (DITONJOLKAN) ==================== -->
-<section class="mm-budaya-sorot" id="budaya-agenda" aria-labelledby="judul-budaya-agenda" style="background: linear-gradient(180deg, #14301F 0%, #0F2618 100%); color: #FFFFFF; padding-block: clamp(3.5rem, 6vw, 5.5rem);">
-    <div class="mm-wadah">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <?php if (count($agendaTampil) > 0): ?>
+        <div class="mm-agenda">
             <div>
-                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-[#F2B544] text-xs font-bold tracking-wider uppercase mb-3">
-                    <span class="w-2 h-2 rounded-full bg-[#F2B544]"></span>
-                    Kebudayaan &amp; Agenda Warga
-                </span>
-                <h2 class="mm-h2" id="judul-budaya-agenda" style="color: #FFFFFF;" data-split>Tradisi Hidup &amp; Jadwal Kegiatan Desa</h2>
-                <p class="mt-3 text-white/80 max-w-2xl text-base leading-relaxed">Dari Sedekah Bumi dan Wayang Golek hingga kerja bakti rutin—ikuti kegiatan warga Marga Mulya dan simpan jadwalnya langsung ke kalender Anda.</p>
+                <h2 class="mm-h2" data-split>Agenda terdekat</h2>
             </div>
-            <div class="flex flex-wrap gap-3 shrink-0">
-                <a href="<?= url('/profil#budaya') ?>" class="mm-btn mm-btn--terang" data-magnet>Lihat Budaya Desa</a>
-                <a href="<?= url('/informasi#agenda') ?>" class="mm-btn mm-btn--kaca" data-magnet>Semua Agenda</a>
-            </div>
+            <ul class="mm-agenda__daftar">
+                <?php foreach ($agendaTampil as $i => $a): ?>
+                <li data-naik style="--d: <?= $i ?>">
+                    <a href="<?= url('/profil#budaya') ?>" class="mm-tgl" title="Lihat detail agenda &amp; budaya di Profil Desa" style="text-decoration: none;"><b><?= $a['hari'] ?></b><span><?= $a['bulan'] ?></span></a>
+                    <div>
+                        <h3><a href="<?= url('/profil#budaya') ?>" style="color: inherit; text-decoration: none;"><?= e($a['judul']) ?></a></h3>
+                        <p><?= e(implode(', ', array_filter([$a['waktu'], $a['lokasi']]))) ?></p>
+                    </div>
+                </li>
+                <?php endforeach; ?>
+            </ul>
         </div>
-
-        <style>
-        .mm-ba-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: start; }
-        @media (min-width: 1024px) { .mm-ba-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-        .mm-ba-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-        @media (min-width: 640px) { .mm-ba-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-        </style>
-        <div class="mm-ba-grid">
-            <!-- Sorotan Budaya -->
-            <div class="mm-ba-cards">
-                <article class="rounded-3xl overflow-hidden bg-white/8 border border-white/15 flex flex-col">
-                    <div class="aspect-[16/10] overflow-hidden relative">
-                        <img src="<?= url('assets/foto/pawai-hut42-marga-mulya.jpg') ?>" alt="Pawai Tumpeng &amp; Sedekah Bumi Desa Marga Mulya" class="w-full h-full object-cover" loading="lazy">
-                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#F2B544] text-[#14301F] text-xs font-bold">Tradisi Tahunan</span>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col gap-2">
-                        <h3 class="mm-serif text-xl text-white">Sedekah Bumi &amp; Pawai Tumpeng</h3>
-                        <p class="text-sm text-white/80 leading-relaxed">Syukuran hasil bumi, perikanan, dan peternakan tiap 28 September memperingati hari jadi desa sejak 1983.</p>
-                    </div>
-                </article>
-                <article class="rounded-3xl overflow-hidden bg-white/8 border border-white/15 flex flex-col">
-                    <div class="aspect-[16/10] overflow-hidden relative">
-                        <img src="<?= url('assets/foto/budaya2.webp') ?>" alt="Wayang Golek dan Seni Tradisi Marga Mulya" class="w-full h-full object-cover" loading="lazy">
-                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#2E7D4F] text-xs font-bold" style="color: #FFFFFF !important;">Seni Rakyat</span>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col gap-2">
-                        <h3 class="mm-serif text-xl text-white">Wayang Golek &amp; Pengajian Akbar</h3>
-                        <p class="text-sm text-white/80 leading-relaxed">Pagelaran seni tradisi Sunda-Banten, pengajian warga, dan gotong royong lintas kampung di Bebulak &amp; Nagrek.</p>
-                    </div>
-                </article>
-            </div>
-
-            <!-- Agenda Terdekat + Google Calendar & Google Maps (Hitam-Putih Kontras Tinggi) -->
-            <div class="rounded-3xl bg-white text-[#111827] border border-white/20 p-5 sm:p-6 shadow-lg min-w-0">
-                <div class="pb-4 border-b border-[#111827]/15 mb-4">
-                    <h3 class="mm-serif text-2xl" style="color: #111827 !important;">Agenda Terdekat</h3>
-                </div>
-                <?php if (count($agendaTampil) > 0): ?>
-                <ul class="space-y-3">
-                    <?php foreach ($agendaTampil as $a): ?>
-                    <li class="p-4 rounded-2xl bg-[#F9FAFB] border border-[#111827]/15 flex flex-col gap-3">
-                        <div class="flex items-start gap-3.5 min-w-0">
-                            <div class="w-14 h-14 rounded-2xl flex flex-col items-center justify-center shrink-0 leading-none" style="background-color: #111827; color: #FFFFFF;">
-                                <b class="text-xl font-extrabold" style="color: #FFFFFF !important;"><?= e($a['hari']) ?></b>
-                                <span class="text-[11px] font-bold uppercase mt-0.5" style="color: #FFFFFF !important;"><?= e($a['bulan']) ?></span>
-                            </div>
-                            <div class="min-w-0 flex-1">
-                                <h4 class="font-bold text-base leading-snug" style="color: #111827 !important;"><?= e($a['judul']) ?></h4>
-                                <?php if ($a['waktu'] !== ''): ?>
-                                    <p class="text-xs font-semibold mt-1" style="color: #111827 !important;">Jam: <?= e($a['waktu']) ?></p>
-                                <?php endif; ?>
-                                <?php if ($a['lokasi'] !== ''): ?>
-                                    <p class="text-xs mt-0.5" style="color: #374151 !important;">Lokasi: <?= e($a['lokasi']) ?></p>
-                                <?php endif; ?>
-                                <?php if ($a['deskripsi'] !== ''): ?>
-                                    <p class="text-xs mt-1 line-clamp-2" style="color: #4B5563 !important;"><?= e($a['deskripsi']) ?></p>
-                                <?php endif; ?>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2 sm:pl-[4.35rem]">
-                            <a href="<?= e($a['gcal']) ?>" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors" style="background-color: #111827; color: #FFFFFF !important;">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                                Google Calendar
-                            </a>
-                            <a href="<?= e($a['gmaps']) ?>" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors" style="background-color: #FFFFFF; color: #111827 !important; border: 1.5px solid #111827;">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                                Google Maps
-                            </a>
-                        </div>
-                    </li>
-                    <?php endforeach; ?>
-                </ul>
-                <?php else: ?>
-                <p class="text-sm text-white/75">Belum ada agenda mendatang yang dijadwalkan.</p>
-                <?php endif; ?>
-            </div>
-        </div>
+        <?php endif; ?>
     </div>
 </section>
 

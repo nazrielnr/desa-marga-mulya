@@ -208,9 +208,9 @@ $indeks = [
                 </div>
                 <?php endif; ?>
 
-                <div class="mt-5 p-5 rounded-2xl bg-[#FBFDF7] border border-[#14301F]/12" data-naik>
-                    <p class="text-xs font-bold uppercase tracking-wider text-[#2E7D4F]">Apa artinya angka ini?</p>
-                    <p class="text-sm sm:text-base text-[#22362A] leading-relaxed mt-1.5">
+                <div data-naik style="margin-top: 1.25rem; padding: 1.15rem 1.35rem; border-radius: 18px; background-color: #FBFDF7; border: 1px solid rgba(20, 48, 31, 0.14);">
+                    <p style="margin: 0; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #2E7D4F;">Apa artinya angka ini?</p>
+                    <p style="margin: .4rem 0 0; font-size: .95rem; line-height: 1.65; color: #22362A;">
                         Dengan <strong><?= e(angka($total)) ?> jiwa</strong> di atas lahan <strong><?= e($fmt($luas)) ?> km²</strong>, kepadatan penduduk mencapai sekitar <strong>1.315 jiwa/km²</strong> dalam <?= $jumlahRw ?> RW dan <?= $jumlahRt ?> RT. Komposisi penduduk perempuan (<?= e(angka($perempuan)) ?> jiwa) sedikit lebih banyak dibanding laki-laki (<?= e(angka($laki)) ?> jiwa).
                     </p>
                 </div>
@@ -226,23 +226,35 @@ $indeks = [
                     <h2 class="dt-h2" data-split>Agenda kegiatan</h2>
                     <p class="dt-lead">Jadwal kegiatan warga dan pemerintahan desa lengkap dengan jam dan lokasi.</p>
                 </header>
-                <ul class="space-y-3">
+                <style>
+                .dt-ag-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .85rem; }
+                .dt-ag-item { background: #FFFFFF; border: 1.5px solid rgba(17,24,39,.18); border-radius: 18px; padding: 1.1rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+                .dt-ag-left { display: flex; align-items: flex-start; gap: 1rem; min-width: 0; flex: 1 1 320px; }
+                .dt-ag-tgl { width: 56px; height: 56px; border-radius: 14px; background: #111827; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none; line-height: 1; }
+                .dt-ag-tgl b { font-size: 1.25rem; font-weight: 800; color: #FFFFFF !important; }
+                .dt-ag-tgl span { font-size: .68rem; font-weight: 700; text-transform: uppercase; margin-top: 3px; color: #FFFFFF !important; }
+                .dt-ag-info h3 { margin: 0; font-size: 1.02rem; font-weight: 700; color: #111827 !important; line-height: 1.35; }
+                .dt-ag-info p { margin: .25rem 0 0; font-size: .82rem; line-height: 1.45; }
+                .dt-ag-aksi { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; flex: none; }
+                .dt-ag-aksi a { display: inline-flex; align-items: center; justify-content: center; padding: .52rem .9rem; border-radius: 10px; font-size: .78rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+                </style>
+                <ul class="dt-ag-list">
                     <?php foreach ($agendaTampil as $i => $a): ?>
-                    <li data-naik style="--d: <?= $i ?>; background-color: #FFFFFF; border: 1.5px solid rgba(17, 24, 39, 0.2);" class="p-4 sm:p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div class="flex items-start gap-3.5">
-                            <div class="w-14 h-14 rounded-2xl flex flex-col items-center justify-center shrink-0 leading-none" style="background-color: #111827; color: #FFFFFF;">
-                                <b class="text-xl font-extrabold" style="color: #FFFFFF !important;"><?= $a['hari'] ?></b>
-                                <span class="text-[11px] font-bold uppercase mt-0.5" style="color: #FFFFFF !important;"><?= $a['bulan'] ?></span>
+                    <li data-naik style="--d: <?= $i ?>" class="dt-ag-item">
+                        <div class="dt-ag-left">
+                            <div class="dt-ag-tgl">
+                                <b><?= $a['hari'] ?></b>
+                                <span><?= $a['bulan'] ?></span>
                             </div>
-                            <div>
-                                <h3 class="font-bold text-base leading-snug" style="color: #111827 !important;"><?= e($a['judul']) ?></h3>
-                                <?php if ($a['waktu'] !== ''): ?><p class="text-xs font-semibold mt-1" style="color: #111827 !important;">Jam: <?= e($a['waktu']) ?></p><?php endif; ?>
-                                <?php if ($a['lokasi'] !== ''): ?><p class="text-xs mt-0.5" style="color: #374151 !important;">Lokasi: <?= e($a['lokasi']) ?></p><?php endif; ?>
+                            <div class="dt-ag-info">
+                                <h3><?= e($a['judul']) ?></h3>
+                                <?php if ($a['waktu'] !== ''): ?><p style="font-weight: 600; color: #111827 !important;">Jam: <?= e($a['waktu']) ?></p><?php endif; ?>
+                                <?php if ($a['lokasi'] !== ''): ?><p style="color: #4B5563 !important;">Lokasi: <?= e($a['lokasi']) ?></p><?php endif; ?>
                             </div>
                         </div>
-                        <div class="flex flex-wrap items-center gap-2 shrink-0">
-                            <a href="<?= e($a['gcal']) ?>" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-colors" style="background-color: #111827; color: #FFFFFF !important;">+ Google Calendar</a>
-                            <a href="<?= e($a['gmaps']) ?>" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors" style="background-color: #FFFFFF; color: #111827 !important; border: 1.5px solid #111827;">Google Maps</a>
+                        <div class="dt-ag-aksi">
+                            <a href="<?= e($a['gcal']) ?>" target="_blank" rel="noopener noreferrer" style="background-color: #111827; color: #FFFFFF !important;">+ Google Calendar</a>
+                            <a href="<?= e($a['gmaps']) ?>" target="_blank" rel="noopener noreferrer" style="background-color: #FFFFFF; color: #111827 !important; border: 1.5px solid #111827;">Google Maps</a>
                         </div>
                     </li>
                     <?php endforeach; ?>
@@ -345,9 +357,9 @@ $indeks = [
                     </div>
                     <?php endforeach; ?>
                 </div>
-                <div class="mt-4 p-4 rounded-2xl bg-[#FBFDF7] border border-[#14301F]/12" data-naik>
-                    <p class="text-sm text-[#22362A] leading-relaxed">
-                        <strong class="text-[#14301F]">Catatan Kesehatan:</strong> Pelayanan kesehatan warga ditopang oleh 4 Posyandu aktif, Poliklinik desa, serta kunjungan rutin Puskesmas Keliling dari Puskesmas Mauk untuk pemantauan balita dan penurunan angka stunting.
+                <div data-naik style="margin-top: 1.25rem; padding: 1.15rem 1.35rem; border-radius: 18px; background-color: #FBFDF7; border: 1px solid rgba(20, 48, 31, 0.14);">
+                    <p style="margin: 0; font-size: .95rem; line-height: 1.65; color: #22362A;">
+                        <strong style="color: #14301F;">Catatan Kesehatan:</strong> Pelayanan kesehatan warga ditopang oleh 4 Posyandu aktif, Poliklinik desa, serta kunjungan rutin Puskesmas Keliling dari Puskesmas Mauk untuk pemantauan balita dan penurunan angka stunting.
                     </p>
                 </div>
                 <p class="dt-sumber">Sumber: <?= e($sumberGrup('kesehatan')) ?></p>
@@ -411,9 +423,9 @@ $indeks = [
                     </div>
                     <?php endforeach; ?>
                 </div>
-                <div class="mt-4 p-4 rounded-2xl bg-[#FBFDF7] border border-[#14301F]/12" data-naik>
-                    <p class="text-sm text-[#22362A] leading-relaxed">
-                        <strong class="text-[#14301F]">Dari Lahan Tidur ke Produktif:</strong> Sebagian besar dari <?= e(angka($sawah)) ?> ha sawah desa merupakan lahan tadah hujan. Sejak 2024, <?= e(angka($tidur)) ?> ha lahan tidur berhasil dihidupkan kembali melalui pompanisasi bersama Smartfarm, sementara BUMDes Cipta Mulya Bersih memanen 1.930 kg jagung hibrida yang diserap Bulog.
+                <div data-naik style="margin-top: 1.25rem; padding: 1.15rem 1.35rem; border-radius: 18px; background-color: #FBFDF7; border: 1px solid rgba(20, 48, 31, 0.14);">
+                    <p style="margin: 0; font-size: .95rem; line-height: 1.65; color: #22362A;">
+                        <strong style="color: #14301F;">Dari Lahan Tidur ke Produktif:</strong> Sebagian besar dari <?= e(angka($sawah)) ?> ha sawah desa merupakan lahan tadah hujan. Sejak 2024, <?= e(angka($tidur)) ?> ha lahan tidur berhasil dihidupkan kembali melalui pompanisasi bersama Smartfarm, sementara BUMDes Cipta Mulya Bersih memanen 1.930 kg jagung hibrida yang diserap Bulog.
                     </p>
                 </div>
                 <p class="dt-sumber">Sumber: <?= e($sumberGrup('pertanian')) ?></p>
