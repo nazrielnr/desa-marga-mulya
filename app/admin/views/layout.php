@@ -68,10 +68,10 @@ if ($view !== 'dasbor' && $u) {
     <meta name="robots" content="noindex,nofollow">
     <link rel="icon" href="<?= url('assets/foto/logo.jpg') ?>?v=2" type="image/jpeg">
 
-    <!-- Tipografi sama dengan situs: Young Serif untuk judul, Inter untuk isi -->
+    <!-- Tipografi mudah dibaca: Inter untuk judul dan isi -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -80,7 +80,7 @@ if ($view !== 'dasbor' && $u) {
             theme: {
                 extend: {
                     fontFamily: {
-                        display: ['Young Serif', 'Georgia', 'serif'],
+                        display: ['Inter', 'sans-serif'],
                         sans: ['Inter', 'sans-serif'],
                     },
                     colors: {
@@ -118,7 +118,7 @@ if ($view !== 'dasbor' && $u) {
     <!-- Custom Administrative & Form Polish CSS -->
     <link rel="stylesheet" href="<?= url('assets/css/admin.css') ?>?v=<?= APP_VERSION ?>">
 </head>
-<body class="bg-subtle text-ink font-sans text-[15.5px] min-h-screen antialiased selection:bg-padi selection:text-white" style="background-image: linear-gradient(180deg, rgba(242,246,234,0.88), rgba(242,246,234,0.96)), url('<?= url('assets/foto/kantor-desa-marga-mulya.jpg') ?>'); background-size: cover; background-attachment: fixed; background-position: center;">
+<body class="bg-subtle text-ink font-sans font-medium text-[15.5px] min-h-screen antialiased selection:bg-padi selection:text-white" style="background-image: linear-gradient(180deg, rgba(242,246,234,0.88), rgba(242,246,234,0.96)), url('<?= url('assets/foto/kantor-desa-marga-mulya.jpg') ?>'); background-size: cover; background-attachment: fixed; background-position: center;">
 <a href="#cms-isi" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-ink focus:text-white focus:rounded-lg focus:shadow-lg focus:outline-none">
     Langsung ke isi utama
 </a>

@@ -1,6 +1,11 @@
 <?php
 /** @var array $layanan */
+/** @var string|null $galat */
+/** @var array $lama */
 
+$diajukan   = isset($_GET['diajukan']) && $_GET['diajukan'] === '1';
+$galat      = $galat ?? null;
+$lama       = $lama ?? [];
 $jamLayanan = pengaturan('jam_layanan', '');
 $alamat     = pengaturan('alamat', '');
 $nomorWa    = preg_replace('/[^0-9]/', '', (string) pengaturan('whatsapp', ''));
@@ -136,7 +141,15 @@ $jumlahSurat = count($daftarLayanan);
                             <?php endforeach; ?>
                         </ul>
 
-                        <p class="ly-selesai">Berkas lengkap. Kamu bisa datang ke kantor desa.</p>
+                        <p class="ly-selesai">Berkas lengkap. Silakan lanjutkan pengajuan lewat formulir online di bawah atau bawa berkas ke kantor desa.</p>
+
+                        <div style="margin-top: 1.15rem; padding: 1rem 1.15rem; border-radius: 16px; background-color: #F2F6EA; border: 1px solid rgba(20,48,31,.14);">
+                            <p style="margin: 0; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #2E7D4F;">Langkah Lanjutan Setelah Syarat Lengkap</p>
+                            <ol style="margin: .45rem 0 0; padding-left: 1.15rem; font-size: .88rem; line-height: 1.6; color: #374151;">
+                                <li>Isi formulir <strong>Ajukan Surat Online</strong> di bawah agar petugas langsung memproses permohonan Anda, atau datang langsung ke <?= e($alamat) ?> (<?= e($jamLayanan) ?>).</li>
+                                <li>Tunjukkan berkas asli saat pengambilan surat di loket kantor desa (<?= e($l['biaya']) ?>).</li>
+                            </ol>
+                        </div>
 
                         <dl class="ly-meta">
                             <div><dt>Lama proses</dt><dd><?= e($l['durasi']) ?></dd></div>
@@ -144,6 +157,9 @@ $jumlahSurat = count($daftarLayanan);
                         </dl>
 
                         <div class="ly-aksi">
+                            <a href="#ajukan-surat" data-gulir-ke="#ajukan-surat" class="mm-btn mm-btn--gelap" data-pilih-surat="<?= e($l['nama']) ?>">
+                                Ajukan surat ini online
+                            </a>
                             <button type="button" class="mm-btn mm-btn--garis" data-cek-salin>
                                 <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
                                 Salin daftar berkas
@@ -160,6 +176,82 @@ $jumlahSurat = count($daftarLayanan);
         </div>
     </section>
     <?php endif; ?>
+
+    <!-- ==================== AJUKAN SURAT ONLINE ==================== -->
+    <section class="mm-wadah" id="ajukan-surat" aria-labelledby="judul-ajukan" style="margin-top: 2.5rem; margin-bottom: 2.5rem;">
+        <style>
+        .ly-ajukan-box { background: #FFFFFF; border: 1.5px solid rgba(20,48,31,.16); border-radius: 28px; padding: clamp(1.5rem, 3.5vw, 2.5rem); box-shadow: 0 18px 40px -28px rgba(20,48,31,.25); }
+        .ly-ajukan-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.25rem; }
+        @media (min-width: 768px) { .ly-ajukan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        .ly-ajukan-full { grid-column: 1 / -1; }
+        .ly-ajukan-label { display: block; font-size: .82rem; font-weight: 700; color: #171717; margin-bottom: .35rem; }
+        .ly-ajukan-input { width: 100%; padding: .78rem 1rem; border-radius: 12px; border: 1.5px solid rgba(20,48,31,.2); background: #FBFCF7; color: #171717; font-size: .95rem; font-family: inherit; }
+        .ly-ajukan-input:focus { outline: none; border-color: #2E7D4F; background: #FFFFFF; }
+        </style>
+        <div class="ly-ajukan-box">
+            <div style="max-width: 62ch;">
+                <p class="dt-kecil" style="margin-bottom: .4rem;">Pengajuan Online</p>
+                <h2 class="dt-h2" id="judul-ajukan">Ajukan Surat Melalui Website</h2>
+                <p class="dt-lead" style="margin-top: .5rem;">Isi data di bawah untuk mendaftarkan permohonan surat. Petugas desa akan menerima pengajuan Anda di sistem dan menghubungi via WhatsApp saat surat siap diambil.</p>
+            </div>
+
+            <?php if ($diajukan): ?>
+            <div role="status" style="margin-top: 1.25rem; padding: 1rem 1.25rem; border-radius: 16px; background-color: #ECFDF5; border: 1.5px solid #2E7D4F; color: #14532D; font-size: .95rem; font-weight: 600;">
+                Permohonan surat Anda berhasil dikirim ke petugas desa. Silakan siapkan berkas asli sesuai daftar syarat untuk verifikasi saat pengambilan di kantor desa.
+            </div>
+            <?php endif; ?>
+
+            <?php if ($galat): ?>
+            <div role="alert" style="margin-top: 1.25rem; padding: 1rem 1.25rem; border-radius: 16px; background-color: #FEF2F2; border: 1.5px solid #DC2626; color: #991B1B; font-size: .95rem; font-weight: 600;">
+                <?= e($galat) ?>
+            </div>
+            <?php endif; ?>
+
+            <form action="<?= url('/layanan/ajukan') ?>" method="post" class="ly-ajukan-grid">
+                <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+                <div style="position:absolute;left:-9999px;opacity:0"><input type="text" name="jebakan" tabindex="-1" autocomplete="off"></div>
+
+                <div class="ly-ajukan-full">
+                    <label for="aj-jenis" class="ly-ajukan-label">Jenis Surat yang Diajukan</label>
+                    <select id="aj-jenis" name="jenis_surat" required class="ly-ajukan-input">
+                        <option value="">-- Pilih jenis surat --</option>
+                        <?php foreach ($daftarLayanan as $l): $sel = (($lama['jenisSurat'] ?? '') === $l['nama']) ? ' selected' : ''; ?>
+                        <option value="<?= e($l['nama']) ?>"<?= $sel ?>><?= e($l['nama']) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="aj-nama" class="ly-ajukan-label">Nama Lengkap Pemohon</label>
+                    <input id="aj-nama" type="text" name="nama" required value="<?= e($lama['nama'] ?? '') ?>" placeholder="Sesuai KTP" class="ly-ajukan-input">
+                </div>
+
+                <div>
+                    <label for="aj-nik" class="ly-ajukan-label">NIK (Opsional)</label>
+                    <input id="aj-nik" type="text" name="nik" maxlength="20" value="<?= e($lama['nik'] ?? '') ?>" placeholder="16 digit NIK" class="ly-ajukan-input">
+                </div>
+
+                <div>
+                    <label for="aj-telp" class="ly-ajukan-label">Nomor WhatsApp / Telepon Aktif</label>
+                    <input id="aj-telp" type="tel" name="telepon" required value="<?= e($lama['telepon'] ?? '') ?>" placeholder="Contoh: 0812xxxxxxxx" class="ly-ajukan-input">
+                </div>
+
+                <div>
+                    <label for="aj-rt" class="ly-ajukan-label">Alamat / Kampung &amp; RT/RW</label>
+                    <input id="aj-rt" type="text" name="alamat_rt" value="<?= e($lama['alamatRt'] ?? '') ?>" placeholder="Contoh: Kp. Bebulak RT 003/RW 003" class="ly-ajukan-input">
+                </div>
+
+                <div class="ly-ajukan-full">
+                    <label for="aj-keperluan" class="ly-ajukan-label">Keperluan Surat</label>
+                    <textarea id="aj-keperluan" name="keperluan" rows="3" required placeholder="Jelaskan singkat keperluan surat (contoh: syarat melamar kerja / pengajuan rekening / izin usaha)" class="ly-ajukan-input"><?= e($lama['keperluan'] ?? '') ?></textarea>
+                </div>
+
+                <div class="ly-ajukan-full" style="margin-top: .25rem;">
+                    <button type="submit" class="mm-btn mm-btn--gelap" data-magnet>Kirim Pengajuan Surat</button>
+                </div>
+            </form>
+        </div>
+    </section>
 
     <!-- ==================== PERJALANAN SURAT (gulir mengikuti kertas) ==================== -->
     <section class="sj" id="perjalanan" data-surat aria-label="Perjalanan sebuah surat">
@@ -261,5 +353,14 @@ document.addEventListener('DOMContentLoaded', function () {
             input.focus();
         });
     }
+
+    var selectSurat = document.getElementById('aj-jenis');
+    document.querySelectorAll('[data-pilih-surat]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            if (selectSurat) {
+                selectSurat.value = btn.getAttribute('data-pilih-surat') || '';
+            }
+        });
+    });
 });
 </script>

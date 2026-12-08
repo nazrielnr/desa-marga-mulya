@@ -4,26 +4,34 @@ declare(strict_types=1);
 /** @var array $semua */
 $kelompok = [
     'Identitas Utama Desa' => [
-        'ket' => 'Nama desa, alamat kantor, dan letak geografis administratif.',
-        'kunci' => ['nama_desa', 'kecamatan', 'kabupaten', 'provinsi', 'alamat', 'kode_pos', 'koordinat'],
+        'ket' => 'Nama desa, kode wilayah, alamat kantor, dan tahun berdiri.',
+        'kunci' => ['nama_desa', 'kode_wilayah', 'tahun_berdiri', 'kecamatan', 'kabupaten', 'provinsi', 'alamat', 'kode_pos', 'koordinat'],
     ],
     'Kontak & Layanan Publik' => [
         'ket' => 'Saluran komunikasi resmi untuk warga dan pengunjung.',
-        'kunci' => ['telepon', 'whatsapp', 'email', 'jam_layanan'],
+        'kunci' => ['telepon', 'whatsapp', 'email', 'instagram', 'situs_resmi', 'jam_layanan'],
     ],
-    'Wilayah & Geografis' => [
-        'ket' => 'Informasi luas wilayah, batas daerah, dusun, dan RT.',
-        'kunci' => ['luas_total', 'ketinggian', 'jumlah_dusun', 'jumlah_rt', 'jarak_kecamatan', 'jarak_kabupaten', 'peta_skala', 'tahun_data', 'batas_utara', 'batas_timur', 'batas_selatan', 'batas_barat'],
+    'Wilayah, Batas & Status Desa' => [
+        'ket' => 'Luas wilayah, pembagian RW/RT, batas daerah, dan skor Indeks Desa.',
+        'kunci' => ['luas_km2', 'luas_wilayah', 'luas_kecamatan', 'ketinggian', 'jumlah_rw', 'jumlah_rt', 'jarak_kecamatan', 'jarak_kabupaten', 'peta_skala', 'tahun_data', 'idm_skor', 'idm_status', 'batas_utara', 'batas_timur', 'batas_selatan', 'batas_barat', 'batas_kecamatan_utara', 'batas_kecamatan_timur', 'batas_kecamatan_selatan', 'batas_kecamatan_barat'],
     ],
     'Musim, Sambutan & Visi Misi' => [
-        'ket' => 'Status siklus panen desa, sambutan kepala desa, serta visi & misi.',
-        'kunci' => ['musim_label', 'musim_tahap', 'musim_catatan', 'sambutan_judul', 'sambutan_isi', 'kepala_desa_nama', 'masa_jabatan', 'visi', 'misi'],
+        'ket' => 'Status siklus tanam desa, kepala desa menjabat, sambutan, serta visi & misi.',
+        'kunci' => ['kepala_desa', 'masa_jabatan', 'musim_label', 'musim_tahap', 'musim_catatan', 'sambutan_judul', 'sambutan_isi', 'visi', 'misi'],
     ],
-    'Catatan Halaman Data & Statistik' => [
-        'ket' => 'Keterangan tambahan untuk tabel dan grafik pada halaman informasi publik.',
-        'kunci' => ['catatan_kependudukan', 'catatan_pekerjaan', 'catatan_pendidikan', 'catatan_agama', 'catatan_kesehatan', 'catatan_pertanian', 'catatan_ekonomi', 'catatan_infrastruktur'],
+    'Catatan Halaman Data & Profil' => [
+        'ket' => 'Keterangan sumber untuk tabel dan grafik pada halaman informasi publik.',
+        'kunci' => ['catatan_kependudukan', 'catatan_umur', 'catatan_pekerjaan', 'catatan_pendidikan', 'catatan_kesehatan', 'catatan_pertanian', 'catatan_ekonomi', 'catatan_infrastruktur', 'catatan_aparatur', 'catatan_batas'],
     ],
 ];
+
+$labelRapi = static function (array $s): string {
+    $ket = trim((string) ($s['keterangan'] ?? ''));
+    if ($ket !== '') {
+        return $ket;
+    }
+    return ucwords(str_replace('_', ' ', (string) ($s['kunci'] ?? '')));
+};
 
 $peta = [];
 foreach ($semua as $s) {
@@ -65,14 +73,9 @@ $terpakai = [];
                         $panjang = mb_strlen($s['nilai']) > 90 || in_array($k, ['sambutan_isi', 'visi', 'misi', 'musim_catatan'], true);
                     ?>
                         <div class="space-y-1.5 <?= $panjang ? 'md:col-span-2' : '' ?>">
-                            <div class="flex items-center justify-between">
-                                <label for="<?= e($idBidang) ?>" class="block text-[13px] font-semibold text-ink">
-                                    <?= e($s['keterangan'] !== '' ? $s['keterangan'] : $k) ?>
-                                </label>
-                                <span class="text-[10px] font-mono text-tertiary bg-neutral-100 px-1.5 py-0.5 rounded">
-                                    <?= e($k) ?>
-                                </span>
-                            </div>
+                            <label for="<?= e($idBidang) ?>" class="block text-[13px] font-semibold text-ink">
+                                <?= e($labelRapi($s)) ?>
+                            </label>
 
                             <?php if ($panjang): ?>
                                 <textarea
@@ -110,7 +113,7 @@ $terpakai = [];
                     <?php foreach ($lain as $s): ?>
                         <div class="space-y-1.5">
                             <label for="set-<?= e($s['kunci']) ?>" class="block text-[13px] font-semibold text-ink">
-                                <?= e($s['keterangan'] !== '' ? $s['keterangan'] : $s['kunci']) ?>
+                                <?= e($labelRapi($s)) ?>
                             </label>
                             <input
                                 type="text"

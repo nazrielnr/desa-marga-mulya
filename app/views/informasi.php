@@ -130,6 +130,12 @@ $indeks = [
     'infrastruktur' => 'Infrastruktur',
     'sumber'        => 'Sumber data',
 ];
+$cakupanBadge = static function (string $cakupan, string $tahun): string {
+    return '<div style="display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.65rem;">'
+        . '<span style="display:inline-flex;align-items:center;padding:.28rem .72rem;border-radius:999px;background:#E6F4F1;color:#0F766E;font-size:.74rem;font-weight:700;">Cakupan: ' . e($cakupan) . '</span>'
+        . '<span style="display:inline-flex;align-items:center;padding:.28rem .72rem;border-radius:999px;background:#F3F4F6;color:#374151;font-size:.74rem;font-weight:700;">Tahun Data: ' . e($tahun) . '</span>'
+        . '</div>';
+};
 ?>
 
 <div class="dt">
@@ -166,6 +172,7 @@ $indeks = [
             <?php if ($total > 0): ?>
             <section class="dt-bagian" id="penduduk" data-bagian>
                 <header class="dt-bagian__kepala">
+                    <?= $cakupanBadge('Desa Marga Mulya & 12 Desa Kec. Mauk', '2025 / 2026') ?>
                     <h2 class="dt-h2" data-split>Penduduk</h2>
                     <p class="dt-lead"><?= e(angka($total)) ?> jiwa tinggal di Marga Mulya<?= $peringkat > 0 ? ', desa dengan wilayah terluas nomor ' . $peringkat . ' di Kecamatan Mauk' : '' ?>.</p>
                 </header>
@@ -266,6 +273,7 @@ $indeks = [
             <?php if (count($umur) > 0): ?>
             <section class="dt-bagian" id="umur" data-bagian>
                 <header class="dt-bagian__kepala">
+                    <?= $cakupanBadge('Kecamatan Mauk (96.883 jiwa)', '2025 (BPS KCDA 2026)') ?>
                     <h2 class="dt-h2" data-split>Sebaran umur</h2>
                     <p class="dt-lead">Ini data seluruh Kecamatan Mauk. Data umur tingkat desa belum tersedia.</p>
                 </header>
@@ -290,6 +298,7 @@ $indeks = [
             <?php if (count($pend) > 0): ?>
             <section class="dt-bagian" id="pendidikan" data-bagian>
                 <header class="dt-bagian__kepala">
+                    <?= $cakupanBadge('Desa Marga Mulya & Kecamatan Mauk', '2017 & 2025/2026') ?>
                     <h2 class="dt-h2" data-split>Pendidikan</h2>
                     <p class="dt-lead">Jumlah murid per jenjang di Kecamatan Mauk, dan dua sekolah yang ada di desa.</p>
                 </header>
@@ -326,6 +335,7 @@ $indeks = [
             <?php if (count($grup('kesehatan')) > 0): ?>
             <section class="dt-bagian" id="kesehatan" data-bagian>
                 <header class="dt-bagian__kepala">
+                    <?= $cakupanBadge('Desa Marga Mulya & Kecamatan Mauk', '2017–2023 & 2026') ?>
                     <h2 class="dt-h2" data-split>Kesehatan</h2>
                     <p class="dt-lead">Fasilitas dan tenaga kesehatan, serta kondisi stunting di desa.</p>
                 </header>
@@ -370,6 +380,7 @@ $indeks = [
             <?php if (count($grup('ibadah')) + count($grup('fasilitas')) > 0): ?>
             <section class="dt-bagian" id="sarana" data-bagian>
                 <header class="dt-bagian__kepala">
+                    <?= $cakupanBadge('Desa Marga Mulya', '2011–2021') ?>
                     <h2 class="dt-h2" data-split>Ibadah dan sarana desa</h2>
                     <p class="dt-lead">Tempat ibadah, gedung pemerintahan, dan sarana olahraga di tingkat desa.</p>
                 </header>
@@ -397,6 +408,7 @@ $indeks = [
             <?php if (count($grup('pertanian')) > 0): ?>
             <section class="dt-bagian" id="pertanian" data-bagian>
                 <header class="dt-bagian__kepala">
+                    <?= $cakupanBadge('Desa Marga Mulya & Kecamatan Mauk', '2017–2026') ?>
                     <h2 class="dt-h2" data-split>Pertanian</h2>
                     <p class="dt-lead">Setiap petak mewakili 5 hektare sawah. Petak emas adalah lahan tidur yang dibuka kembali sejak 2024.</p>
                 </header>
@@ -436,6 +448,7 @@ $indeks = [
             <?php if (count($eko) > 0): ?>
             <section class="dt-bagian" id="ekonomi" data-bagian>
                 <header class="dt-bagian__kepala">
+                    <?= $cakupanBadge('Kecamatan Mauk (12 Desa) & BUMDes Desa', '2025 / 2026') ?>
                     <h2 class="dt-h2" data-split>Ekonomi</h2>
                     <p class="dt-lead">Pasar, toko, dan koperasi. Data ini di tingkat Kecamatan Mauk.</p>
                 </header>
@@ -458,6 +471,7 @@ $indeks = [
             <?php if (count($grup('infrastruktur')) > 0): ?>
             <section class="dt-bagian" id="infrastruktur" data-bagian>
                 <header class="dt-bagian__kepala">
+                    <?= $cakupanBadge('12 Desa Kec. Mauk & Desa Marga Mulya', '2021–2026') ?>
                     <h2 class="dt-h2" data-split>Infrastruktur</h2>
                     <p class="dt-lead">Cakupan layanan dasar di 12 desa Kecamatan Mauk, dan jalan usaha tani di desa.</p>
                 </header>

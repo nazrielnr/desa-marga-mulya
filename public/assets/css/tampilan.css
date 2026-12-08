@@ -17,7 +17,7 @@
   --mm-air: #2B8A96;
   --mm-gabah: #F2B544;
   --mm-garis: rgba(20, 48, 31, .13);
-  --mm-serif: 'Young Serif', Georgia, 'Times New Roman', serif;
+  --mm-serif: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mm-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mm-ease: cubic-bezier(.16, 1, .3, 1);
   --mm-pegas: cubic-bezier(.34, 1.56, .64, 1);
@@ -33,9 +33,9 @@ html.lenis, html.lenis body { height: auto; }
 
 body.hal-beranda { background: var(--mm-kabut); }
 .mm-wadah { max-width: var(--mm-wadah); margin-inline: auto; padding-inline: clamp(1rem, 3vw, 2.5rem); }
-.mm-serif { font-family: var(--mm-serif); font-weight: 400; letter-spacing: -.012em; }
-.mm-h2 { font-family: var(--mm-serif); font-weight: 400; font-size: clamp(2rem, 4.4vw, 3.7rem); line-height: 1.06; letter-spacing: -.015em; color: var(--mm-ink); margin: 0; }
-.mm-p { font-size: clamp(1rem, 1.15vw, 1.125rem); line-height: 1.72; color: var(--mm-ink2); max-width: 60ch; margin: 0; }
+.mm-serif { font-family: var(--mm-serif); font-weight: 700; letter-spacing: -.02em; }
+.mm-h2 { font-family: var(--mm-serif); font-weight: 700; font-size: clamp(2rem, 4.4vw, 3.5rem); line-height: 1.1; letter-spacing: -.025em; color: var(--mm-ink); margin: 0; }
+.mm-p { font-size: clamp(1rem, 1.15vw, 1.125rem); font-weight: 500; line-height: 1.72; color: var(--mm-ink2); max-width: 60ch; margin: 0; }
 .mm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 :where(a, button, input, [tabindex]):focus-visible { outline: 3px solid var(--mm-air); outline-offset: 3px; }
 

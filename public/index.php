@@ -125,7 +125,55 @@ switch (true) {
         tampilkan('layanan', [
             'judul'   => 'Layanan Surat',
             'layanan' => db()->query('SELECT * FROM layanan ORDER BY urutan ASC, id ASC')->fetchAll(),
-        ], 200, ['deskripsi' => 'Persyaratan dan alur pengurusan surat di kantor Desa Marga Mulya.']);
+            'galat'   => $_SESSION['layanan_galat'] ?? null,
+            'lama'    => $_SESSION['layanan_lama'] ?? [],
+        ], 200, ['deskripsi' => 'Persyaratan, pengajuan online, dan alur pengurusan surat di kantor Desa Marga Mulya.']);
+        unset($_SESSION['layanan_galat'], $_SESSION['layanan_lama']);
+        break;
+
+    case $jalur === '/layanan/ajukan' && $metode === 'POST':
+        if (!csrf_valid($_POST['csrf'] ?? null)) {
+            $_SESSION['layanan_galat'] = 'Sesi kedaluwarsa. Muat ulang halaman lalu kirim lagi.';
+            redirect('/layanan#ajukan-surat');
+        }
+        if (trim((string) ($_POST['jebakan'] ?? '')) !== '') {
+            redirect('/layanan#ajukan-surat');
+        }
+        $jenisSurat = trim((string) ($_POST['jenis_surat'] ?? ''));
+        $nama       = trim((string) ($_POST['nama'] ?? ''));
+        $nik        = trim((string) ($_POST['nik'] ?? ''));
+        $telepon    = trim((string) ($_POST['telepon'] ?? ''));
+        $alamatRt   = trim((string) ($_POST['alamat_rt'] ?? ''));
+        $keperluan  = trim((string) ($_POST['keperluan'] ?? ''));
+
+        $galat = [];
+        if ($jenisSurat === '') {
+            $galat[] = 'Pilih jenis surat yang ingin diajukan.';
+        }
+        if (mb_strlen($nama) < 3) {
+            $galat[] = 'Nama lengkap minimal 3 huruf.';
+        }
+        if (mb_strlen(preg_replace('/\D+/', '', $telepon)) < 8) {
+            $galat[] = 'Isi nomor telepon / WhatsApp yang aktif.';
+        }
+        if (mb_strlen($keperluan) < 8) {
+            $galat[] = 'Isi keperluan surat minimal 8 huruf.';
+        }
+        if ($galat !== []) {
+            $_SESSION['layanan_galat'] = implode(' ', $galat);
+            $_SESSION['layanan_lama'] = compact('jenisSurat', 'nama', 'nik', 'telepon', 'alamatRt', 'keperluan');
+            redirect('/layanan#ajukan-surat');
+        }
+        $subjek = 'Pengajuan Surat: ' . $jenisSurat;
+        $isi = "Jenis Surat: {$jenisSurat}\n"
+            . "Nama Pemohon: {$nama}\n"
+            . ($nik !== '' ? "NIK: {$nik}\n" : '')
+            . "No. WhatsApp/Telp: {$telepon}\n"
+            . ($alamatRt !== '' ? "Alamat / RT-RW: {$alamatRt}\n" : '')
+            . "Keperluan: {$keperluan}";
+        $stmt = db()->prepare('INSERT INTO pesan (nama, email, telepon, subjek, isi) VALUES (?, ?, ?, ?, ?)');
+        $stmt->execute([$nama, '', $telepon, $subjek, $isi]);
+        redirect('/layanan?diajukan=1#ajukan-surat');
         break;
 
     case $jalur === '/kabar':
