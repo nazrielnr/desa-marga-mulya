@@ -154,7 +154,7 @@ $baris2 = array_reverse($galeriMuat);
                         </span>
                         <div>
                             <strong><span data-count="<?= (int) $totalPenduduk ?>" data-des="0"><?= number_format($totalPenduduk, 0, ',', '.') ?></span> <small>warga</small></strong>
-                            <span><?= number_format($laki, 0, ',', '.') ?> laki-laki dan <?= number_format($perempuan, 0, ',', '.') ?> perempuan (BPS 2026)</span>
+                            <span><?= number_format($laki, 0, ',', '.') ?> laki-laki dan <?= number_format($perempuan, 0, ',', '.') ?> perempuan (Wikipedia)</span>
                         </div>
                     </li>
                     <li data-naik style="--d: 1">

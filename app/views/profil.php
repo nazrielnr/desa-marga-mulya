@@ -784,7 +784,7 @@ body.hal-profil {
                             </li>
                         <?php endforeach; ?>
                     </ol>
-                    <p class="hl-sumber">Sumber: Profil Desa Marga Mulya &amp; BPS Kecamatan Mauk.</p>
+                    <p class="hl-sumber">Sumber: Wikipedia (<a href="https://id.wikipedia.org/wiki/Marga_Mulya,_Mauk,_Tangerang" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">Marga Mulya, Mauk, Tangerang</a>) &amp; BPS Kecamatan Mauk.</p>
                 </div>
             </section>
 
