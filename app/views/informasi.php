@@ -1,5 +1,5 @@
 <?php
-/** @var array $statistik, $agenda */
+/** @var array $statistik */
 
 /*
  * Halaman Data Desa.
@@ -89,23 +89,6 @@ $kesStunting = array_values(array_filter($grup('kesehatan'), static fn ($b) => i
 $keliling = 2 * M_PI * 54;
 $geserCincin = round($keliling * (1 - min(100, $stunting) / 100), 1);
 
-$bln = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-$agendaTampil = [];
-foreach (array_slice($agenda ?? [], 0, 8) as $a) {
-    $ts = strtotime($a['tanggal']);
-    $agendaTampil[] = [
-        'id'        => (int) ($a['id'] ?? 0),
-        'hari'      => date('j', $ts),
-        'bulan'     => $bln[(int) date('n', $ts) - 1],
-        'judul'     => $a['judul'],
-        'waktu'     => trim((string) ($a['waktu'] ?? '')),
-        'lokasi'    => trim((string) ($a['lokasi'] ?? '')),
-        'deskripsi' => (string) ($a['deskripsi'] ?? ''),
-        'gcal'      => agenda_google_calendar_url($a),
-        'gmaps'     => agenda_google_maps_url($a),
-    ];
-}
-
 $pekerjaan = $grup('pekerjaan');
 $totalKerja = array_sum(array_map(static fn ($b) => (float) $b['nilai'], $pekerjaan)) ?: 1;
 $kerjaUtama = $pekerjaan[0] ?? null;
@@ -120,7 +103,6 @@ $daftarSumber = sumber_unik($semuaBaris);
 
 $indeks = [
     'penduduk'      => 'Penduduk',
-    'agenda'        => 'Agenda',
     'umur'          => 'Umur',
     'pendidikan'    => 'Pendidikan',
     'kesehatan'     => 'Kesehatan',
@@ -172,7 +154,7 @@ $cakupanBadge = static function (string $cakupan, string $tahun): string {
             <?php if ($total > 0): ?>
             <section class="dt-bagian" id="penduduk" data-bagian>
                 <header class="dt-bagian__kepala">
-                    <?= $cakupanBadge('Desa Marga Mulya & 12 Desa Kec. Mauk', '2025 / 2026') ?>
+                    <?= $cakupanBadge('Desa Marga Mulya & 12 Desa Kec. Mauk', '2018 (BPS KCDA Mauk 2019)') ?>
                     <h2 class="dt-h2" data-split>Penduduk</h2>
                     <p class="dt-lead"><?= e(angka($total)) ?> jiwa tinggal di Marga Mulya<?= $peringkat > 0 ? ', desa dengan wilayah terluas nomor ' . $peringkat . ' di Kecamatan Mauk' : '' ?>.</p>
                 </header>
@@ -218,7 +200,7 @@ $cakupanBadge = static function (string $cakupan, string $tahun): string {
                 <div data-naik style="margin-top: 1.25rem; padding: 1.15rem 1.35rem; border-radius: 18px; background-color: #FBFDF7; border: 1px solid rgba(20, 48, 31, 0.14);">
                     <p style="margin: 0; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #2E7D4F;">Apa artinya angka ini?</p>
                     <p style="margin: .4rem 0 0; font-size: .95rem; line-height: 1.65; color: #22362A;">
-                        Dengan <strong><?= e(angka($total)) ?> jiwa</strong> di atas lahan <strong><?= e($fmt($luas)) ?> km²</strong>, kepadatan penduduk mencapai sekitar <strong>1.315 jiwa/km²</strong> dalam <?= $jumlahRw ?> RW dan <?= $jumlahRt ?> RT. Komposisi penduduk perempuan (<?= e(angka($perempuan)) ?> jiwa) sedikit lebih banyak dibanding laki-laki (<?= e(angka($laki)) ?> jiwa).
+                        Dengan <strong><?= e(angka($total)) ?> jiwa</strong> di atas lahan <strong><?= e($fmt($luas)) ?> km²</strong>, kepadatan penduduk mencapai sekitar <strong>1.407 jiwa/km²</strong> (BPS 2019, data 2018) dalam <?= $jumlahRw ?> RW dan <?= $jumlahRt ?> RT. Komposisi penduduk perempuan (<?= e(angka($perempuan)) ?> jiwa) sedikit lebih banyak dibanding laki-laki (<?= e(angka($laki)) ?> jiwa).
                     </p>
                 </div>
 
@@ -226,56 +208,13 @@ $cakupanBadge = static function (string $cakupan, string $tahun): string {
             </section>
             <?php endif; ?>
 
-            <!-- ==================== AGENDA ==================== -->
-            <?php if (count($agendaTampil) > 0): ?>
-            <section class="dt-bagian" id="agenda" data-bagian>
-                <header class="dt-bagian__kepala">
-                    <h2 class="dt-h2" data-split>Agenda kegiatan</h2>
-                    <p class="dt-lead">Jadwal kegiatan warga dan pemerintahan desa lengkap dengan jam dan lokasi.</p>
-                </header>
-                <style>
-                .dt-ag-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .85rem; }
-                .dt-ag-item { background: #FFFFFF; border: 1.5px solid rgba(17,24,39,.18); border-radius: 18px; padding: 1.1rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
-                .dt-ag-left { display: flex; align-items: flex-start; gap: 1rem; min-width: 0; flex: 1 1 320px; }
-                .dt-ag-tgl { width: 56px; height: 56px; border-radius: 14px; background: #111827; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none; line-height: 1; }
-                .dt-ag-tgl b { font-size: 1.25rem; font-weight: 800; color: #FFFFFF !important; }
-                .dt-ag-tgl span { font-size: .68rem; font-weight: 700; text-transform: uppercase; margin-top: 3px; color: #FFFFFF !important; }
-                .dt-ag-info h3 { margin: 0; font-size: 1.02rem; font-weight: 700; color: #111827 !important; line-height: 1.35; }
-                .dt-ag-info p { margin: .25rem 0 0; font-size: .82rem; line-height: 1.45; }
-                .dt-ag-aksi { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; flex: none; }
-                .dt-ag-aksi a { display: inline-flex; align-items: center; justify-content: center; padding: .52rem .9rem; border-radius: 10px; font-size: .78rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
-                </style>
-                <ul class="dt-ag-list">
-                    <?php foreach ($agendaTampil as $i => $a): ?>
-                    <li data-naik style="--d: <?= $i ?>" class="dt-ag-item">
-                        <div class="dt-ag-left">
-                            <div class="dt-ag-tgl">
-                                <b><?= $a['hari'] ?></b>
-                                <span><?= $a['bulan'] ?></span>
-                            </div>
-                            <div class="dt-ag-info">
-                                <h3><?= e($a['judul']) ?></h3>
-                                <?php if ($a['waktu'] !== ''): ?><p style="font-weight: 600; color: #111827 !important;">Jam: <?= e($a['waktu']) ?></p><?php endif; ?>
-                                <?php if ($a['lokasi'] !== ''): ?><p style="color: #4B5563 !important;">Lokasi: <?= e($a['lokasi']) ?></p><?php endif; ?>
-                            </div>
-                        </div>
-                        <div class="dt-ag-aksi">
-                            <a href="<?= e($a['gcal']) ?>" target="_blank" rel="noopener noreferrer" style="background-color: #111827; color: #FFFFFF !important;">+ Google Calendar</a>
-                            <a href="<?= e($a['gmaps']) ?>" target="_blank" rel="noopener noreferrer" style="background-color: #FFFFFF; color: #111827 !important; border: 1.5px solid #111827;">Google Maps</a>
-                        </div>
-                    </li>
-                    <?php endforeach; ?>
-                </ul>
-            </section>
-            <?php endif; ?>
-
             <!-- ==================== UMUR ==================== -->
             <?php if (count($umur) > 0): ?>
             <section class="dt-bagian" id="umur" data-bagian>
                 <header class="dt-bagian__kepala">
-                    <?= $cakupanBadge('Kecamatan Mauk (96.883 jiwa)', '2025 (BPS KCDA 2026)') ?>
+                    <?= $cakupanBadge('Desa Marga Mulya (7.051 jiwa tercakup)', '2018 (BPS KCDA Mauk 2019)') ?>
                     <h2 class="dt-h2" data-split>Sebaran umur</h2>
-                    <p class="dt-lead">Ini data seluruh Kecamatan Mauk. Data umur tingkat desa belum tersedia.</p>
+                    <p class="dt-lead">Data penduduk menurut kelompok umur tingkat Desa Marga Mulya (BPS KCDA Mauk 2019, data 2018, Tabel 3.1.5).</p>
                 </header>
 
                 <div class="dt-panel dt-panel--pasir" data-naik>
@@ -298,9 +237,9 @@ $cakupanBadge = static function (string $cakupan, string $tahun): string {
             <?php if (count($pend) > 0): ?>
             <section class="dt-bagian" id="pendidikan" data-bagian>
                 <header class="dt-bagian__kepala">
-                    <?= $cakupanBadge('Desa Marga Mulya & Kecamatan Mauk', '2017 & 2025/2026') ?>
+                    <?= $cakupanBadge('Desa Marga Mulya & Kecamatan Mauk', '2018 (BPS KCDA Mauk 2019)') ?>
                     <h2 class="dt-h2" data-split>Pendidikan</h2>
-                    <p class="dt-lead">Jumlah murid per jenjang di Kecamatan Mauk, dan dua sekolah yang ada di desa.</p>
+                    <p class="dt-lead">Jumlah murid per jenjang di Kecamatan Mauk, serta sekolah/madrasah yang ada di Desa Marga Mulya.</p>
                 </header>
 
                 <?php if (count($grup('sekolah')) > 0): ?>
@@ -335,9 +274,9 @@ $cakupanBadge = static function (string $cakupan, string $tahun): string {
             <?php if (count($grup('kesehatan')) > 0): ?>
             <section class="dt-bagian" id="kesehatan" data-bagian>
                 <header class="dt-bagian__kepala">
-                    <?= $cakupanBadge('Desa Marga Mulya & Kecamatan Mauk', '2017–2023 & 2026') ?>
+                    <?= $cakupanBadge('Desa Marga Mulya & Kecamatan Mauk', '2018 (BPS KCDA Mauk 2019)') ?>
                     <h2 class="dt-h2" data-split>Kesehatan</h2>
-                    <p class="dt-lead">Fasilitas dan tenaga kesehatan, serta kondisi stunting di desa.</p>
+                    <p class="dt-lead">Fasilitas kesehatan, tenaga medis, dan peserta KB aktif di tingkat desa serta Kecamatan Mauk.</p>
                 </header>
 
                 <?php if ($stunting > 0): ?>
@@ -369,7 +308,7 @@ $cakupanBadge = static function (string $cakupan, string $tahun): string {
                 </div>
                 <div data-naik style="margin-top: 1.25rem; padding: 1.15rem 1.35rem; border-radius: 18px; background-color: #FBFDF7; border: 1px solid rgba(20, 48, 31, 0.14);">
                     <p style="margin: 0; font-size: .95rem; line-height: 1.65; color: #22362A;">
-                        <strong style="color: #14301F;">Catatan Kesehatan:</strong> Pelayanan kesehatan warga ditopang oleh 4 Posyandu aktif, Poliklinik desa, serta kunjungan rutin Puskesmas Keliling dari Puskesmas Mauk untuk pemantauan balita dan penurunan angka stunting.
+                        <strong style="color: #14301F;">Catatan Kesehatan:</strong> Pelayanan kesehatan warga ditopang oleh 4 Posyandu, 1 Poliklinik desa, 1 praktik dokter, 1 praktik bidan, serta 1 Puskesmas rawat inap dan 1 apotek di Kecamatan Mauk (Mauk Timur), berdasarkan BPS KCDA Mauk 2019 (data 2018).
                     </p>
                 </div>
                 <p class="dt-sumber">Sumber: <?= e($sumberGrup('kesehatan')) ?></p>
@@ -380,7 +319,7 @@ $cakupanBadge = static function (string $cakupan, string $tahun): string {
             <?php if (count($grup('ibadah')) + count($grup('fasilitas')) > 0): ?>
             <section class="dt-bagian" id="sarana" data-bagian>
                 <header class="dt-bagian__kepala">
-                    <?= $cakupanBadge('Desa Marga Mulya', '2011–2021') ?>
+                    <?= $cakupanBadge('Desa Marga Mulya', '2018 (BPS KCDA Mauk 2019)') ?>
                     <h2 class="dt-h2" data-split>Ibadah dan sarana desa</h2>
                     <p class="dt-lead">Tempat ibadah, gedung pemerintahan, dan sarana olahraga di tingkat desa.</p>
                 </header>
@@ -408,9 +347,9 @@ $cakupanBadge = static function (string $cakupan, string $tahun): string {
             <?php if (count($grup('pertanian')) > 0): ?>
             <section class="dt-bagian" id="pertanian" data-bagian>
                 <header class="dt-bagian__kepala">
-                    <?= $cakupanBadge('Desa Marga Mulya & Kecamatan Mauk', '2017–2026') ?>
+                    <?= $cakupanBadge('Desa Marga Mulya & Kec. Mauk', '2018 (BPS 2019) + Dummy 2024–2026') ?>
                     <h2 class="dt-h2" data-split>Pertanian</h2>
-                    <p class="dt-lead">Setiap petak mewakili 5 hektare sawah. Petak emas adalah lahan tidur yang dibuka kembali sejak 2024.</p>
+                    <p class="dt-lead">Setiap petak mewakili 5 hektare sawah (BPS KCDA Mauk 2019, data 2018). Petak emas adalah lahan tidur yang dibuka kembali (data suplemen/dummy 2024–2026).</p>
                 </header>
 
                 <?php if ($petakTotal > 0): ?>
@@ -448,9 +387,9 @@ $cakupanBadge = static function (string $cakupan, string $tahun): string {
             <?php if (count($eko) > 0): ?>
             <section class="dt-bagian" id="ekonomi" data-bagian>
                 <header class="dt-bagian__kepala">
-                    <?= $cakupanBadge('Kecamatan Mauk (12 Desa) & BUMDes Desa', '2025 / 2026') ?>
+                    <?= $cakupanBadge('Desa Marga Mulya & Kec. Mauk', '2018 (BPS 2019) + Dummy 2026') ?>
                     <h2 class="dt-h2" data-split>Ekonomi</h2>
-                    <p class="dt-lead">Pasar, toko, dan koperasi. Data ini di tingkat Kecamatan Mauk.</p>
+                    <p class="dt-lead">Pasar, pertokoan, bengkel, usaha mikro, dan izin usaha berdasarkan BPS KCDA Mauk 2019 (data 2018); item BUMDes merupakan data dummy/suplemen 2026.</p>
                 </header>
                 <div class="dt-blok" data-naik>
                     <ul class="dt-baris dt-baris--lebar" data-in>
@@ -471,9 +410,9 @@ $cakupanBadge = static function (string $cakupan, string $tahun): string {
             <?php if (count($grup('infrastruktur')) > 0): ?>
             <section class="dt-bagian" id="infrastruktur" data-bagian>
                 <header class="dt-bagian__kepala">
-                    <?= $cakupanBadge('12 Desa Kec. Mauk & Desa Marga Mulya', '2021–2026') ?>
+                    <?= $cakupanBadge('12 Desa Kec. Mauk & Desa Marga Mulya', '2018 (BPS 2019) + Dummy 2026') ?>
                     <h2 class="dt-h2" data-split>Infrastruktur</h2>
-                    <p class="dt-lead">Cakupan layanan dasar di 12 desa Kecamatan Mauk, dan jalan usaha tani di desa.</p>
+                    <p class="dt-lead">Akses jalan, transportasi, telekomunikasi (BPS KCDA Mauk 2019, data 2018), serta jalan usaha tani (data dummy/suplemen 2026).</p>
                 </header>
                 <div class="dt-ubinan">
                     <?php foreach ($grup('infrastruktur') as $i => $b): ?>

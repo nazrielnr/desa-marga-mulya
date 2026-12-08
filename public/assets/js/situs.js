@@ -175,18 +175,21 @@
   var heroFrame = $('[data-hero-frame]');
   var heroImg = $('[data-hero-img]');
   var heroIsi = $('[data-hero-isi]');
+  var heroLastE = -1;
 
   function heroUpdate(y) {
     if (!hero.el || !heroFrame || hemat) return;
     var p = clamp((y - hero.top) / Math.max(1, hero.h - vh), 0, 1);
     var e = inOut(clamp(p / 0.78, 0, 1));
+    if (Math.abs(e - heroLastE) < 0.0005) return;
+    heroLastE = e;
     var kecil = vw < 700;
     var t = kecil ? 84 : 96, s = kecil ? 12 : Math.round(vw * 0.022), b = kecil ? 14 : 28, r = kecil ? 28 : 40;
     heroFrame.style.setProperty('--t', lerp(t, 0, e).toFixed(1) + 'px');
     heroFrame.style.setProperty('--s', lerp(s, 0, e).toFixed(1) + 'px');
     heroFrame.style.setProperty('--b', lerp(b, 0, e).toFixed(1) + 'px');
     heroFrame.style.setProperty('--r', lerp(r, 0, e).toFixed(1) + 'px');
-    if (heroImg) heroImg.style.transform = 'scale(' + (1.04 + e * 0.1).toFixed(4) + ')';
+    if (heroImg) heroImg.style.transform = 'translate3d(0,0,0) scale(' + (1.04 + e * 0.08).toFixed(4) + ')';
     if (heroIsi) heroIsi.style.transform = 'translate3d(0,' + (-e * 26).toFixed(1) + 'px,0) scale(' + (1 + e * 0.05).toFixed(4) + ')';
   }
 
